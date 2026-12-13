@@ -6,6 +6,10 @@ A responsive, dependency-free portfolio for GitHub Pages, built with semantic HT
 
 Run `python -m http.server 8000` from this directory, then open http://localhost:8000. No installation or build step is needed.
 
+## Design
+
+The interface uses Catppuccin Mocha colors with pink and lavender accents, inspired by [Nuforms’ Catppuccin Linux desktop](https://nuforms.com/catppuccin-linux-theme/). `theme.css` is the shared final stylesheet on every page. It defines the palette, rounded desktop panels, terminal-style title bars, code colors, diagram colors, responsive adjustments, and print overrides. The design does not depend on third-party fonts, wallpapers, or remote scripts.
+
 ## Content
 
 - `index.html`: portfolio, experience, education, and coursework.
@@ -23,6 +27,7 @@ Run `python -m http.server 8000` from this directory, then open http://localhost
 - `csce240.html`: five C++ assignments and 16 original source/header files.
 - `lab.html`, `lab.css`, `lab-ui.js`: a shared interactive workspace for all 16 assignments, with editable bounded inputs, play/pause and speed controls, source-file selection, forward/backward steps, a scrubbable timeline, breakpoints on traced statements, variable and call-stack inspection, console copying, and original source downloads.
 - `lab-data.js`: assignment metadata, supported input defaults, and original source text. Keep this synchronized with source files when updating coursework.
+- `lab-guides.js`: plain-language instructions for all 16 labs, field formats and limits, examples to try, and explanations of console output. Helper text is associated with inputs using `aria-describedby`. The console includes a result explanation based on the completed run.
 - `lab-engine.js`: deterministic JavaScript models of selected operations in the supplied source. It does not execute, compile, or debug arbitrary Java/C++. Highlighted statements may group operations as described in each snapshot. State is displayed after each selected statement. Console entries are either output from that selected path or explicitly labeled demo-driver output; they are not presented as complete original-program transcripts.
 
 Visualizations include linked nodes, a robot board and FIFO command queue, directed graph and adjacency matrix, heap tree and level-order array, shape/fruit search trees, recursive triangle cutouts, merge buffers, dynamic Height arrays, and independent copied answer arrays.
@@ -45,7 +50,7 @@ node tests/lab-ui.test.cjs
 node tests/lab-integrity.test.cjs
 ```
 
-Engine checks exercise all 16 defaults, supported alternate paths, graph cycles/disconnected vertices, heap scheduling ties, stable merges, list removals, invalid inputs, original-source line mappings, and randomized base conversion/array removal. UI checks use a small DOM test double to cover event wiring, playback, timeline, breakpoints, input rebuilds, error handling, and text safety. Integrity checks keep catalog source text synchronized with downloadable files and verify local links and fragment identifiers. These are not a substitute for visual browser checks.
+Engine checks exercise all 16 defaults, supported alternate paths, graph cycles/disconnected vertices, heap scheduling ties, stable merges, list removals, invalid inputs, original-source line mappings, and randomized base conversion/array removal. UI checks use a small DOM test double to cover event wiring, playback, timeline, breakpoints, input rebuilds, error handling, all 16 sets of input/output instructions, accessible field helpers, completed-result explanations, and text safety. Integrity checks keep catalog source text synchronized with downloadable files and verify local links and fragment identifiers. These are not a substitute for visual browser checks.
 
 Additional development checks compiled all 11 Java projects in temporary directories, renaming copied files such as `MinHeap (1).java` to their declared public-class filename only in those temporary directories. Ten representative Java scenarios were compared with native execution, alongside C++ base conversion and closest-prime function checks. Original downloadable filenames and bytes remain unchanged. Browser rendering could not be verified in this environment because Chromium is incomplete and browser downloads are blocked.
 
