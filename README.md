@@ -41,6 +41,16 @@ CSCE 146 is not inferred from these uploads: the user identifies this Java batch
 
 The Wordification role and Lima One Capital Summer 2027 internship are marked as upcoming. Update their status, dates, and descriptions when the work begins. The site links to the updated HTML resume. Publish a revised PDF only when you intend to share the full document publicly.
 
+## Python calculus notebooks
+
+`python-calculus.html` features the three supplied PDF notebook exports: u-substitution (Lab 03), partial fractions (Lab 04), and improper integrals (Lab 06). The page documents actual libraries and methods, provides PDF links and native browser previews, and displays verified companion-code output. The homepage adds a Python filter and coursework card.
+
+Public PDFs under `coursework/python-calculus/` omit browser-print footers containing local filesystem paths and clear metadata. Image-based Lab 06 is rasterized at 126 dpi and compressed for web delivery. Original uploaded PDFs remain unchanged. The public copies were visually inspected, and their page counts and hashes are recorded in `pdf-manifest.json`.
+
+The three `lab_*_companion.py` files recreate selected worked examples from the PDF exports; they are explicitly not presented as recovered original `.py` files or complete notebook source. Lab 06's companion also uses SymPy's `lambdify`, NumPy samples, and Matplotlib to make the featured plot. The plot shows 0–10 while the symbolic calculation evaluates the limit to infinity.
+
+Run `python tests/python-calculus.test.py` after installing `sympy numpy matplotlib pymupdf` to verify symbolic results, derivative/limit checks, numerical values, plot generation, published outputs, and PDF copies. Browser examples remain the 16 Java/C++ guided simulations; the Python page provides actual runnable local scripts and PDF coursework.
+
 ## Reviewed C++ quality
 
 The user authorized corrected versions alongside untouched originals. `reviewed/` folders contain those variants; the original student code, supplied tests, and instructor starter code retain their original bytes. Starter files with the same names as completed implementations stay under `instructor/` and never overwrite the original coursework.

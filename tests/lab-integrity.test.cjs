@@ -42,7 +42,8 @@ for (const doc of docs) {
     if (url.origin !== 'https://portfolio.test') continue;
     const target = decodeURIComponent(url.pathname.slice(1));
     assert(fs.existsSync(path.join(root, target)) || preserved.has(target), `${doc}: ${match[1]}`);
-    if (url.hash) assert(ids.get(target)?.includes(decodeURIComponent(url.hash.slice(1))), `${doc}: ${match[1]}`);
+    if (url.hash && target.endsWith('.html')) assert(ids.get(target)?.includes(decodeURIComponent(url.hash.slice(1))), `${doc}: ${match[1]}`);
+    else if(url.hash) assert(target.endsWith('.pdf') && url.hash==='#view=FitH', `${doc}: ${match[1]}`);
     if (target === 'lab.html' && url.searchParams.has('demo')) assert(catalog.some(d => d.id === url.searchParams.get('demo')));
   }
 }

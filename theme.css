@@ -225,3 +225,28 @@ button.line-number:hover { background: var(--cp-surface0); }
 .instructor-file-list small { color: var(--cp-overlay); font-size: 9px; }
 .source-version-note { margin-top: 24px; color: var(--cp-peach); font-size: 11px; line-height: 1.8; }
 @media(max-width:600px) { .quality-panel { padding: 22px; }.quality-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }.instructor-file-list { grid-template-columns: minmax(0,1fr); }.version-links { gap: 12px; }.file-provenance { display: block; margin-left: 0; margin-top: 5px; } }
+/* Python calculus notebook collection. */
+.course-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.calculus-example { margin: 28px 0; padding: 23px 26px; border: 1px solid var(--cp-surface1); border-radius: 12px; background: var(--cp-mantle); }
+.calculus-formula { font-size: clamp(20px,2.6vw,29px); color: var(--cp-text); line-height: 1.65; margin: 15px 0 8px; overflow-wrap: anywhere; }
+.calculus-result { color: var(--cp-pink); font-size: clamp(20px,2.5vw,27px); margin: 0; overflow-wrap: anywhere; }
+.python-method { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-block: 28px; }
+.python-method h3 { font: 12px var(--mono); color: var(--cp-mauve); margin-bottom: 15px; }
+.python-method ol { padding-left: 20px; margin-top: 0; }
+.python-method li,.python-method p { font-size: 13px; color: var(--cp-subtext); line-height: 1.85; }
+.python-method li { padding-left: 3px; margin-bottom: 10px; }
+.python-method .command-list { color: var(--cp-peach); font-size: 10px; }
+.calculus-actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; margin-block: 25px; }
+.calculus-actions .text-link { font-size: 12px; }
+.python-code { background: var(--cp-crust); color: var(--cp-text); padding: 24px; overflow: auto; max-height: 560px; margin: 0; font: 11px/1.8 var(--mono); tab-size: 4; }
+.python-output { margin-top: 20px; border: 1px solid var(--cp-surface0); border-radius: 10px; overflow: hidden; }
+.python-output h3 { font: 11px var(--mono); padding: 15px 20px; margin: 0; background: var(--cp-mantle); color: var(--cp-subtext); }
+.python-output pre { font: 11px/1.9 var(--mono); overflow: auto; padding: 20px; margin: 0; background: var(--cp-crust); color: var(--cp-green); }
+.notebook-preview { width: 100%; height: 660px; margin-top: 20px; border: 1px solid var(--cp-surface1); border-radius: 10px; background: white; }
+.calculus-plot { margin: 30px 0; border: 1px solid var(--cp-surface1); border-radius: 12px; overflow: hidden; background: var(--cp-base); }
+.calculus-plot img { display: block; width: 100%; height: auto; }
+.calculus-plot figcaption { font-size: 11px; color: var(--cp-subtext); padding: 16px 20px; border-top: 1px solid var(--cp-surface0); }
+.python-run pre { overflow: auto; padding: 20px; background: var(--cp-crust); border-radius: 8px; color: var(--cp-green); font: 11px/1.9 var(--mono); }
+.sidebar-python { display: block; margin: 25px 12px 0; color: var(--cp-blue); font-size: 11px; }
+@media(max-width:1000px) { .course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.course-card[data-language=python] { grid-column: 1 / -1; } }
+@media(max-width:600px) { .course-grid { grid-template-columns: minmax(0,1fr); }.python-method { grid-template-columns: minmax(0,1fr); gap: 12px; }.calculus-example { padding: 20px; }.notebook-preview { height: 450px; }.python-code { padding: 17px; font-size: 10px; }.calculus-actions { gap: 18px; }.sidebar-python { margin: 14px 0 0; } }
