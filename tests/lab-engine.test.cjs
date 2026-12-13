@@ -1,0 +1,42 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const root=path.join(__dirname,'..');
+const Lab=require(path.join(root,'lab-engine.js'));
+const data={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'lab-data.js'),'utf8'),data);
+const catalog=data.window.LAB_CATALOG;
+const get=id=>catalog.find(d=>d.id===id),inputs=d=>Object.fromEntries(d.fields.map(f=>[f.key,f.value]));
+const run=(id,patch={})=>Lab.run(get(id),{...inputs(get(id)),...patch});
+const outcomes={};
+for(const d of catalog){const result=Lab.run(d,inputs(d));assert(result.frames.length>1);assert(result.frames.length<2200);for(const f of result.frames){if(f.file){const code=d.files[f.file].code.split(/\r?\n/);assert(f.line>0&&f.line<=code.length);assert(code[f.line-1].trim());}assert(Array.isArray(f.output));}outcomes[d.id]={steps:result.frames.length,result:result.result};}
+assert.equal(run('cpp-base').result,-11);
+assert.equal(run('cpp-base',{value:'0'}).result,0);
+assert.equal(run('cpp-base',{value:'123',base:'2'}).result,null);
+assert.equal(run('cpp-base',{value:'-777',base:'8'}).result,-511);
+assert.deepEqual(run('cpp-prime',{number:'24'}).result,{offset:-1,prime:23});
+assert.deepEqual(run('cpp-prime',{number:'4'}).result,{offset:1,prime:5});
+assert.deepEqual(run('cpp-prime',{number:'-10'}).result,{offset:12,prime:2});
+assert.deepEqual(run('cpp-arrays').result,[7,9,2,-999,-999,-999]);
+assert.deepEqual(run('cpp-arrays',{values:'1,1',target:'1'}).result,[-999,-999]);
+assert.deepEqual(run('java-graph').result,[0,1,3,2,4,5,6]);
+assert.deepEqual(run('java-graph',{mode:'DFS'}).result,[0,1,3,2,4,5,6]);
+assert.deepEqual(run('java-graph',{edges:'0:1,0:2,1:3',mode:'BFS'}).result,[0,1,2,3]);
+assert.deepEqual(run('java-graph',{edges:'0:1,0:2,1:3',mode:'DFS'}).result,[0,1,3,2]);
+assert.deepEqual(run('java-graph',{edges:'1:2',start:'0'}).result,[0]);
+assert.deepEqual(run('java-graph',{edges:'0:0,0:1,1:0'}).result,[0,1]);
+assert.deepEqual(run('java-sort').result,['hello','sort','sort sort','sort sort sort']);
+assert.deepEqual(run('java-sort',{strings:'sort first|sort second|nothing'}).result,['nothing','sort first','sort second']);
+assert.deepEqual(run('java-double',{values:'7,1,7,7,3',target:'7'}).result,[1,3]);
+assert.deepEqual(run('java-double',{values:'1',target:'1'}).result,[]);
+assert.deepEqual(run('java-order').result.completed,['Ada','Sam','Mo','Lin']);
+assert.deepEqual(run('java-sheep').result.completed,['Cloud','Ash','Baa','Woolly']);
+assert.equal(run('java-triangle',{width:'40'}).result,0);assert.equal(run('java-triangle',{width:'600'}).result,40);
+assert.deepEqual(run('java-fruit',{mode:'Preorder'}).result,[5,2,3,7,6]);assert.deepEqual(run('java-fruit',{mode:'Postorder'}).result,[3,2,6,7,5]);
+assert.deepEqual(run('java-shapes',{values:'1:1,1:1'}).result,[1]);
+assert.deepEqual(run('java-games',{query:'zel',console:'*'}).result,['Zelda Switch']);
+assert.deepEqual(run('java-games',{query:'missing'}).result,[]);
+assert.deepEqual(run('java-queue',{moves:'R,D',walls:''}).result,{row:1,col:1,crashed:false});
+assert.equal(run('java-queue',{moves:'U',walls:''}).result.crashed,true);
+for(const [id,patch]of [['java-graph',{start:'99'}],['java-order',{jobs:'A:0'}],['java-triangle',{width:'1000'}],['cpp-base',{base:'10'}],['java-double',{values:'1,no'}],['java-games',{records:'malformed'}],['cpp-question',{correct:'99'}]])assert.throws(()=>run(id,patch));
+let seed=42;const rand=n=>{seed=(seed*1664525+1013904223)>>>0;return seed%n;};
+for(let j=0;j<30;j++){const a=Array.from({length:1+rand(8)},()=>rand(10));const target=rand(10);assert.deepEqual(run('cpp-arrays',{values:a.join(','),target:String(target)}).result,[...a.filter(x=>x!==target),...Array(a.filter(x=>x===target).length).fill(-999)]);const n=rand(500),b=2+rand(8),text=n.toString(b);assert.equal(run('cpp-base',{value:text,base:String(b)}).result,n);}
+
+console.log('PASS: all 16 defaults, original-source line maps, alternate inputs, graph cycles/disconnection/traversal modes, stable sorting, heap tie-breaks, list removals, input limits, 30 randomized array/base checks');
