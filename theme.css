@@ -204,3 +204,24 @@ button.line-number:hover { background: var(--cp-surface0); }
   :root { color-scheme: light; --cp-crust: white; --cp-mantle: white; --cp-base: white; --cp-surface0: #ddd; --cp-surface1: #bbb; --cp-surface2: #888; --cp-text: #222; --cp-subtext: #444; --cp-overlay: #555; --cp-pink: #573c6c; --cp-mauve: #573c6c; --cp-blue: #263d72; --cp-green: #23472a; }
   body { background: white; }.desktop-topbar,.window-titlebar { display: none; }.hero,.featured-project,.course-card,.about-facts { box-shadow: none; }.hero { border: 0; padding: 0; }.code-window,#console-output { color: #222; background: white; }
 }
+/* Verified C++ variants and instructor provenance. */
+.quality-panel { background: var(--cp-mantle); border: 1px solid var(--cp-surface1); border-radius: 15px; padding: 28px; margin: 25px 0 36px; }
+.quality-panel h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 18px; }
+.quality-panel>p,.quality-panel details p { color: var(--cp-subtext); font-size: 13px; line-height: 1.8; }
+.quality-panel details { margin: 20px 0; padding-top: 16px; border-top: 1px solid var(--cp-surface0); }
+.quality-panel details summary { color: var(--cp-blue); }
+.quality-panel .text-link { margin-top: 15px; }
+.quality-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; margin: 26px 0; }
+.quality-stats strong { display: block; color: var(--cp-green); font: 28px var(--mono); margin-bottom: 10px; }
+.quality-stats span { display: block; color: var(--cp-subtext); font: 10px/1.7 var(--mono); }
+.compact-quality .eyebrow { color: var(--cp-mauve); }
+.file-provenance { color: var(--cp-peach); font: 9px var(--mono); margin-left: 7px; }
+.version-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 24px; }
+.version-links>span { font-size: 11px; color: var(--cp-subtext); }
+.instructor-file-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 24px; }
+.instructor-file-list li { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--cp-surface0); overflow-wrap: anywhere; }
+.instructor-file-list a { color: var(--cp-blue); font: 11px/1.6 var(--mono); }
+.instructor-file-list a:hover { text-decoration: underline; }
+.instructor-file-list small { color: var(--cp-overlay); font-size: 9px; }
+.source-version-note { margin-top: 24px; color: var(--cp-peach); font-size: 11px; line-height: 1.8; }
+@media(max-width:600px) { .quality-panel { padding: 22px; }.quality-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }.instructor-file-list { grid-template-columns: minmax(0,1fr); }.version-links { gap: 12px; }.file-provenance { display: block; margin-left: 0; margin-top: 5px; } }

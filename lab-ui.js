@@ -120,8 +120,9 @@
       if(field.key==='mode'){node=el('select');const options=demo.engine==='graph'?['BFS','DFS']:['In-order','Preorder','Postorder'];for(const option of options){const item=el('option','',option);item.value=option;node.append(item);}}
       else{node=el('input');node.type='text';node.maxLength=600;node.spellcheck=false;}
       node.id=`field-${field.key}`;node.name=field.key;node.value=field.value;node.autocomplete='off';node.addEventListener('input',()=>{stop('INPUT CHANGED');$('input-pending').hidden=false;});const help=el('p','field-help',guide.fields[field.key]);help.id=`help-${field.key}`;node.setAttribute('aria-describedby',help.id);wrapper.append(label,node,help);fields.append(wrapper);fieldControls.set(field.key,node);}
-    const fileSelect=$('source-file');fileSelect.replaceChildren();for(const filename of Object.keys(demo.files)){const option=el('option','',filename);option.value=filename;fileSelect.append(option);}
+    const fileSelect=$('source-file');fileSelect.replaceChildren();for(const filename of Object.keys(demo.files)){const sourceLabel=demo.files[filename].providedBy==='instructor'?`${filename} · instructor`:filename;const option=el('option','',sourceLabel);option.value=filename;fileSelect.append(option);}
     const sourcePath=Object.values(demo.files)[0].path,slug=sourcePath.split('/').at(-2);$('original-assignment').href=demo.course==='CSCE 145'?`csce145.html#${demo.id}`:`csce240.html#${slug}`;
+    $('reviewed-lab-note').hidden=demo.course!=='CSCE 240';$('reviewed-source-link').hidden=demo.course!=='CSCE 240';$('reviewed-source-link').href=`cpp-review.html#${slug}`;
     if(updateURL){const url=new URL(location.href);url.searchParams.set('demo',demo.id);history.pushState({demo:demo.id},'',url);}
     $('console-status').textContent='';build();
   }

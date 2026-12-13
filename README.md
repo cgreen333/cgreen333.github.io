@@ -14,7 +14,8 @@ The interface uses Catppuccin Mocha colors with pink and lavender accents, inspi
 
 - `index.html`: portfolio, experience, education, and coursework.
 - `csce240.html` and `coursework.css`: five C++ assignment summaries, accessible source previews, and individual file downloads.
-- `coursework/csce240/`: 16 original C++ source/header files, organized by assignment with availability notes.
+- `coursework/csce240/`: 16 untouched student source/header files, three supplied instructor dependencies at assignment roots, 70 instructor files in separate folders, and 19 reviewed source/header variants.
+- `cpp-review.html` and `cpp-quality.json`: reviewed code, scoped quality claims, and reproducible verification results.
 - `styles.css`: responsive layouts, visual design, reduced-motion and print styles.
 - `script.js`: course filters, mobile navigation, section highlighting, scroll reveals, and copy-email interaction. Content and links remain accessible without JavaScript.
 - `resume.html`: accessible web resume including upcoming roles.
@@ -32,13 +33,31 @@ The interface uses Catppuccin Mocha colors with pink and lavender accents, inspi
 
 Visualizations include linked nodes, a robot board and FIFO command queue, directed graph and adjacency matrix, heap tree and level-order array, shape/fruit search trees, recursive triangle cutouts, merge buffers, dynamic Height arrays, and independent copied answer arrays.
 
-The Java process scheduler demo preserves its source behavior: the first process is both current and queued. Heap scheduling demos use simultaneous t=0 arrivals and positive integer durations; they do not recreate randomized simulator drivers. The shape-tree demo exercises rectangles; fruit demos cover insertion/traversal. The C++ function demos use a small demo driver. Program 3’s missing `p3compares.h` and Assignment 4’s missing `p4functions.h` are documented; no replacement headers or drivers are published as original coursework. Runtime demonstrations are browser models and do not imply these partial uploads build as complete standalone programs.
+The Java process scheduler demo preserves its source behavior: the first process is both current and queued. Heap scheduling demos use simultaneous t=0 arrivals and positive integer durations; they do not recreate randomized simulator drivers. The shape-tree demo exercises rectangles; fruit demos cover insertion/traversal. The C++ function demos use a small demo driver. The supplied Program 3 comparison files and Assignment 4 `p4functions.h` now complete the dependencies. Instructor tests, expected output, makefiles, and starter templates are preserved separately under each `instructor/` folder. Runtime demonstrations remain browser models of the original submissions, with a visible link to the separately reviewed code. None of the original student implementations are replaced.
 
 CSCE 146 is not inferred from these uploads: the user identifies this Java batch as CSCE 145. The older JavaCode repository remains available in the archive.
 
 ## Update experience
 
 The Wordification role and Lima One Capital Summer 2027 internship are marked as upcoming. Update their status, dates, and descriptions when the work begins. The site links to the updated HTML resume. Publish a revised PDF only when you intend to share the full document publicly.
+
+## Reviewed C++ quality
+
+The user authorized corrected versions alongside untouched originals. `reviewed/` folders contain those variants; the original student code, supplied tests, and instructor starter code retain their original bytes. Starter files with the same names as completed implementations stay under `instructor/` and never overwrite the original coursework.
+
+All 19 reviewed `.cc`/`.h` files (including copied instructor support dependencies) pass cpplint 2.0.2, using `--repository=. --root=.` inside each reviewed assignment. These flags define the standalone header root; no categories are disabled. The claim applies to reviewed variants, not to every original student or instructor file.
+
+Program 3 uses `std::rotate` to eliminate the original out-of-bounds read and avoid repeated whole-array shifts. Replacement checks the provided character-buffer capacity. The Height driver uses RAII array ownership during growth and early exits, with stable library sorting. Multiple-choice questions own their arrays with `std::unique_ptr`, retain deep-copy semantics, and allocate replacement storage before replacing existing choices. Both avoid abandoned owned arrays when allocations fail.
+
+The verification report records 27 passing supplied test targets, eight passing AddressSanitizer/UndefinedBehaviorSanitizer scenarios, and six successful explicit-array ownership probes covering normal execution and injected allocation failures. LeakSanitizer is unavailable under this host’s ptrace tracing; sanitizer runs set `detect_leaks=0`. Ownership probes track `new[]`/`delete[]`, not every possible allocation. The portfolio therefore describes verified ownership/cleanup practices rather than claiming universal leak freedom, security against data disclosure, or globally optimal algorithms.
+
+To reproduce, install `cpplint==2.0.2`, then run:
+
+```sh
+python tests/verify_cpp.py --report /tmp/cpp-quality.json
+```
+
+The verifier needs Python, g++, and make. It copies fixtures and reviewed source into temporary directories. A standalone cpplint script can be supplied with `--cpplint /path/to/cpplint.py`. `coursework/csce240/source-manifest.json` records hashes of untouched original and instructor files; the report records reviewed source hashes.
 
 ## Validation
 

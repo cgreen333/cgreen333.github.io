@@ -1,0 +1,364 @@
+{
+  "original_submissions": [
+    {
+      "path": "coursework/csce240/program-1/program1.cc",
+      "sha256": "eedbb3b8129f52e4a7b104c0a753bbc9613fd05afb193642c253a3b6ba952154"
+    },
+    {
+      "path": "coursework/csce240/program-2/program2functions.h",
+      "sha256": "8c80436fa86c02e327adecca31a931de6270b79cfa40f1ad951b42f2ef5d6d32"
+    },
+    {
+      "path": "coursework/csce240/program-2/program2functions.cc",
+      "sha256": "83102cb74b1505e8c55fb9b3590db3b5dc26574119c51de5820939f1e0483011"
+    },
+    {
+      "path": "coursework/csce240/program-3/program3functions.h",
+      "sha256": "26dc01f030d658942d268e170c8c4d36f3bebed6d23b8ee4f673f6cb680c5931"
+    },
+    {
+      "path": "coursework/csce240/program-3/program3functions.cc",
+      "sha256": "c9b31f07fb2753ee200541978e27261ee72568f24ad891f76db04c174555611a"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/p4functions.cc",
+      "sha256": "0c5182e3d782f299511b4e5e0f5afb6c8441a0e5ddbc982e0916d91264bd353d"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/height.cc",
+      "sha256": "96fb872fd617ac94836d28adb130d615c2483b41bbef70a2e7989ebfedf51559"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/p4.cc",
+      "sha256": "bba0a2b1eb0cf45c2557e3cc807a39f92f21044355d208a037efb721e19ed82e"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/height.h",
+      "sha256": "9bec7c1b152b7e9b4955c9912a212a49e4153d2d836ee841ce575cdb6222d54e"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/truefalsequestion.h",
+      "sha256": "52f3f4d2efa3c5587a7c494ae46ba78473a3a5ac5118361922f27e5f0fac8d50"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/multiplechoicequestion.cc",
+      "sha256": "8dc5a60f1866d31e8d008d467f8ee3836e89790aea68cc39ec85d89cfaa29da3"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/truefalsequestion.cc",
+      "sha256": "5a5b131bbcd2bb9fb998a27546f2af476c240ed30f841e71bd1077adc8d48c0b"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/shortanswerquestion.h",
+      "sha256": "2a484b535196faa64ea355470ef9623ac50c2f628e213bbc626e6245da67ebf9"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/shortanswerquestion.cc",
+      "sha256": "3bbcc562fde8984b84d71b7b1df537dfc2e76a3dc5cac5480d3eba89ab8138e6"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/question.h",
+      "sha256": "c82108bff6463b557e87d95509a2ff49ca68c9ed0ac53404433b8776b537b648"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/multiplechoicequestion.h",
+      "sha256": "9cebd59e47f77edbed41153b530ec841a2499c0168ecfd73492393e82b1a6305"
+    }
+  ],
+  "instructor_files": [
+    {
+      "path": "coursework/csce240/program-1/instructor/sample-input3.txt",
+      "sha256": "3d131e0380af07ef26a2f41f9848be6c482fad1c1a96ce33f7fad69522e32d85"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/makefile",
+      "sha256": "1dc23a270315cf626e9c1aa6c6403abffb629026c0f1cb5bb4ff0144a76aa788"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/expected-output4.txt",
+      "sha256": "0696d5ea8525c6cd3bae98908e649d61bbef9818a79db028fb2407662d8e0629"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/expected-output2.txt",
+      "sha256": "9eb63d24648208472aad89b30098546faf15ddfcfed0ca2cf6ad239ee17c444f"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/checkit.cc",
+      "sha256": "825e549e7d860b737a4ef6894214582517d1946bf77c3de6d42546ea5cc45f60"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/expected-output5.txt",
+      "sha256": "ca7046c1577c3404650a70f8bcd1c0ef70ed240fbd3765579c72539bacdd1d6d"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/expected-output1.txt",
+      "sha256": "f6503b8fdbc2b58fdbf247cb042eb15c242dae605e84923c599dff5f0bc45037"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/sample-input2.txt",
+      "sha256": "87633532d43c5f32962d4746d570c63fef4c4bf5fffa2be037549c72b45264a3"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/sample-input1.txt",
+      "sha256": "15c86aa0cfd963912de2fdf988aca6e4077d04232f184923c14614ab57d5035a"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/sample-input5.txt",
+      "sha256": "20bec92f7e4426888ede95807134fb26216dc818dbb8fcef627ecf88f1a413e8"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/expected-output6.txt",
+      "sha256": "16a0872b555ae997dde3193d73e38e4142f35278acf3ae8fe56e9e2da5c92ab6"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/sample-input6.txt",
+      "sha256": "3c43c34110c6a0e91755716d10ed0dd9c8ee3fb9bf212d80e2e3dfd899f5a429"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/checkincludes.cc",
+      "sha256": "73270885a0a27e673578eafddc740cce2d6a001b06a29f60da61951e795bee77"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/sample-input4.txt",
+      "sha256": "30ac8fce48b72cea89fbf76ddf643cb315190100d731958ffd3db8bf19ebde81"
+    },
+    {
+      "path": "coursework/csce240/program-1/instructor/expected-output3.txt",
+      "sha256": "c3525bc5b016333d12679f30df2ed3f75c1e0ac35c1efe60b7006915fdd53a80"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/testPrintAsDollarsAndCentsOutput.cc",
+      "sha256": "f9f9d8c76133f10a096c568c7583708d9851dfb8d28513cc199c977717916f1f"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/testToClosestPrime.cc",
+      "sha256": "84abbb0c76dce36a2fb7d2e45e4e9770df7766c16b3772936e44ea763d876a47"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/expected-money-output.txt",
+      "sha256": "76f17512b2d1b78a1766c0bece2d9e640bd484ff28011f0ec27b70d4156e6773"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/makefile",
+      "sha256": "703a41764cf1b153e735fb52c64942744763604762af7a5afd1b45316fef0a4c"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/expected-primes-output.txt",
+      "sha256": "059553f13daec2ca5684cf9cc40cc24db2a1f46b24775a280ece269bde3280b3"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/testPrintPrimesBetweenCall.cc",
+      "sha256": "b55b27951d4780e41e200bbc0d77a84c4d64c299d903115367c64c75cc000f99"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/testMakePurchase.cc",
+      "sha256": "882a800f344abb3d1a99f98583e9e170329a974ffd26d6fc36deb1269b6084ed"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/testPrintPrimesBetweenOutput.cc",
+      "sha256": "24a4708707f2d1e29c3e0cb651b6122033667eefe3721a81dce63706f8eef5f3"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/checkcontainers.cc",
+      "sha256": "604c1aa69cec70cc838091f81084ea9bdd3152297c808f722fcca2768aff1e85"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/testLargestPrimeSequence.cc",
+      "sha256": "6c775d3bbec6be10dd8c5ad809d20338d4038b56f97fdd3a4cebd0f446936aa9"
+    },
+    {
+      "path": "coursework/csce240/program-2/instructor/testPrintAsDollarsAndCentsCall.cc",
+      "sha256": "6028fd15b257a9223d06215df43e96e2da75592029e5be43d1ee1e48025d9949"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/testRemoveValues.cc",
+      "sha256": "35ad26ba2683aff7b9361d01a1a6351d507c7744361f8d611ef2ced56b90baca"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/makefile",
+      "sha256": "42dc20e461fe40c56bec7ffe224381bb8f2d99462dd5d3febbd53d2e67c290c6"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/testReplace1With2.cc",
+      "sha256": "9afcb4748b8332aa4cd333880bb34a131d31d3a842ed4738745269131cfe4f49"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/testIsAnagram.cc",
+      "sha256": "25a08fe751d564a8937005c2942c4f8fc35b1dc26f150364c40cf6d270c8b47f"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/checkforstrings.cc",
+      "sha256": "8ad6237813e64b3802faff30204ab755257692be21968547a1928ad2f27e964b"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/p3compares.h",
+      "sha256": "7657660aef286971957c7e12bebb5ac3fd6f20e86214b5df12e4af9e74c9fbe4"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/p3compares.cc",
+      "sha256": "e48f93c4213f94a3bd4c7250408cda3082b2cbe11f4f12089f3f8a357ff9272b"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/testShiftArray.cc",
+      "sha256": "9dc2f59b02a3037f3d86dddc50e0b2e90afa243836cd9fc9c80c84f45abdc253"
+    },
+    {
+      "path": "coursework/csce240/program-3/instructor/testSwapRowsAndColumns.cc",
+      "sha256": "09abfaaff508053506736d04932b012b5bc2877d770f15772334af199cb56f85"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/testheight1.cc",
+      "sha256": "d9a46a56a7ee844e301b80100c050c6daba13562f734d383d716071574dd5c00"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/p4functions.cc",
+      "sha256": "127f1e3c20031e4ec48dba17bc7ba082f19ff0a88d7528192e67928b28eaf53e"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/makefile",
+      "sha256": "1bdb19ff408e1060c820b3c0bdd78e8602a2a2ca4c0e1dd12fc6847025748bd1"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/testheight3.cc",
+      "sha256": "5b194bb5e7c7858e01f2e2f3c5f509959d2ce3f67baacb054469061fa67534f3"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/testheight2.cc",
+      "sha256": "0e7a218ea10245f66d69abc79cdb28aacd1c825bfe729d3d71479c6f04e949fe"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/checkit.cc",
+      "sha256": "9d1cec5f8a5d937f7e1f1c9ec819ffd27dddf7b84043bee7a390b3be6801be40"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/p4functions.h",
+      "sha256": "c0b4031ba26eecd5ba407dde563a8decd2124759e1a62e4ffc71a5ee8c1d5eca"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/expected-output1.txt",
+      "sha256": "f631063325ce32e3bcef8c0359110efc03a79cc3d6d657580ea6f7afab601228"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/testheight4.cc",
+      "sha256": "af2bb9c418903478047cd963f620ea43684dd43c81a8b47086acf392e00ecb5b"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/testsortheights.cc",
+      "sha256": "40882be82fc8df7c47a3cc5fd3e7abf01c42c8a341ae4fcc1fcf2bab2717ee27"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/height.cc",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/p4.cc",
+      "sha256": "09fef346266cd51a2addb04ec48fe4c611cafe582bfa3fb45f5049ec3a7213be"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/test-input1.txt",
+      "sha256": "518886a33435c62b097d4ecd995d3eb2358d8b7f5cde9ae577d23c64754366e0"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/studentoutput.txt",
+      "sha256": "146066e87580a1e4a33cbd5d5c08f9856f9fec69901a041059388631ad0da165"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/instructor/height.h",
+      "sha256": "2cd366eb092513eeedeee68469866344f00b054ee6a788423eb516d359337440"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/testsa.cc",
+      "sha256": "adfc2dfe0a57fd731f75192a7967fe394e13ff0f75afa00c33b1bf14920a0a28"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/testtf.cc",
+      "sha256": "ca305200b0aac387f81fac5036944c49778732509c0ba8efc3c9644ee81e8120"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/truefalsequestion.h",
+      "sha256": "e99325c7ad0826f70cac8308a6f7e3de69be26caf3b4fe6668fdd7f650714382"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/multiplechoicequestion.cc",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/samplequestions.txt",
+      "sha256": "7269985a73981fcc85aaef6a068b3f2efc19af5d18eedb13b6320572636c2bf1"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/makefile",
+      "sha256": "64975bd95b3af03488f591f31b7017dcceb3347dbeba04eca6e6da2e8122a001"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/truefalsequestion.cc",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/checkit.cc",
+      "sha256": "2fda16cf1c98f807b34b03f45cdaac7c2ff4199c3d548a17370db71e39a81c3c"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/shortanswerquestion.h",
+      "sha256": "7cc742d8a2f53fbfe9a16674531c634bf5bce82e20d7b48cbdbde45b3e1134f4"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/testmc2.cc",
+      "sha256": "5d6cb8fbab62ca801a8343674e86bd4384cee5749b65eab69625dcf57cc4632d"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/testmc1.cc",
+      "sha256": "f0893a3229e2f10a7ed94d76569e8927b290e15fab4ce81502781208c2f40a79"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/shortanswerquestion.cc",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/question.h",
+      "sha256": "0b097077bf262bb4c5ec6c574ba3741b2cf347598adaf57b5c8f1fc9bd764e9c"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/testallquestions.cc",
+      "sha256": "6c3cf59adc65da77503b1196f53cb1dfbfc17bb3c1e7713307a1bba73c6e6df8"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/multiplechoicequestion.h",
+      "sha256": "0d1609c729ca73d6bc51ca9766524abe7e346e682cf347d1f074d71ba02c2373"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/output/correcttf.txt",
+      "sha256": "ef2ea00584e1afde8cc2125fb729b6e427375884fe35a1e230e6b7f1d2224bae"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/output/correctmc1.txt",
+      "sha256": "cef8f9d8f6dd01fda92473a2ca3597a1f66e0d13da81c607f53e94f43980fd6f"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/output/correctallqs.txt",
+      "sha256": "f6bdbc8baa00bc94cc1d161941312819aea687cece2c675e55739fc8baf5e884"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/output/correctmc2.txt",
+      "sha256": "a18e7edc6ed31302b5f8eb8091a7ac85bed527f462e5743b9663d5c240279e6b"
+    },
+    {
+      "path": "coursework/csce240/assignment-5/instructor/output/correctsa.txt",
+      "sha256": "f24cb35a1c9e3ecc13fab853398d737e5e2d399d7f8ec7dac9910a6446014baf"
+    }
+  ],
+  "support_files": [
+    {
+      "path": "coursework/csce240/program-3/p3compares.h",
+      "sha256": "7657660aef286971957c7e12bebb5ac3fd6f20e86214b5df12e4af9e74c9fbe4"
+    },
+    {
+      "path": "coursework/csce240/program-3/p3compares.cc",
+      "sha256": "e48f93c4213f94a3bd4c7250408cda3082b2cbe11f4f12089f3f8a357ff9272b"
+    },
+    {
+      "path": "coursework/csce240/assignment-4/p4functions.h",
+      "sha256": "c0b4031ba26eecd5ba407dde563a8decd2124759e1a62e4ffc71a5ee8c1d5eca"
+    }
+  ]
+}
