@@ -1,0 +1,28 @@
+.coursework-page { max-width: 1000px; }
+.course-intro { padding: 65px 0 35px; }
+.course-intro h1 { font-size: clamp(45px, 7.5vw, 88px); margin: 25px 0; letter-spacing: -.06em; }
+.course-lead { max-width: 650px; font-size: 21px; line-height: 1.5; letter-spacing: -.025em; }
+.course-context { font-size: 13px; }
+.assignment-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.assignment-nav a { font-size: 11px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 3px; }
+.assignment-nav a:hover { background: var(--soft); }
+.source-note { font-size: 13px; color: var(--muted); border-block: 1px solid var(--line); padding: 22px 0; margin: 0; }
+.assignment { padding: 45px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 25px; }
+.assignment-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; }
+.assignment h2 { font-size: clamp(27px, 4vw, 36px); margin-bottom: 20px; }
+.assignment-description { max-width: 720px; color: var(--muted); font-size: 15px; }
+.availability { font-size: 12px; color: var(--muted); background: var(--soft); padding: 17px 20px; margin-top: 25px; border-radius: 3px; }
+.availability .small-label { display: inline-block; margin-bottom: 7px; color: var(--green); }
+.source-files { display: grid; gap: 14px; margin-top: 25px; min-width: 0; }
+.source-file { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; min-width: 0; }
+.source-file-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding: 15px 20px; font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
+.source-file-heading a { font: 11px var(--sans); white-space: nowrap; color: var(--green); }
+.source-file-heading a:hover { text-decoration: underline; }
+.source-file-heading a span:last-child { margin-left: 5px; }
+.source-preview summary { padding: 10px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; background: #f0f2eb; }
+.source-preview pre { max-width: 100%; overflow: auto; margin: 0; padding: 24px; background: #222d27; color: #e7eee4; tab-size: 2; font: 12px/1.8 var(--mono); max-height: 600px; }
+.source-preview pre:focus-visible { outline: 2px solid #85a66d; outline-offset: -4px; }
+.source-preview code { font: inherit; }
+.course-end { display: flex; justify-content: space-between; gap: 20px; padding: 35px 0 50px; }
+@media(max-width:600px) { .course-intro { padding-top: 40px; } .course-lead { font-size: 18px; } .source-file-heading { padding: 12px; font-size: 11px; } .source-preview summary { padding-inline: 12px; } .source-preview pre { padding: 16px; font-size: 11px; } .assignment { padding-block: 35px; } .assignment-heading .small-label { font-size: 9px; } .course-end .text-link { font-size: 12px; } }
+@media print { .source-preview:not([open]) { display: none; } .source-preview pre { max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; color: black; background: white; } .assignment-nav, .course-end { display: none; } }
