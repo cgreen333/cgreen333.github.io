@@ -1,0 +1,26 @@
+[
+  {
+    "file": "lab-03.pdf",
+    "pages": 10,
+    "size_bytes": 511446,
+    "sha256": "edb2b4197b62f463981b1fef3bed4ab9a04390d0aef5e4d881231e61e7caa77d",
+    "source_sha256": "b23e73652be9b0b1bb8c440a51e63444a812f1fa515584e92ebea643f703fdb0",
+    "public_copy_changes": "Browser-print footer with local paths removed; metadata cleared. Scanned Lab 06 images recompressed for the web."
+  },
+  {
+    "file": "lab-04.pdf",
+    "pages": 9,
+    "size_bytes": 497635,
+    "sha256": "e3cc4d0fb9c655c783dc9d88caca662ba38eeb3bc07160ac5bbe636d1efe5d82",
+    "source_sha256": "7a97816e22c54bc082ecf8d4898783454fcb39f92a1873fec4c519d480aaae37",
+    "public_copy_changes": "Browser-print footer with local paths removed; metadata cleared. Scanned Lab 06 images recompressed for the web."
+  },
+  {
+    "file": "lab-06.pdf",
+    "pages": 11,
+    "size_bytes": 1383756,
+    "sha256": "c9ece8358a27a08824a553ca17678a98418e8dc0095be703ebda892c53c70468",
+    "source_sha256": "beca8a33573db01c30b75be7cf7c39c51fee1527c8b4bcf849583829756141f0",
+    "public_copy_changes": "Browser-print local-path footer removed; metadata cleared. Image-based pages rendered at 126 dpi and compressed for the web."
+  }
+]

@@ -1,0 +1,346 @@
+{
+  "scope": "Reviewed variants only; original submissions unchanged.",
+  "cpplint_version": "2.0.2",
+  "cpplint_flags": [
+    "--repository=.",
+    "--root=."
+  ],
+  "lint": [
+    {
+      "assignment": "program-1",
+      "file": "program1.cc",
+      "errors": 0,
+      "sha256": "878df8660077afe59eda6dd7ce89728ac2a3db3aa6749346f147a1acfbe9d885"
+    },
+    {
+      "assignment": "program-2",
+      "file": "program2functions.cc",
+      "errors": 0,
+      "sha256": "335cc068d03a79779dcba6bd98b26da16f8aec926c293fe0073949d9fbf8dce5"
+    },
+    {
+      "assignment": "program-2",
+      "file": "program2functions.h",
+      "errors": 0,
+      "sha256": "e31f90fc8113815440405579f40eb93a561b170f7ab64694981a6dec9b485d28"
+    },
+    {
+      "assignment": "program-3",
+      "file": "p3compares.cc",
+      "errors": 0,
+      "sha256": "0e75f38e696bc1022696a6fd07474cc96b23d3d971d368882c982635dd0bebea"
+    },
+    {
+      "assignment": "program-3",
+      "file": "p3compares.h",
+      "errors": 0,
+      "sha256": "6f185b0e2670e9060a29231c4dffd2f95c54f2701af8906134e4f5e4d5784eac"
+    },
+    {
+      "assignment": "program-3",
+      "file": "program3functions.cc",
+      "errors": 0,
+      "sha256": "0b2305a88885388d8e5dd4d7e121e93db8fa82c2e31c3a134ce2e7db3d0295c3"
+    },
+    {
+      "assignment": "program-3",
+      "file": "program3functions.h",
+      "errors": 0,
+      "sha256": "1706ffb2d3602a10261729bb4729a0de2640e8e5610fd291f2967a7093002028"
+    },
+    {
+      "assignment": "assignment-4",
+      "file": "height.cc",
+      "errors": 0,
+      "sha256": "03a84542bc82d3d04292351691632937e3779866e258c1c48a5820304452a3fa"
+    },
+    {
+      "assignment": "assignment-4",
+      "file": "height.h",
+      "errors": 0,
+      "sha256": "d176f5025758726702bd64fea5e4f8d379c6f26b9c0d452f8ffbaa80ea22518d"
+    },
+    {
+      "assignment": "assignment-4",
+      "file": "p4.cc",
+      "errors": 0,
+      "sha256": "91095df35ecebdad21f699b2597a888baa65c73395299198dab46c435e644bb0"
+    },
+    {
+      "assignment": "assignment-4",
+      "file": "p4functions.cc",
+      "errors": 0,
+      "sha256": "42a12bb58f847a9f5cd95ea5c0a458bb95f273a17e8c9a16cd8fed702dab317d"
+    },
+    {
+      "assignment": "assignment-4",
+      "file": "p4functions.h",
+      "errors": 0,
+      "sha256": "5ad389584bde61cc5a40b22bccbf5c1cdd127bd4f5b1dee074d41e64568d0132"
+    },
+    {
+      "assignment": "assignment-5",
+      "file": "multiplechoicequestion.cc",
+      "errors": 0,
+      "sha256": "fce5688a67015eace28a64f168ea9be7b18f2325dbbcb03d57a59965e9ea0561"
+    },
+    {
+      "assignment": "assignment-5",
+      "file": "multiplechoicequestion.h",
+      "errors": 0,
+      "sha256": "ee0abab8678ba2a358f3ebc71b3ba36d00ea1f8b7ba7a4ad390b19206691193a"
+    },
+    {
+      "assignment": "assignment-5",
+      "file": "question.h",
+      "errors": 0,
+      "sha256": "a8c387c1193119f0de8329de2de9435fbc43c9ed16c44b6a80c3a3fc8313b9b6"
+    },
+    {
+      "assignment": "assignment-5",
+      "file": "shortanswerquestion.cc",
+      "errors": 0,
+      "sha256": "6854a998224223e8a5f23098c0b6b083fcf7434d32511860eed82592c3b0e48a"
+    },
+    {
+      "assignment": "assignment-5",
+      "file": "shortanswerquestion.h",
+      "errors": 0,
+      "sha256": "598975ee9e547bfa05776b79f58ba139af0a165a43e186a08e90c7e8a9bdee48"
+    },
+    {
+      "assignment": "assignment-5",
+      "file": "truefalsequestion.cc",
+      "errors": 0,
+      "sha256": "e9a36c681d9516aefd360e64dc8ba49108e7b3f2c6773a06114d562e762e9fd9"
+    },
+    {
+      "assignment": "assignment-5",
+      "file": "truefalsequestion.h",
+      "errors": 0,
+      "sha256": "82be0a8ac7e75358207d8a9b64875803ef48d87321dadc3e01a7c2006ffac992"
+    }
+  ],
+  "functional": [
+    {
+      "assignment": "program-1",
+      "target": "test1",
+      "passed": true
+    },
+    {
+      "assignment": "program-1",
+      "target": "test2",
+      "passed": true
+    },
+    {
+      "assignment": "program-1",
+      "target": "test3",
+      "passed": true
+    },
+    {
+      "assignment": "program-1",
+      "target": "test4",
+      "passed": true
+    },
+    {
+      "assignment": "program-1",
+      "target": "test5",
+      "passed": true
+    },
+    {
+      "assignment": "program-1",
+      "target": "test6",
+      "passed": true
+    },
+    {
+      "assignment": "program-2",
+      "target": "testToClosestPrime",
+      "passed": true
+    },
+    {
+      "assignment": "program-2",
+      "target": "testPrintPrimesBetween",
+      "passed": true
+    },
+    {
+      "assignment": "program-2",
+      "target": "testLargestPrimeSequence",
+      "passed": true
+    },
+    {
+      "assignment": "program-2",
+      "target": "testPrintAsDollarsAndCents",
+      "passed": true
+    },
+    {
+      "assignment": "program-2",
+      "target": "testMakePurchase",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "target": "testRemoveValues",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "target": "testReplace1With2",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "target": "testSwapRowsAndColumns",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "target": "testShiftArray",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "target": "testIsAnagram",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "target": "testheight1",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "target": "testheight2",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "target": "testheight3",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "target": "testheight4",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "target": "testsort",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "target": "p4test1",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "target": "testtf",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "target": "testsa",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "target": "testmc1",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "target": "testmc2",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "target": "testallquestions",
+      "passed": true
+    }
+  ],
+  "sanitizers": [
+    {
+      "assignment": "program-1",
+      "scenario": "program1",
+      "passed": true
+    },
+    {
+      "assignment": "program-2",
+      "scenario": "purchase",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "scenario": "shift",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "scenario": "replace",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "scenario": "heights",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "scenario": "all-questions",
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "scenario": "copy-assignment",
+      "passed": true
+    },
+    {
+      "assignment": "program-3",
+      "scenario": "boundary-regressions",
+      "passed": true
+    }
+  ],
+  "array_ownership": [
+    {
+      "assignment": "assignment-4",
+      "fail_after": null,
+      "outstanding_arrays": 0,
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "fail_after": 0,
+      "outstanding_arrays": 0,
+      "passed": true
+    },
+    {
+      "assignment": "assignment-4",
+      "fail_after": 1,
+      "outstanding_arrays": 0,
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "fail_after": null,
+      "outstanding_arrays": 0,
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "fail_after": 0,
+      "outstanding_arrays": 0,
+      "passed": true
+    },
+    {
+      "assignment": "assignment-5",
+      "fail_after": 1,
+      "outstanding_arrays": 0,
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Sample runs cannot prove absence of all memory bugs.",
+    "LeakSanitizer is disabled because ptrace prevents it in this host.",
+    "Array ownership probes track new[]/delete[], not every allocation."
+  ]
+}

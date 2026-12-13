@@ -5,7 +5,7 @@
   const svgEl = (tag, attrs = {}, text) => { const node = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value))); if(text!==undefined)node.textContent=String(text);return node; };
   const catalog = window.LAB_CATALOG;
   if (!catalog || !window.PortfolioLab) { $('lab-loading').textContent = 'The lab could not load. Refresh or browse the original assignment pages.'; return; }
-  let demo, frames = [], index = 0, timer = null, shownFile = null, breakpoints = new Set(), currentOutput = '';
+  let demo, frames = [], index = 0, timer = null, shownFile = null, breakpoints = new Set(), currentOutput = '', runResult;
   let traced = new Set(), fileLines = [], lineNodes = [];
   const fieldControls = new Map();
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,18 +26,18 @@
     const svg=createSVG(heapMode?'Binary min-heap':'Binary search tree',440,250),nodes=[],edges=[];
     if(heapMode){const vals=v.values||[];vals.forEach((value,i)=>{const level=Math.floor(Math.log2(i+1)),position=i-(2**level-1),width=440/(2**level);nodes.push({id:i,x:width*(position+.5),y:30+level*65,label:value});if(i)edges.push([Math.floor((i-1)/2),i]);});}
     else{let count=0;function place(node,depth){if(!node)return null;const left=place(node.left,depth+1),p={id:node.id,x:++count,y:30+depth*37,label:node.label};nodes.push(p);const right=place(node.right,depth+1);if(left)edges.push([p.id,left.id]);if(right)edges.push([p.id,right.id]);return p;}place(v.root,0);nodes.forEach(n=>{n.x=n.x*440/(count+1);});const maxY=Math.max(100,...nodes.map(n=>n.y))+35;svg.setAttribute('viewBox',`0 0 440 ${maxY}`);}
-    edges.forEach(([a,b])=>{const from=nodes.find(n=>n.id===a),to=nodes.find(n=>n.id===b);svg.append(svgEl('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,stroke:'#bccdb0','stroke-width':1.5}));});
-    nodes.forEach(n=>{const group=svgEl('g'),active=(v.active||[]).includes(n.id);group.append(svgEl('rect',{x:n.x-29,y:n.y-15,width:58,height:30,rx:5,fill:active?'#2c5945':'#edf3e5',stroke:'#b9cbae'}));group.append(svgEl('title',{},n.label));const text=String(n.label);group.append(svgEl('text',{x:n.x,y:n.y+3,'text-anchor':'middle',fill:active?'white':'#35513a','font-size':9},text.length>12?text.slice(0,10)+'…':text));svg.append(group);});
+    edges.forEach(([a,b])=>{const from=nodes.find(n=>n.id===a),to=nodes.find(n=>n.id===b);svg.append(svgEl('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,stroke:'var(--cp-surface2)','stroke-width':1.5}));});
+    nodes.forEach(n=>{const group=svgEl('g'),active=(v.active||[]).includes(n.id);group.append(svgEl('rect',{x:n.x-29,y:n.y-15,width:58,height:30,rx:5,fill:active?'var(--cp-mauve)':'var(--cp-surface0)',stroke:'var(--cp-surface2)'}));group.append(svgEl('title',{},n.label));const text=String(n.label);group.append(svgEl('text',{x:n.x,y:n.y+3,'text-anchor':'middle',fill:active?'var(--cp-mantle)':'var(--cp-text)','font-size':9},text.length>12?text.slice(0,10)+'…':text));svg.append(group);});
     if(nodes.length)target.append(svg);else target.append(el('p','empty-state','∅ empty tree'));
     if(heapMode){target.append(el('span','structure-row-label','heap[] · level order'));target.append(nodeRow(v.values||[],v.active||[],false,false,true));renderRows(target,v.rows);}
   }
   function renderGraph(target,v){
     const svg=createSVG('Directed graph; highlighted vertices show traversal state',400,235),coords=Array.from({length:7},(_,i)=>({x:200+100*Math.cos(i*2*Math.PI/7-Math.PI/2),y:118+92*Math.sin(i*2*Math.PI/7-Math.PI/2)}));
-    const defs=svgEl('defs'),marker=svgEl('marker',{id:'graph-arrow',markerWidth:7,markerHeight:7,refX:6,refY:3,orient:'auto'});marker.append(svgEl('path',{d:'M0,0 L6,3 L0,6',fill:'#90a584'}));defs.append(marker);svg.append(defs);
+    const defs=svgEl('defs'),marker=svgEl('marker',{id:'graph-arrow',markerWidth:7,markerHeight:7,refX:6,refY:3,orient:'auto'});marker.append(svgEl('path',{d:'M0,0 L6,3 L0,6',fill:'var(--cp-overlay)'}));defs.append(marker);svg.append(defs);
     for(let from=0;from<7;from++)for(let to=0;to<7;to++)if(v.matrix[from][to]){const a=coords[from],b=coords[to],dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy)||1;
-      if(from===to)svg.append(svgEl('path',{d:`M${a.x-9},${a.y-10} C${a.x-38},${a.y-50} ${a.x+38},${a.y-50} ${a.x+10},${a.y-10}`,fill:'none',stroke:'#90a584','marker-end':'url(#graph-arrow)'}));
-      else svg.append(svgEl('line',{x1:a.x+dx/length*17,y1:a.y+dy/length*17,x2:b.x-dx/length*20,y2:b.y-dy/length*20,stroke:'#90a584','stroke-width':1.2,'marker-end':'url(#graph-arrow)'}));}
-    coords.forEach((p,i)=>{const active=v.active.includes(i),visited=v.visited.includes(i);svg.append(svgEl('circle',{cx:p.x,cy:p.y,r:16,fill:active?'#2c5945':visited?'#d6e8c8':'#f4f7ee',stroke:'#a7bd99'}));svg.append(svgEl('text',{x:p.x,y:p.y+3,'text-anchor':'middle',fill:active?'white':'#35513a'},i));});target.append(svg);
+      if(from===to)svg.append(svgEl('path',{d:`M${a.x-9},${a.y-10} C${a.x-38},${a.y-50} ${a.x+38},${a.y-50} ${a.x+10},${a.y-10}`,fill:'none',stroke:'var(--cp-overlay)','marker-end':'url(#graph-arrow)'}));
+      else svg.append(svgEl('line',{x1:a.x+dx/length*17,y1:a.y+dy/length*17,x2:b.x-dx/length*20,y2:b.y-dy/length*20,stroke:'var(--cp-overlay)','stroke-width':1.2,'marker-end':'url(#graph-arrow)'}));}
+    coords.forEach((p,i)=>{const active=v.active.includes(i),visited=v.visited.includes(i);svg.append(svgEl('circle',{cx:p.x,cy:p.y,r:16,fill:active?'var(--cp-mauve)':visited?'var(--cp-surface1)':'var(--cp-surface0)',stroke:'var(--cp-mauve)'}));svg.append(svgEl('text',{x:p.x,y:p.y+3,'text-anchor':'middle',fill:active?'var(--cp-mantle)':'var(--cp-text)'},i));});target.append(svg);
     renderRows(target,[{label:'queue (BFS)',values:v.queue},{label:'discovery order',values:v.visited}]);
     const wrap=el('details','matrix-wrap'),summary=el('summary','','Adjacency matrix');wrap.append(summary);const table=el('table','matrix');table.setAttribute('aria-label','Directed adjacency matrix');const head=el('tr');head.append(el('th','','from / to'));for(let i=0;i<7;i++){const th=el('th','',i);th.scope='col';head.append(th);}table.append(head);
     v.matrix.forEach((values,r)=>{const row=el('tr'),th=el('th','',r);th.scope='row';row.append(th);values.forEach(n=>row.append(el('td',n?'edge':'',n)));table.append(row);});wrap.append(table);target.append(wrap);
@@ -45,7 +45,7 @@
   function renderVisual(v){const target=$('structure-view');target.replaceChildren();$('visual-type').textContent=(v.type||'state').toUpperCase();$('visual-caption').textContent=v.caption||'';
     if(v.type==='heap'||v.type==='tree'){drawTree(target,v,v.type==='heap');return;}
     if(v.type==='graph'){renderGraph(target,v);return;}
-    if(v.type==='triangle'){const svg=createSVG('Recursive triangle with midpoint cutouts',v.width,v.width);svg.append(svgEl('polygon',{points:`0,${v.width} ${Math.trunc(v.width/2)},0 ${v.width},${v.width}`,fill:'#2c5945'}));for(const hole of v.holes)svg.append(svgEl('polygon',{points:hole.map(p=>p.join(',')).join(' '),fill:'#fff'}));target.append(svg);return;}
+    if(v.type==='triangle'){const svg=createSVG('Recursive triangle with midpoint cutouts',v.width,v.width);svg.append(svgEl('polygon',{points:`0,${v.width} ${Math.trunc(v.width/2)},0 ${v.width},${v.width}`,fill:'var(--cp-mauve)'}));for(const hole of v.holes)svg.append(svgEl('polygon',{points:hole.map(p=>p.join(',')).join(' '),fill:'var(--cp-base)'}));target.append(svg);return;}
     if(v.type==='board'){const grid=el('div','board-grid');grid.setAttribute('role','img');grid.setAttribute('aria-label',`Robot at row ${v.row}, column ${v.col}. Obstacles: ${v.walls.map(p=>p.join(',')).join('; ')||'none'}.`);for(let r=0;r<10;r++)for(let c=0;c<10;c++){const robot=r===v.row&&c===v.col,wall=v.walls.some(([wr,wc])=>wr===r&&wc===c);grid.append(el('span',`board-cell${robot?' robot':wall?' wall':''}`,robot?'O':wall?'X':'·'));}target.append(grid);renderRows(target,[{label:'commands: head → tail',values:v.queue}]);return;}
     if(v.type==='rows'){renderRows(target,v.rows);return;}
     target.append(nodeRow(v.values||[],v.active||[],v.type==='list',v.bidirectional,v.type==='array',v.capacity));
@@ -65,12 +65,33 @@
   function updateBreakpointCount(){$('breakpoint-count').textContent=`${breakpoints.size} breakpoint${breakpoints.size===1?'':'s'}`;}
   function highlightSource(scroll=true){const f=frames[index];lineNodes.forEach((row,i)=>{const active=f&&f.file===shownFile&&f.line===i+1;row.classList.toggle('is-current',active);if(active)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');});
     if(scroll&&f&&f.file===shownFile&&f.line){const row=lineNodes[f.line-1],area=$('code-window');if(!row)return;const r=row.getBoundingClientRect(),a=area.getBoundingClientRect();if(r.top<a.top+30||r.bottom>a.bottom-30)area.scrollTop+=r.top-a.top-area.clientHeight*.35;}}
+  function explainResult(d,r) {
+    switch(d.engine) {
+      case 'base': return r===null?'A digit did not belong to the chosen base, so the code stopped. Use digits smaller than the base.':`Your number is ${r} in base 10. This demo supplies one number, so the largest-value summary refers to that same input.`;
+      case 'prime': return `The closest prime is ${r.prime}. The function returned ${r.offset}: add that offset to your original number to get the prime.`;
+      case 'arrays': return `The array is now [${r.join(', ')}]. Kept values are at the front, and −999 marks the unused slots.`;
+      case 'robot': return `The robot ${r.crashed?'stopped after a crash':'finished its moves'} at row ${r.row}, column ${r.col}. Coordinates start at 0 in the top-left corner.`;
+      case 'graph': return `Visited ${r.join(' → ')}. Each point appears once in the output; points with no path from your starting point are skipped.`;
+      case 'process': return `Calls to runNextProcess returned ${r.join(' → ')}, then no process. The first item was already current before the first call because of how the original code enqueues it.`;
+      case 'order': case 'sheep': return `Finished ${r.completed.join(' → ')} in ${r.time} minutes. The first job started immediately; each later job was chosen from the waiting min-heap.`;
+      case 'double': return r.length?`The remaining list is ${r.join(' ⇄ ')}. Matching values were removed and neighboring links were reconnected.`:'The list is now empty because every value matched the one you removed.';
+      case 'shapes': return `The rectangles were printed in increasing area: ${r.join(', ')}. Equal-area rectangles compare equal and are not inserted again.`;
+      case 'fruit': return `The fruit weights were visited in this order: ${r.join(' → ')}. The traversal you chose controls the visit order; the tree itself stays the same.`;
+      case 'games': return r.length?`Found ${r.length} matching game${r.length===1?'':'s'}. Each console line gives the game name followed by its console.`:'No games matched both queries. Try * in either search field to include all values there.';
+      case 'triangle': return `The drawing contains ${r} cutout${r===1?'':'s'}. Smaller triangles stop dividing once their width is 40 pixels or less. This count is printed by the demo; the original assignment draws a window.`;
+      case 'sort': return `The strings are now ordered by how many times they contain “sort”: ${r.join(' | ')}. Tied strings keep their original order.`;
+      case 'height': return `Shortest to tallest: ${r.map(h=>`${h.value} ${h.unit}`).join(', ')}. Comparisons used feet, but the stored values kept their original units.`;
+      case 'question': return `The copy still holds ${r.copy.join(', ')}. Changing the original choices to “Changed” did not alter the copy’s separate array.`;
+      default: return 'Demo complete. The console shows the selected operation’s output.';
+    }
+  }
   function paint(){
     if(!frames.length)return;const f=frames[index];$('timeline').value=index;$('step-count').textContent=`Step ${index} / ${frames.length-1}`;$('source-location').textContent=f.file?`${f.file}:${f.line}`:'DEMO DRIVER';$('step-note').textContent=f.note;
     $('step-back').disabled=index===0;$('restart').disabled=index===0;$('step-next').disabled=index===frames.length-1;$('finish').disabled=index===frames.length-1;
     if(f.file&&shownFile!==f.file)renderSource(f.file);highlightSource();renderVisual(f.visual);
     const watch=$('variable-watch');watch.replaceChildren();const entries=Object.entries(f.vars);if(!entries.length){watch.append(el('dt','','state'),el('dd','','ready'));}else for(const [key,value]of entries){watch.append(el('dt','',key),el('dd','',typeof value==='string'?value:JSON.stringify(value)));}
     const stack=$('call-stack');stack.replaceChildren();for(const call of (f.stack.length?f.stack:['demo driver']))stack.append(el('li','',call));
+    $('result-explanation').textContent=index===frames.length-1?explainResult(demo,runResult):'Use Play or Step to follow the demo. When it finishes, a short explanation of your result appears here.';
     currentOutput=f.output.join('\n');$('console-output').textContent=currentOutput||'// No output yet. Step through the program to continue.';
     $('console-output').scrollTop=$('console-output').scrollHeight;
     if(index===frames.length-1){stop('COMPLETE');}else if(timer===null)$('playback-state').textContent=index===0?'READY':'PAUSED';
@@ -84,21 +105,24 @@
   }
   function build(){
     stop();const input=Object.fromEntries([...fieldControls].map(([key,node])=>[key,node.value]));
-    try{const result=window.PortfolioLab.run(demo,input);frames=result.frames;index=0;traced=new Set(frames.filter(f=>f.file).map(f=>`${f.file}:${f.line}`));$('timeline').max=frames.length-1;shownFile=null;renderSource(frames.find(f=>f.file)?.file||Object.keys(demo.files)[0]);setInputError('');$('input-pending').hidden=true;paint();return true;}
+    try{const result=window.PortfolioLab.run(demo,input);frames=result.frames;runResult=result.result;index=0;traced=new Set(frames.filter(f=>f.file).map(f=>`${f.file}:${f.line}`));$('timeline').max=frames.length-1;shownFile=null;renderSource(frames.find(f=>f.file)?.file||Object.keys(demo.files)[0]);setInputError('');$('input-pending').hidden=true;paint();return true;}
     catch(error){setInputError(error.message);$('playback-state').textContent='INPUT ERROR · PREVIOUS TRACE RETAINED';return false;}
   }
   function selectDemo(id,updateURL=true){
     stop();demo=catalog.find(d=>d.id===id)||catalog[0];frames=[];index=0;shownFile=null;breakpoints=new Set();traced=new Set();fieldControls.clear();updateBreakpointCount();
     $('demo-picker').value=demo.id;document.querySelectorAll('#lab-navigation a').forEach(link=>{if(link.dataset.demo===demo.id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
     document.title=`${demo.title} — Ceily Green’s Interactive Lab`;
-    $('lab-course').textContent=`${demo.course} / ${demo.engine.toUpperCase()}`;$('lab-title').textContent=demo.title;$('lab-description').textContent=demo.description;$('lab-complexity').textContent=demo.complexity;$('lab-tags').replaceChildren(...demo.tags.map(tag=>el('li','',tag)));
+    $('lab-course').textContent=`${demo.course} / ${demo.engine.toUpperCase()}`;$('lab-title').textContent=demo.title;$('lab-description').textContent=window.LAB_GUIDES[demo.id].summary;$('lab-complexity').textContent=demo.complexity;$('lab-tags').replaceChildren(...demo.tags.map(tag=>el('li','',tag)));
+    const guide=window.LAB_GUIDES[demo.id];
+    $('lab-instructions').textContent=guide.instructions;$('lab-try').textContent=guide.tryThis;$('lab-output-help').textContent=guide.output;$('lab-example').textContent=guide.example;
     const fields=$('demo-fields');fields.replaceChildren();
     for(const field of demo.fields){const wrapper=el('div','demo-field'),label=el('label','',field.label);label.htmlFor=`field-${field.key}`;let node;
       if(field.key==='mode'){node=el('select');const options=demo.engine==='graph'?['BFS','DFS']:['In-order','Preorder','Postorder'];for(const option of options){const item=el('option','',option);item.value=option;node.append(item);}}
       else{node=el('input');node.type='text';node.maxLength=600;node.spellcheck=false;}
-      node.id=`field-${field.key}`;node.name=field.key;node.value=field.value;node.autocomplete='off';node.addEventListener('input',()=>{stop('INPUT CHANGED');$('input-pending').hidden=false;});wrapper.append(label,node);fields.append(wrapper);fieldControls.set(field.key,node);}
-    const fileSelect=$('source-file');fileSelect.replaceChildren();for(const filename of Object.keys(demo.files)){const option=el('option','',filename);option.value=filename;fileSelect.append(option);}
+      node.id=`field-${field.key}`;node.name=field.key;node.value=field.value;node.autocomplete='off';node.addEventListener('input',()=>{stop('INPUT CHANGED');$('input-pending').hidden=false;});const help=el('p','field-help',guide.fields[field.key]);help.id=`help-${field.key}`;node.setAttribute('aria-describedby',help.id);wrapper.append(label,node,help);fields.append(wrapper);fieldControls.set(field.key,node);}
+    const fileSelect=$('source-file');fileSelect.replaceChildren();for(const filename of Object.keys(demo.files)){const sourceLabel=demo.files[filename].providedBy==='instructor'?`${filename} · instructor`:filename;const option=el('option','',sourceLabel);option.value=filename;fileSelect.append(option);}
     const sourcePath=Object.values(demo.files)[0].path,slug=sourcePath.split('/').at(-2);$('original-assignment').href=demo.course==='CSCE 145'?`csce145.html#${demo.id}`:`csce240.html#${slug}`;
+    $('reviewed-lab-note').hidden=demo.course!=='CSCE 240';$('reviewed-source-link').hidden=demo.course!=='CSCE 240';$('reviewed-source-link').href=`cpp-review.html#${slug}`;
     if(updateURL){const url=new URL(location.href);url.searchParams.set('demo',demo.id);history.pushState({demo:demo.id},'',url);}
     $('console-status').textContent='';build();
   }
