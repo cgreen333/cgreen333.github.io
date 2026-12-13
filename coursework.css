@@ -26,3 +26,5 @@
 .course-end { display: flex; justify-content: space-between; gap: 20px; padding: 35px 0 50px; }
 @media(max-width:600px) { .course-intro { padding-top: 40px; } .course-lead { font-size: 18px; } .source-file-heading { padding: 12px; font-size: 11px; } .source-preview summary { padding-inline: 12px; } .source-preview pre { padding: 16px; font-size: 11px; } .assignment { padding-block: 35px; } .assignment-heading .small-label { font-size: 9px; } .course-end .text-link { font-size: 12px; } }
 @media print { .source-preview:not([open]) { display: none; } .source-preview pre { max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; color: black; background: white; } .assignment-nav, .course-end { display: none; } }
+
+.lab-launch{margin:20px 0}.assignment-sources{margin-top:20px}.assignment-sources>summary{padding:17px 0;border-top:1px solid var(--line)}.assignment-sources .small-label{margin-left:auto}.complexity{font-size:12px;margin-top:18px}

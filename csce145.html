@@ -1,0 +1,3101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ceily Green's Java coursework: interactive data structures and algorithms labs and original source files."><title>CSCE 145 · Java & DSA — Ceily Green</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="coursework.css"></head><body><a class="skip-link" href="#main">Skip to coursework</a><header class="site-header"><a class="wordmark" href="index.html" aria-label="Ceily Green, home">cg<span>.</span></a><nav aria-label="Coursework navigation"><a href="index.html#work">← Portfolio</a><a href="lab.html">Interactive lab ↗</a></nav></header><main id="main" class="wrap coursework-page"><section class="course-intro"><p class="eyebrow">COURSEWORK / CSCE 145</p><h1>Java, made visible<span class="accent">.</span></h1><p class="course-lead">Eleven explorations of data structures and algorithms. Change inputs, follow source statements, and see the structures take shape.</p><p class="muted course-context">University of South Carolina · Java coursework</p><a class="button" href="lab.html?demo=java-graph">Enter the interactive lab ↗</a></section><p class="source-note">Original Java files are preserved as supplied, including starter-code attribution and filenames. Labs are browser simulations of selected algorithm paths, not a Java runtime. External data files and some drivers are absent; demos supply small illustrative datasets.</p><article class="assignment" id="java-queue"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Robot command queue</h2><p class="assignment-description">A linked queue drives a robot around a 10 × 10 board. Watch commands leave the head and move the robot, or hit a wall.</p><ul class="tags"><li>Linked queue</li><li>FIFO</li><li>Grid simulation</li></ul><p class="assignment-description complexity">O(1) enqueue/dequeue; O(m) for m commands.</p><a class="button lab-launch" href="lab.html?demo=java-queue">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">3 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>QueueI.java</span><a href="coursework/csce145/queue/QueueI.java" download>Download <span class="sr-only">QueueI.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for QueueI.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for QueueI.java"><code>//ceily green
+
+//creates interface
+public interface QueueI &lt;T&gt; {
+
+	//different methods which need to be implemented in whatever class it is used 
+	public void enqueue(T data);
+	public T dequeue();
+	public T peek();
+	public void print();
+	
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>LLQueue.java</span><a href="coursework/csce145/queue/LLQueue.java" download>Download <span class="sr-only">LLQueue.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for LLQueue.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for LLQueue.java"><code>//ceily green
+
+//uses Queue interface, so keyword implements
+public class LLQueue &lt;T&gt; implements QueueI&lt;T&gt;{
+
+	protected class ListNode{
+		T data;
+		ListNode link;
+		public ListNode(T aData, ListNode aLink) {
+			data = aData;
+			link = aLink;
+		}
+	}
+	
+	protected ListNode head;
+	protected ListNode tail;
+	
+	//def constructor
+	public LLQueue() {
+		head=tail=null;
+	}
+	
+	//enqueue method
+	public void enqueue(T aData) {
+		ListNode newNode = new ListNode(aData, null);
+		if(head==null) {
+			//if queue is empty
+			head=tail=newNode;
+			return;
+		}
+		//queue is not empty
+		tail.link=newNode;//add to end of list
+		tail=tail.link;//tail assigned to newNode
+	}
+	
+	//dequeue method
+	public T dequeue() {
+		//if list is empty return nothing
+		if(head==null)
+			return null;
+		//not empty if here
+		T ret = head.data;//ret is data being returned
+		head=head.link;//move head to next after retrieving data
+		return ret;
+		
+	}
+	
+	//peek method
+	public T peek() {
+		//returns null if empty list
+		if(head==null)
+			return null;
+		//return head data
+		return head.data;
+	}
+	
+	//print method
+	public void print() {
+		//starts at head, prints data for each node until null
+		for(ListNode temp = head; temp!=null; temp=temp.link)
+			System.out.println(temp.data);
+	}
+	
+	public boolean hasNext() {
+		return head!=null;
+	}
+	
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>BoardGame.java</span><a href="coursework/csce145/queue/BoardGame.java" download>Download <span class="sr-only">BoardGame.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for BoardGame.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for BoardGame.java"><code>import java.io.File;
+import java.util.Scanner;
+//ceily green
+public class BoardGame {
+
+	public static void main(String[] args) {
+
+		boolean play = true;
+		Scanner k = new Scanner(System.in);
+
+		while(play) {
+		String boardFileName;
+		char[][] boardMap = new char[10][10];
+		int[] robPos = new int[] {0,0};
+
+		
+		//read board file
+			System.out.println(&quot;Enter Board file name&quot;);
+			boardFileName = k.next();
+			try {
+				
+				Scanner reader = new Scanner(new File(boardFileName));
+				int y = 0;
+				//find board size
+				while(reader.hasNextLine() &amp;&amp; y &lt;boardMap.length) {
+
+				String fileLine = reader.nextLine();
+				
+					for(int x = 0; x&lt;boardMap[y].length; x++) {
+						if(x&lt;fileLine.length()) {
+								boardMap[y][x] = fileLine.charAt(x);
+						}
+						
+					}
+					y++;
+				}
+				
+			
+				reader.close();
+			}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+			
+		
+			//create LLQueue to process moves
+			LLQueue&lt;String&gt; robotCom = new LLQueue&lt;String&gt;();
+			
+			//read file and find commands
+				System.out.println(&quot;Enter file for robot commands&quot;);
+				String fileName = k.next();
+				try {
+					Scanner scanner = new Scanner(new File(fileName));
+					while(scanner.hasNextLine()) {
+						String fileLine = scanner.nextLine().trim();
+						//validation check
+						if(!fileLine.equals(&quot;Move Up&quot;) &amp;&amp; !fileLine.equals(&quot;Move Down&quot;) &amp;&amp; !fileLine.equals(&quot;Move Left&quot;) &amp;&amp; !fileLine.equals(&quot;Move Right&quot;))
+						{
+							System.out.println(&quot;Invalid input found&quot;);
+							continue;
+						}
+						//add command to queue
+						robotCom.enqueue(fileLine);
+					}
+					scanner.close();
+				}
+				
+				catch(Exception d) {
+					d.printStackTrace();
+				}
+			
+
+	//print map	
+		
+			for(int i=0; i&lt;boardMap.length;i++) {
+				for(int j =0; j&lt;boardMap[i].length;j++) {
+					if(i==0&amp;&amp;j==0)
+						System.out.print(&#x27;O&#x27;);
+					else {
+						System.out.print(boardMap[i][j]);
+					}
+				}
+				System.out.println();
+			}
+			
+		
+		
+			
+			int currY=robPos[0];
+			int currX=robPos[1];
+			
+			System.out.println(&quot;Simulation begin&quot;);
+			int moveCount=0;
+
+			//checks if user wants to quit so it does not double prompt
+			boolean quit = false;
+			
+			while(robotCom.hasNext()) {
+				System.out.println();
+				System.out.println(&quot;Command &quot;+ moveCount);
+				//stores move in the commands
+				String move = robotCom.dequeue();
+				int newY = currY;
+				int newX = currX;
+				
+				//move logic
+				
+				//FOR MOVE UP
+				if(&quot;Move Up&quot;.equals(move)) {
+					newY=currY-1;
+				}else if(&quot;Move Down&quot;.equals(move)){//for move down
+					newY=currY+1;
+				}else if(&quot;Move Left&quot;.equals(move)) {//for move left
+					newX=currX-1;
+				}else if(&quot;Move Right&quot;.equals(move)) {//for move right
+					newX=currX+1;
+				}
+				//validate check if y value is less than 0, or x value is longer than map 
+				boolean validBound=(newY&gt;=0&amp;&amp;newY&lt;boardMap.length&amp;&amp;newX&gt;=0&amp;&amp;newX&lt;boardMap[0].length);
+				if(validBound==false) {
+					System.out.println(&quot;CRASH&quot;);
+					System.out.println(&quot;Simulation end&quot;);
+					System.out.println(&quot;Quit? Enter quit to quit or no to run another simulation&quot;);
+					String playChoice = k.next();
+					if(playChoice.equals(&quot;quit&quot;)) {
+						play=false;
+					}
+					quit = true;
+					break;
+				}
+				//check for obstacle
+				if(boardMap[newY][newX]==&#x27;X&#x27;) {
+					System.out.println(&quot;CRASH&quot;);
+					System.out.println(&quot;Simulation end&quot;);
+					System.out.println(&quot;Quit? Enter quit to quit or no to run another simulation&quot;);
+					String playChoice = k.next();
+					if(playChoice.equals(&quot;quit&quot;)) {
+						play=false;
+					}
+					quit = true;
+					break;
+				}
+				//if valid move, then move logic:
+				currY=newY;
+				currX=newX;
+				robPos[0] = currY;
+				robPos[1]=currX;
+				//print new board
+				for(int i=0; i&lt;boardMap.length;i++) {
+					for(int j =0; j&lt;boardMap[i].length;j++) {
+						if(i==currY&amp;&amp;j==currX)
+							System.out.print(&#x27;O&#x27;);
+						else {
+							System.out.print(boardMap[i][j]);
+						}
+					}
+					System.out.println();
+					
+				}
+				moveCount+=1;
+
+			}//rerun boolean check
+			if(quit==false) {
+				System.out.println(&quot;Simulation end&quot;);
+				System.out.println(&quot;Quit? Enter quit to quit or no to run another simulation&quot;);
+				String playChoice = k.next();
+				if(playChoice.equals(&quot;quit&quot;)) {
+					play=false;
+				}
+				
+		}
+		}
+	}
+	
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-graph"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Graph traversal</h2><p class="assignment-description">Explore a directed adjacency matrix with breadth-first and depth-first traversal, including the queue or recursive call stack.</p><ul class="tags"><li>Adjacency matrix</li><li>BFS</li><li>DFS</li></ul><p class="assignment-description complexity">Matrix scans take O(V²); the supplied LinkedList membership checks add linear lookup work.</p><a class="button lab-launch" href="lab.html?demo=java-graph">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">2 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>AdjMatrixChecker.java</span><a href="coursework/csce145/graph/AdjMatrixChecker.java" download>Download <span class="sr-only">AdjMatrixChecker.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for AdjMatrixChecker.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for AdjMatrixChecker.java"><code>/*
+ * JJ
+ */
+public class AdjMatrixChecker {
+
+	public static void main(String[] args) {
+		testingPrintout(&quot;Making graph with 7 Vertices&quot;);
+		AdjMatrixGraph graph = new AdjMatrixGraph(7);
+		System.out.println(&quot;Graph is not null? &quot;+(graph!=null));
+		
+		testingPrintout(&quot;Adding edges&quot;);
+		
+		graph.addEdge(0, 1, 1);
+		graph.addEdge(0, 3, 1);
+		
+		graph.addEdge(1, 3, 1);
+		
+		graph.addEdge(2, 4, 1);
+		graph.addEdge(2, 5, 1);
+		graph.addEdge(2, 0, 1);
+		
+		graph.addEdge(3, 2, 1);
+		graph.addEdge(3, 4, 1);
+		
+		graph.addEdge(4, 5, 1);
+		graph.addEdge(4, 6, 1);
+		
+		System.out.println(&quot;10 Edges have been added.&quot;);
+
+		testingPrintout(&quot;Print ADJMatrix&quot;);
+		graph.printAdjMatrix();
+		testingPrintout(&quot;Print DFS from Vertex 1 (index 0)&quot;);
+		graph.printDFS();
+		testingPrintout(&quot;Print BFS from Vertex 1 (index 0)&quot;);
+		graph.printBFS();
+		testingPrintout(&quot;Print DFS from Vertex 5 (index 4)&quot;);
+		graph.printDFSFrom(4);
+		testingPrintout(&quot;Printing BFS from Vertex 3 (index 2)&quot;);
+		graph.printBFSFrom(2);
+	}
+	public static void testingPrintout(String msg)
+	{
+		System.out.println(&quot;-------------------------------------\nTEST: &quot;+msg+&quot;\n-------------------------------------&quot;);
+	}
+}</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>AdjMatrixGraph.java</span><a href="coursework/csce145/graph/AdjMatrixGraph.java" download>Download <span class="sr-only">AdjMatrixGraph.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for AdjMatrixGraph.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for AdjMatrixGraph.java"><code>//ceily green
+import java.util.*;
+public class AdjMatrixGraph {
+
+	double adjMatrix[][];
+	public static final int DEF_VERT_COUNT=10;
+	private LinkedList&lt;Integer&gt; markedList;//used for DFS
+	private Queue&lt;Integer&gt; vQ;//used for BFS
+	//default constructor
+	public AdjMatrixGraph() {
+		adjMatrix=new double[DEF_VERT_COUNT][DEF_VERT_COUNT];
+		markedList=new LinkedList&lt;Integer&gt;();
+		vQ = new LinkedList&lt;Integer&gt;();
+
+
+	}
+	//parameterized constructor
+	public AdjMatrixGraph(int verts) {
+		if(verts&gt;1)
+			adjMatrix = new double[verts][verts];
+		else
+			adjMatrix=new double[DEF_VERT_COUNT][DEF_VERT_COUNT];
+		markedList=new LinkedList&lt;Integer&gt;();
+		vQ = new LinkedList&lt;Integer&gt;();
+
+	}
+	//addedge method
+	public void addEdge(int fromVert,int toVert,double weight) {
+		//need index of fromVertex, index of toVertex &amp; edge weight
+				if(!isValid(fromVert)||!isValid(toVert))
+					return;//if fromVert or toVert is invalid
+				adjMatrix[fromVert][toVert]=weight;//assign value to weight
+	}
+	//validation method to check if indices are in range
+	private boolean isValid(int index) {
+		//check if index is valid
+		return index&gt;=0&amp;&amp; index&lt;adjMatrix.length;
+	}
+	//just print values line by line
+	public void printAdjMatrix() {
+		for(int i=0;i&lt;adjMatrix.length;i++) {
+			for(int j=0;j&lt;adjMatrix[i].length;j++) 
+				System.out.print(adjMatrix[i][j]+&quot; | &quot; );
+			System.out.println();
+			
+		}
+	}
+	//print DFS
+	//search depth first using stack&amp;recursion
+		public void printDFS() {
+			markedList.clear();//clean it out
+			printDFS(0);//vertex1/index0 to start
+		}
+		
+		private void printDFS(int currIndex) {
+			System.out.println(currIndex);
+			markedList.add(currIndex);//add so you dont revisit
+			for(int i=0;i&lt;adjMatrix.length;i++)//breaks ties by going in numerical order
+				if(adjMatrix[currIndex][i]!=0.0&amp;&amp;!markedList.contains(i))
+					printDFS(i);//if there is an edge from currindex to i and it is not already in list
+		}
+		//method to DFS from input
+		public void printDFSFrom(int vert) {
+			markedList.clear();//clean it out
+			printDFSFromPri(vert);//input vertex to start
+		}
+		
+		private void printDFSFromPri(int currIndex) {
+			System.out.println(currIndex);
+			markedList.add(currIndex);//add so you dont revisit
+			for(int i=0;i&lt;adjMatrix.length;i++)//breaks ties by going in numerical order
+				if(adjMatrix[currIndex][i]!=0.0&amp;&amp;!markedList.contains(i))
+					printDFSFromPri(i);//if there is an edge from currindex to i and it is not already in list
+		}
+
+
+		//breadth first search using queue
+		public void printBFS() {
+			markedList.clear();
+			vQ.clear();
+			markedList.add(0);
+			vQ.add(0);
+			System.out.println(0);
+			while(!vQ.isEmpty()) {
+				int currI=vQ.remove();//dequeue first element
+				markedList.add(currI);//add it to the markedList 
+				for(int i=0;i&lt;adjMatrix.length;i++) {
+					if(!markedList.contains(i)&amp;&amp;!vQ.contains(i)&amp;&amp;adjMatrix[currI][i]!=0.0) {
+						//if it is not in markedlist yet and not in queue yet and has an edge
+						System.out.println(i);
+						vQ.add(i);
+					}
+				}
+			}
+		}
+		//method to BFS from input
+		public void printBFSFrom(int vert) {
+			markedList.clear();
+			vQ.clear();
+			markedList.add(vert);
+			vQ.add(vert);
+			System.out.println(vert);
+			while(!vQ.isEmpty()) {
+				int currI=vQ.remove();//dequeue first element
+				markedList.add(currI);//add it to the markedList 
+				for(int i=0;i&lt;adjMatrix.length;i++) {
+					if(!markedList.contains(i)&amp;&amp;!vQ.contains(i)&amp;&amp;adjMatrix[currI][i]!=0.0) {
+						//if it is not in markedlist yet and not in queue yet and has an edge
+						System.out.println(i);
+						vQ.add(i);
+					}
+				}
+			}
+		}
+		
+		
+		
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-process"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Process scheduling</h2><p class="assignment-description">Step through explicit addProcess and runNextProcess calls. The demo preserves the source’s current-process and queue behavior.</p><ul class="tags"><li>Linked queue</li><li>FIFO</li><li>Object references</li></ul><p class="assignment-description complexity">Queue operations use O(1) head/tail changes.</p><a class="button lab-launch" href="lab.html?demo=java-process">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">5 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>LLQueue (1).java</span><a href="coursework/csce145/process/LLQueue%20%281%29.java" download>Download <span class="sr-only">LLQueue (1).java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for LLQueue (1).java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for LLQueue (1).java"><code>//ceily green
+
+//uses Queue interface, so keyword implements
+public class LLQueue &lt;T&gt; implements QueueI&lt;T&gt;{
+
+	protected class ListNode{
+		T data;
+		ListNode link;
+		public ListNode(T aData, ListNode aLink) {
+			data = aData;
+			link = aLink;
+		}
+	}
+	
+	protected ListNode head;
+	protected ListNode tail;
+	
+	//def constructor
+	public LLQueue() {
+		head=tail=null;
+	}
+	
+	//enqueue method
+	public void enqueue(T aData) {
+		ListNode newNode = new ListNode(aData, null);
+		if(head==null) {
+			//if queue is empty
+			head=tail=newNode;
+			return;
+		}
+		//queue is not empty
+		tail.link=newNode;//add to end of list
+		tail=tail.link;//tail assigned to newNode
+	}
+	
+	//dequeue method
+	public T dequeue() {
+		//if list is empty return nothing
+		if(head==null)
+			return null;
+		//not empty if here
+		T ret = head.data;//ret is data being returned
+		head=head.link;//move head to next after retrieving data
+		return ret;
+		
+	}
+	
+	//peek method
+	public T peek() {
+		//returns null if empty list
+		if(head==null)
+			return null;
+		//return head data
+		return head.data;
+	}
+	
+	//print method
+	public void print() {
+		//starts at head, prints data for each node until null
+		for(ListNode temp = head; temp!=null; temp=temp.link)
+			System.out.println(temp.data);
+	}
+	
+	
+	
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>Process.java</span><a href="coursework/csce145/process/Process.java" download>Download <span class="sr-only">Process.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Process.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Process.java"><code>
+//ceily green
+
+public class Process {
+
+	private String name;
+	private double completionTime;
+	
+	//default const
+	public Process() {
+		this.name = &quot;none&quot;;
+		this.completionTime = 0.0;
+		
+	}
+	//parameter const
+	public Process(String aName, double aCT) {
+		if(aName==null) {//validation
+			this.name = &quot;none&quot;;
+		}
+		this.name = aName;
+		
+		if(aCT&lt;0) {//validation, if completiontime is set to be &lt;0, invalid
+			this.completionTime=0.0;
+		}
+		this.completionTime=aCT;
+		
+	}
+	
+	//accessors and mutators
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		if(name==null) {
+			this.name = &quot;none&quot;;
+		}
+		this.name = name;
+	}
+	public double getCompletionTime() {
+		return completionTime;
+	}
+	public void setCompletionTime(double compTime) {
+		if(compTime&lt;0) {
+			this.completionTime=0.0;
+		}
+
+		this.completionTime = compTime;
+	}
+	
+	//toString
+	public String toString() {
+		return &quot;Process name: &quot; + name + &quot; Completion Time: &quot; + completionTime;
+	}
+	
+	
+	
+	
+	
+	
+	
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>QueueI (1).java</span><a href="coursework/csce145/process/QueueI%20%281%29.java" download>Download <span class="sr-only">QueueI (1).java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for QueueI (1).java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for QueueI (1).java"><code>//ceily green
+
+//creates interface
+public interface QueueI &lt;T&gt; {
+
+	//different methods which need to be implemented in whatever class it is used 
+	public void enqueue(T data);
+	public T dequeue();
+	public T peek();
+	public void print();
+	
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>ProcessSchedulerSimulator.java</span><a href="coursework/csce145/process/ProcessSchedulerSimulator.java" download>Download <span class="sr-only">ProcessSchedulerSimulator.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for ProcessSchedulerSimulator.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for ProcessSchedulerSimulator.java"><code>/*
+ * Written by JJ Shepherd
+ */
+import java.util.*;
+public class ProcessSchedulerSimulator {
+
+	public static final int MAX_SIM_TIME = 50;//Max cycle times
+	public static final double MAX_PROC_TIME = 15.0;
+	public static final int RAND_ADD_VAL = 3;//A value that adds a new process only when it&#x27;s a multiple.
+	public static final int RAND_CANCEL_VAL = 23;//A value that ends the current process only it&#x27;s a multiple.
+	public static Random rng = new Random(10);//Random number generator. Add a number into its parameter to fix its seed value
+	public static void main(String[] args) {
+		//Creating process scheduler
+		ProcessScheduler scheduler = new ProcessScheduler();
+		int currProcCount = 0;
+		Process currProcess;
+		printHeader(&quot;Welcome to the\nprocess scheduler\nsimulator&quot;);
+		System.out.println(&quot;\n&quot;);
+		for(int i=0;i&lt;MAX_SIM_TIME;i++)
+		{
+			printHeader(&quot;Time Step &quot;+i);
+			//Possibly add a new process
+			if(rng.nextInt()%RAND_ADD_VAL == 0)
+			{
+				addRandomProcess(scheduler,++currProcCount);
+			}
+			//Possibly remove a process
+			if(rng.nextInt()%RAND_CANCEL_VAL == 0)
+			{
+				printAction(&quot;Cancelling current Process&quot;);
+				scheduler.cancelCurrentProcess();
+			}
+			//Get status of the current process
+			currProcess = scheduler.getCurrentProcess();
+			if(currProcess == null)
+			{
+				printAction(&quot;No processes currently running&quot;);
+			}
+			else if(currProcess.getCompletionTime() &gt; 0.0)
+			{
+				printAction(&quot;Current Process &quot;+currProcess.toString());
+				currProcess.setCompletionTime(currProcess.getCompletionTime()-1.0);
+				printAction(&quot;Updating Completion Time &quot;+currProcess.toString());
+			}
+			else
+			{
+				printAction(&quot;Current Process Complete&quot;);
+				scheduler.runNextProcess();
+				currProcess = scheduler.getCurrentProcess();
+				if(currProcess!=null)
+				{
+					printAction(&quot;New current process &quot;+currProcess.toString());
+				}
+				else
+				{
+					printAction(&quot;No current process&quot;);
+				}
+			}
+			//Check status of the process queue
+			printAction(&quot;Current Process Queue&quot;);
+			scheduler.printProcessQueue();
+
+		}
+	}
+	public static void addRandomProcess(ProcessScheduler scheduler, int count)
+	{
+		String name = &quot;Process&quot;+(count);
+		double randTime = rng.nextDouble()*MAX_PROC_TIME;
+		Process p = new Process(name,randTime);
+		printAction(&quot;Adding a new Process &quot; + p.toString());
+		scheduler.addProcess(p);
+	}
+	public static void printHeader(String data)
+	{
+		System.out.println(&quot;---------------------------\n&quot;+data+&quot;\n---------------------------&quot;);
+	}
+	public static void printAction(String data)
+	{
+		System.out.println(&quot;***&quot;+data+&quot;***&quot;);
+	}
+	
+
+}</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>ProcessScheduler.java</span><a href="coursework/csce145/process/ProcessScheduler.java" download>Download <span class="sr-only">ProcessScheduler.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for ProcessScheduler.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for ProcessScheduler.java"><code>//ceily green
+public class ProcessScheduler {
+
+	//create processes LLQueue of type process
+	public static LLQueue&lt;Process&gt; processes = new LLQueue&lt;Process&gt;();
+	
+	public static Process currentProc;
+	
+	//return currentproc
+	public static Process getCurrentProcess() {
+		return currentProc;
+	}
+	public static void addProcess(Process aProc) {
+		if(currentProc==null)//if there is no currentproccess
+			currentProc=aProc;//currentprocess is parameter
+		//enqueue / add parameter to process LL
+		processes.enqueue(aProc);
+			
+	}
+	public static void runNextProcess() {
+		//currentprocess is the dequeued process/next in list
+		currentProc=processes.dequeue();
+	}
+	
+	public static void cancelCurrentProcess() {
+		
+		currentProc=processes.peek(); //set currentproc to head value
+		processes.dequeue();//remove head value from queue
+		
+	}
+	//run print function
+	public static void printProcessQueue() {
+		processes.print();
+	}
+	
+	
+}</code></pre></details></div></div></details></article><article class="assignment" id="java-order"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Order priority scheduling</h2><p class="assignment-description">The first order starts immediately; pending orders enter a min-heap ranked by original cooking time.</p><ul class="tags"><li>Binary min-heap</li><li>Priority queue</li><li>Scheduling</li></ul><p class="assignment-description complexity">Heap insertion/removal O(log n); each timer tick O(1) until a removal.</p><a class="button lab-launch" href="lab.html?demo=java-order">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">4 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>MinHeap (1).java</span><a href="coursework/csce145/order/MinHeap%20%281%29.java" download>Download <span class="sr-only">MinHeap (1).java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for MinHeap (1).java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for MinHeap (1).java"><code>//ceily green
+public class MinHeap &lt;T extends Comparable&lt;T&gt;&gt;{
+	protected T[] heap;
+	protected int lastIndex;//first null element from the root
+	public static final int DEF_SIZE=128;
+
+	//default constructor
+		public MinHeap() {
+			init(DEF_SIZE);
+		}
+		public MinHeap(int size) {
+			init(size);
+		}
+		//initializes 
+		protected void init(int size) {
+			if(size&gt;=2)
+				heap=(T[])(new Comparable[size]);
+			else
+				heap=(T[])(new Comparable[DEF_SIZE]);
+		}
+		
+		//add method
+		public void add(T aData) {
+			if(heap[heap.length-1]!=null)
+				return;//means heap is full
+			heap[lastIndex]=aData;
+			this.bubbleUp();//bubble up to fix heap
+			lastIndex++;
+		}
+		protected void bubbleUp() {
+			int currIndex=lastIndex;//currIndex is where new element has been added
+			while(currIndex&gt;0&amp;&amp;heap[(currIndex-1)/2].compareTo(heap[currIndex])&gt;0) {//if currIndex is not at root and parent is still greater than currIndex
+				//SWAP
+				T temp = heap[(currIndex-1)/2];
+				heap[(currIndex-1)/2]=heap[currIndex];
+				heap[currIndex]=temp;
+				currIndex=(currIndex-1)/2;
+			}
+		}
+		//remove method
+		public T remove() {
+			if(lastIndex&lt;=0)
+				return null;//empty heap
+			T ret = heap[0];//can only remove root value in heap
+			heap[0]=heap[lastIndex-1];
+			heap[lastIndex-1]=null;
+			lastIndex--;
+			//bubble down
+			this.bubbleDown();
+			return ret;
+		}
+		protected void bubbleDown() {
+			int currIndex =0;
+			while(currIndex*2+1&lt;lastIndex) {
+				int smallIndex=currIndex*2+1;//assume left child is smaller
+				if(currIndex*2+2&lt;lastIndex &amp;&amp; heap[currIndex*2+1].compareTo(heap[currIndex*2+2])&gt;0)
+					smallIndex=currIndex*2+2;//then right child is actually smaller
+				if(heap[currIndex].compareTo(heap[smallIndex])&gt;0) {
+					T temp = heap[currIndex];
+					heap[currIndex]=heap[smallIndex];
+					heap[smallIndex]=temp;
+				}
+				else
+					break;
+				currIndex=smallIndex;
+			}
+		}
+		
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>OrderSchedulerSimulator.java</span><a href="coursework/csce145/order/OrderSchedulerSimulator.java" download>Download <span class="sr-only">OrderSchedulerSimulator.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for OrderSchedulerSimulator.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for OrderSchedulerSimulator.java"><code>/*
+ * Written by JJ Shepherd
+ */
+import java.util.*;
+public class OrderSchedulerSimulator {
+
+	public static final String[] NAMES = {&quot;Alicja Ulderico&quot;,&quot;Philomel Olivette&quot;,&quot;Ines Marleen&quot;,&quot;Frauke George&quot;,&quot;Goodwin Kendra&quot;,
+											&quot;Onesiphoros Davorka&quot;, &quot;Albin Bao&quot;, &quot;Nirmala Erna&quot;, &quot;Imtiyaz Umar&quot;,&quot;Marita Adel&quot;};
+	public static final String[] FOODS = {&quot;Raisin and strawberry yoghurt&quot;,&quot;Roquefort salad&quot;,&quot;Mussels&quot;,&quot;Cuttlefish with rice&quot;,&quot;Sausage with berry salad&quot;,
+											&quot;Mulberry and broccoli salad&quot;,&quot;Feta and apricot salad&quot;,&quot;Chestnut and chorizo soup&quot;,&quot;Spaghetti squash&quot;,&quot;Cheddar and ham sandwich&quot;};
+	public static final int MAX_COOK_TIME = 20;
+	public static final int MIN_COOK_TIME = 5;
+	public static final int TOTAL_ORDERS = 10;
+	public static final String DEC = &quot;-------------------------------------------&quot;;
+	public static void main(String[] args) {
+		Random r = new Random(100);//Fixing the random seed to 100
+		OrderScheduler s = new OrderScheduler();
+		//Creating a sequence of orders
+		Order[] orders = new Order[10];
+		for(int i=0;i&lt;TOTAL_ORDERS;i++)
+		{
+			orders[i] = new Order(NAMES[i],FOODS[i],r.nextInt(MAX_COOK_TIME)+MIN_COOK_TIME,i*5);
+		}
+		System.out.println(DEC+&quot;\nStarting Order Scheduler Simulation\n&quot;+DEC);
+		//Starting the simulation
+		int count = 0;
+		int currOrder = 0;
+		while(true)
+		{
+			System.out.println(DEC+&quot;Minute &quot;+count+DEC);
+			if(currOrder &lt; TOTAL_ORDERS &amp;&amp; count == orders[currOrder].getArrivalTime())
+			{
+				System.out.println(&quot;ORDER ADDED: &quot;+orders[currOrder]);
+				s.addOrder(orders[currOrder]);
+				currOrder++;
+			}
+			if(s.isDone())
+			{
+				System.out.println(&quot;ALL ORDERS COMPLETE&quot;);
+				break;
+			}
+			System.out.println(&quot;Currently Cooking Order:\n&quot;+s.getCurrentOrder());
+			s.advanceOneMinute();
+			count++;
+		}
+		System.out.println(&quot;The average Waiting Time is: &quot;+s.getAverageWaitingTime()+&quot; minutes&quot;);
+	}
+
+}</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>OrderScheduler.java</span><a href="coursework/csce145/order/OrderScheduler.java" download>Download <span class="sr-only">OrderScheduler.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for OrderScheduler.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for OrderScheduler.java"><code>//ceily green
+public class OrderScheduler {
+
+	MinHeap&lt;Order&gt; Orders= new MinHeap&lt;Order&gt;();
+	Order currentOrder;
+	int currMinute=0;
+	int totalOrders=0;
+	int sumWaitingTimes=0;
+	
+	public Order getCurrentOrder() {
+		return currentOrder;//method for the schedulersimulator 
+	}
+	public void addOrder(Order o) {
+		if(currentOrder==null) {//if there is no current order
+			currentOrder=o;
+			totalOrders++;
+		}
+		else {
+			Orders.add(o);//if there is already a current order, add to heap
+			totalOrders++;
+		}
+	}
+	public void advanceOneMinute() {
+		currMinute++;
+		currentOrder.cTLeft--;//subtract one minute from the cooking time left
+		if(currentOrder.cTLeft==0) {
+			int waitTime=currMinute-currentOrder.arrivalTime;
+			sumWaitingTimes+=waitTime;
+			currentOrder=Orders.remove();//returns the smallest value in the heap by removing and removes the smallest
+		}
+	}
+	public boolean isDone() {
+		if(currentOrder==null)
+			return true;
+		else
+			return false;
+	}
+	public double getAverageWaitingTime() {
+		return (double)sumWaitingTimes/(double)totalOrders;//type cast the ints into doubles for correct average waiting time calculation
+	}
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>Order.java</span><a href="coursework/csce145/order/Order.java" download>Download <span class="sr-only">Order.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Order.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Order.java"><code>//ceily green
+public class Order implements Comparable&lt;Order&gt; {
+
+	String customer;
+	String foodOrder;
+	int cookingTime;
+	int arrivalTime;
+	int cTLeft;
+	//default constructor
+	public Order() {
+		this.customer=&quot;none&quot;;
+		this.foodOrder=&quot;none&quot;;
+		this.cookingTime=1;
+		this.arrivalTime=1;
+		this.cTLeft=this.cookingTime;
+	}
+	//paramterized
+	public Order(String c, String fO, int cT, int aT) {
+		if(c==null) 
+			this.customer=&quot;none&quot;;
+		else
+			this.customer=c;
+		if(fO==null)
+			this.foodOrder=&quot;none&quot;;
+		else
+			this.foodOrder=fO;
+		if(cT&lt;0)
+			this.cookingTime=1;
+		else
+			this.cookingTime=cT;
+		if(aT&lt;0)
+			this.arrivalTime=1;
+		else
+			this.arrivalTime=aT;
+		this.cTLeft=cookingTime;
+	}
+	
+	
+	//accessors and mutators
+	public String getCustomer() {
+		return customer;
+	}
+	public void setCustomer(String customer) {
+		if(customer==null)
+			this.customer=&quot;none&quot;;
+		else
+			this.customer = customer;
+	}
+	public String getFoodOrder() {
+		return foodOrder;
+	}
+	public void setFoodOrder(String foodOrder) {
+		if(foodOrder==null)
+			this.foodOrder=&quot;none&quot;;
+		else
+			this.foodOrder = foodOrder;
+	}
+	public int getCookingTime() {
+		return cookingTime;
+	}
+	public void setCookingTime(int cookingTime) {
+		if(cookingTime&lt;0)
+			this.cookingTime=1;
+		else
+			this.cookingTime = cookingTime;
+	}
+	public int getArrivalTime() {
+		return arrivalTime;
+	}
+	public void setArrTime(int arrTime) {
+		if(arrTime&lt;0)
+			this.arrivalTime=1;
+		else
+			this.arrivalTime = arrTime;
+	}
+	public int getcTLeft() {
+		return cTLeft;
+	}
+	public void setcTLeft(int cTLeft) {
+		this.cTLeft = this.cookingTime;
+	}
+	
+	//toString method
+	public String toString() {
+		return &quot;Customer: &quot;+this.customer+&quot;, Order: &quot;+this.foodOrder+&quot;, Cooking Time Left: &quot;+this.cTLeft;
+	}
+	
+	public int compareTo(Order o) {
+		if(this.cookingTime&lt;o.cookingTime)//if this cooking time is less, it has priority
+			return -1;
+		else
+			return 1;
+	}
+	
+	public void cookForOneMinute() {
+		this.cookingTime--;
+	}
+	
+	public boolean isDone() {
+		if(this.cookingTime==0)
+			return true;
+		else
+			return false;
+	}
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-sheep"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Sheep priority scheduling</h2><p class="assignment-description">A non-preemptive scheduler uses a min-heap ordered by shearing time, then name when times tie.</p><ul class="tags"><li>Binary min-heap</li><li>Comparator tie-break</li><li>Scheduling</li></ul><p class="assignment-description complexity">Heap insertion/removal O(log n); O(n) storage.</p><a class="button lab-launch" href="lab.html?demo=java-sheep">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">4 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>Sheep.java</span><a href="coursework/csce145/sheep/Sheep.java" download>Download <span class="sr-only">Sheep.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Sheep.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Sheep.java"><code>//ceily green
+public class Sheep implements Comparable&lt;Sheep&gt;{
+
+	String name;
+	int arrTime;
+	int shearTime;
+	int sTLeft;
+	
+	//parameterized constructor
+	public Sheep(String name, int sT, int aT) {
+		if(name==null)
+			this.name = &quot;none&quot;;
+		else
+			this.name=name;
+		if(sT&lt;0)
+			this.shearTime=1;
+		else
+			this.shearTime=sT;
+		if(aT&lt;0) 
+			this.arrTime=1;
+		else
+			this.arrTime=aT;
+		this.sTLeft=this.shearTime;
+	}
+	//getters and setters
+
+	
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public int getArrTime() {
+		return arrTime;
+	}
+
+	public void setArrTime(int arrTime) {
+		this.arrTime = arrTime;
+	}
+
+	public int getShearTime() {
+		return shearTime;
+	}
+
+	public void setShearTime(int shearTime) {
+		this.shearTime = shearTime;
+	}
+	
+	
+	//toString
+	public String toString() {
+		return this.name + &quot; Shearing time: &quot; +this.shearTime+&quot; Arrival time: &quot;+this.arrTime;
+	}
+	
+	
+	//compare to methods
+	public int compareTo(Sheep s) {
+		if(this.shearTime&lt;s.shearTime)
+			return -1;
+		else if(this.shearTime&gt;s.shearTime)
+			return 1;
+		else return compareToString(s);
+			
+	}
+	public int compareToString(Sheep s) {
+		return this.name.compareTo(s.name);
+	}
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>SheepScheduler.java</span><a href="coursework/csce145/sheep/SheepScheduler.java" download>Download <span class="sr-only">SheepScheduler.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for SheepScheduler.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for SheepScheduler.java"><code>//ceily green
+public class SheepScheduler {
+
+	MinHeap&lt;Sheep&gt; sHeap = new MinHeap&lt;Sheep&gt;();
+	Sheep currentSheep;
+	Sheep[] completedSheep=new Sheep[100];
+	int completedCount=0;
+	int currTime=0;
+	int sumTime=0;
+	
+	public Sheep getCurrentSheep() {
+		return currentSheep;
+	}
+	
+	public int getCompletedCount() {
+		return completedCount;
+	}
+	public void addSheep(Sheep s) {
+		if(currentSheep==null) {
+			currentSheep=s;
+		}
+		else {
+			sHeap.add(s);
+		}
+	}
+	public Sheep[] getCompletedSheep() {
+		return completedSheep;
+	}
+	public void advanceOneMinute() {
+		currTime++;
+		if(currentSheep==null)
+			return;
+		currentSheep.sTLeft--;//shear time minus one min
+		if(currentSheep.sTLeft==0) {
+			//if sheep is done being sheared
+			//add to list of done sheep
+			completedSheep[completedCount]=currentSheep;
+			completedCount++;
+			if(!sHeap.isEmpty())
+				currentSheep=sHeap.remove();
+			else
+				currentSheep=null;
+			
+		}
+	}
+	public boolean isDone() {
+		if(currentSheep==null&amp;&amp;sHeap.isEmpty())
+			return true;
+		else
+			return false;
+	}
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>SheepSchedulerManager.java</span><a href="coursework/csce145/sheep/SheepSchedulerManager.java" download>Download <span class="sr-only">SheepSchedulerManager.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for SheepSchedulerManager.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for SheepSchedulerManager.java"><code>//ceily green
+import java.util.*;
+import java.io.*;
+public class SheepSchedulerManager {
+	public static final String DELIM = &quot;\t&quot;;
+
+	public static void main(String[] args) {
+
+		boolean play = true;
+		while(play){
+			SheepScheduler sSched= new SheepScheduler();
+			int timeCount =0;
+			int count =0;//count to find how many sheep are in file
+			System.out.println(&quot;Enter a sheep file&quot;);
+			Scanner k = new Scanner(System.in);
+			String fileName = k.next();
+			try {//find amount of lines/sheep in file
+				Scanner scanner = new Scanner(new File(fileName));
+				while(scanner.hasNextLine()) {
+					scanner.nextLine();
+					count++;
+				}
+			}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+			Sheep[] sheepArray=new Sheep[count];//create sheep array of size of amount of lines in file
+			try {
+				//populate sheepArray from same file
+				Scanner scanner = new Scanner(new File(fileName));
+				int currIndex=0;//marker of current sheep at index
+				while(scanner.hasNextLine()) {
+					String fileLine=scanner.nextLine();
+					String[] splitLine=fileLine.split(DELIM);
+					//validation
+					if(splitLine.length!=3)
+						continue;
+					//name
+					String sName=splitLine[0];
+					//sheep shear time
+					int sST=Integer.parseInt(splitLine[1]);
+					//sheep arrival time
+					int sAT=Integer.parseInt(splitLine[2]);
+					//populate array
+					sheepArray[currIndex]=new Sheep(sName,sST,sAT);
+					currIndex++;//move index up 1
+				}
+			}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+		
+			//now, must sort the sheepArray by arrival time to not skip any sheep
+			for(int i=1;i&lt;sheepArray.length;i++) {
+				Sheep s=sheepArray[i];
+				int j=i-1;
+				//insertion sort
+				while(j&gt;=0&amp;&amp;sheepArray[j].getArrTime()&gt;s.getArrTime()) {
+					sheepArray[j+1]=sheepArray[j];
+					j--;
+				}
+				sheepArray[j+1]=s;
+			}
+			
+			//now sheep are all sorted by arrival time
+			int currSheep=0;
+			boolean stillSheep=true;
+			while(stillSheep) { //there are still sheep in the heap
+				//check for arrivals at timeCount and print
+				while(currSheep&lt;sheepArray.length&amp;&amp;sheepArray[currSheep].getArrTime()&lt;=timeCount) {
+					//while the currsheep index is &lt; sheeparray length and the current sheep arrival time is &lt;= time
+					sSched.addSheep(sheepArray[currSheep]);//add the sheep that has arrived into the heap	
+					currSheep++;
+				}
+				if(sSched.isDone()) {//if heap is empty
+					stillSheep=false;
+				}
+				sSched.advanceOneMinute();//advance one min
+				timeCount++;//move time by 1
+			}
+				//no more sheep, print schedule
+				System.out.println(&quot;Schedule from the file: &quot;);
+				for(int i=0;i&lt;sSched.getCompletedCount();i++) {//use completed count as length of array
+					Sheep sheep = sSched.getCompletedSheep()[i];//print completedsheep from sheepscheduler
+					System.out.println(sheep);
+				}
+				System.out.println(&quot;Would you like to go again? Enter yes or no&quot;);
+				if(k.next().toLowerCase().equals(&quot;no&quot;)) {
+					System.out.println(&quot;Bye&quot;);
+					play=false;
+				}
+			
+			
+		}
+		
+		
+	}
+
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>MinHeap.java</span><a href="coursework/csce145/sheep/MinHeap.java" download>Download <span class="sr-only">MinHeap.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for MinHeap.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for MinHeap.java"><code>//ceily green
+public class MinHeap &lt;T extends Comparable&lt;T&gt;&gt;{
+	protected T[] heap;
+	protected int lastIndex;//first null element from the root
+	public static final int DEF_SIZE=128;
+
+	//default constructor
+		public MinHeap() {
+			init(DEF_SIZE);
+		}
+		public MinHeap(int size) {
+			init(size);
+		}
+		//initializes 
+		protected void init(int size) {
+			if(size&gt;=2)
+				heap=(T[])(new Comparable[size]);
+			else
+				heap=(T[])(new Comparable[DEF_SIZE]);
+		}
+		
+		//add method
+		public void add(T aData) {
+			if(heap[heap.length-1]!=null)
+				return;//means heap is full
+			heap[lastIndex]=aData;
+			this.bubbleUp();//bubble up to fix heap
+			lastIndex++;
+		}
+		protected void bubbleUp() {
+			int currIndex=lastIndex;//currIndex is where new element has been added
+			while(currIndex&gt;0&amp;&amp;heap[(currIndex-1)/2].compareTo(heap[currIndex])&gt;0) {//if currIndex is not at root and parent is still greater than currIndex
+				//SWAP
+				T temp = heap[(currIndex-1)/2];
+				heap[(currIndex-1)/2]=heap[currIndex];
+				heap[currIndex]=temp;
+				currIndex=(currIndex-1)/2;
+			}
+		}
+		//remove method
+		public T remove() {
+			if(lastIndex&lt;=0)
+				return null;//empty heap
+			T ret = heap[0];//can only remove root value in heap
+			heap[0]=heap[lastIndex-1];
+			heap[lastIndex-1]=null;
+			lastIndex--;
+			//bubble down
+			this.bubbleDown();
+			return ret;
+		}
+		protected void bubbleDown() {
+			int currIndex =0;
+			while(currIndex*2+1&lt;lastIndex) {
+				int smallIndex=currIndex*2+1;//assume left child is smaller
+				if(currIndex*2+2&lt;lastIndex &amp;&amp; heap[currIndex*2+1].compareTo(heap[currIndex*2+2])&gt;0)
+					smallIndex=currIndex*2+2;//then right child is actually smaller
+				if(heap[currIndex].compareTo(heap[smallIndex])&gt;0) {
+					T temp = heap[currIndex];
+					heap[currIndex]=heap[smallIndex];
+					heap[smallIndex]=temp;
+				}
+				else
+					break;
+				currIndex=smallIndex;
+			}
+		}//method to find if lastindex is at 0
+		public boolean isEmpty() {
+		    return lastIndex &lt;= 0;
+		}
+		
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-double"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Doubly linked list</h2><p class="assignment-description">Append numeric nodes, traverse both directions, and unlink a matching value while observing forward and backward links.</p><ul class="tags"><li>Doubly linked list</li><li>Node links</li><li>Linear search</li></ul><p class="assignment-description complexity">Append O(n) in this implementation; search/remove O(n).</p><a class="button lab-launch" href="lab.html?demo=java-double">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">1 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>DoubleDoubleLL.java</span><a href="coursework/csce145/double/DoubleDoubleLL.java" download>Download <span class="sr-only">DoubleDoubleLL.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for DoubleDoubleLL.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for DoubleDoubleLL.java"><code>
+//ceily green
+public class DoubleDoubleLL {
+
+	protected class ListNode{
+		double data;
+		ListNode link;
+		ListNode prevLink;
+		
+		public ListNode(double aData, ListNode aLink, ListNode aPrevLink) {
+			data = aData;
+			link = aLink;
+			prevLink = aPrevLink;
+				
+		}
+		
+	}
+	
+	protected ListNode head;
+	protected ListNode current;
+	protected ListNode previous;
+	
+
+	public DoubleDoubleLL() {
+		head = current = previous = null;
+
+	}
+	
+	public void gotoNext() {
+		if(current==null) 
+			return;
+		previous = current;
+		current = current.link;
+		
+	}
+	
+	public void gotoPrev() {
+		if(current==null) 
+			return;
+		current = current.prevLink;
+	}
+	public void reset() {
+		current=head;
+		previous=null;
+	}
+	public void gotoEnd() {
+		ListNode temp = head;
+		while(temp.link!=null) {
+			temp=temp.link;
+		}
+		current = temp;
+		//set prev
+		previous = temp.prevLink;		
+		
+		}
+	
+	public boolean hasMore() {
+		return current !=null;
+	}
+	
+	public double getCurrent() {
+		if(current == null) 
+			return 0;
+		return current.data;
+		
+	}
+	
+	public void setCurrent(double aData) {
+		if(current == null)
+			return;
+		current.data = aData;
+	}
+	
+	//**important**//
+	public void add(double aData) {
+		ListNode newNode = new ListNode(aData, null, null);
+		if(head==null) {
+			head = current = newNode;
+			return;
+		}
+		ListNode temp = head;
+		while(temp.link!=null) { 
+			temp=temp.link;
+		}
+		//temp is at end of list
+		newNode.prevLink = temp;
+		temp.link = newNode;
+	}
+	
+	public void addAfterCurrent(double aData) {
+		ListNode newNode = new ListNode(aData,null,null);
+		if(current == null)
+			return;
+		
+		current.link = newNode;
+		newNode.prevLink = current;
+		
+		
+	}
+	
+	public void remove(double aData) {
+		ListNode temp = head;
+		while(temp!=null) {
+			if(temp.data == aData) {
+				//checks if there is prev link
+				if(temp.prevLink!=null) {
+					//new link for prev&#x27;s link = temp.link
+					temp.prevLink.link=temp.link;
+				}
+				else {
+					//if there is no prevlink
+					//head=one forward
+					head=temp.link;
+				}
+				if(temp.link!=null) {
+				temp.link.prevLink=temp.prevLink;
+				}
+			}
+			temp=temp.link;
+		}
+	}
+	
+	public void removeCurrent() { //current.prev.link = current.link 
+		//&amp; current.link.previous = current.previous 
+		// &amp; current = current.link
+		if(current == null)
+			return;
+		if(current == head) {
+			head = head.link;
+			current = head;
+			if(current!=null) {
+				current.prevLink=null;
+			}
+		}
+		else {
+			current.prevLink.link=current.link;
+			//check if next exists
+			if(current.link!=null) {
+				current.link.prevLink=current.prevLink;
+			}
+			current=current.link;
+		}
+
+	}
+	
+	public void print() {
+		ListNode temp = head;
+		while(temp != null) {
+			System.out.println(temp.data);
+			temp=temp.link;
+		}
+	}
+	
+	//works
+	public boolean contains(double aData) {
+		ListNode temp = head;
+		
+		while(temp!=null) {
+			if(temp.data == aData) {
+				return true;
+				
+			}
+			temp=temp.link;
+			
+		}
+		return false;
+
+		
+	}
+	
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-shapes"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Shape search tree</h2><p class="assignment-description">Insert rectangles into the generic shape tree, compare by area, and print the tree in order.</p><ul class="tags"><li>Binary search tree</li><li>Comparable</li><li>In-order traversal</li></ul><p class="assignment-description complexity">Insertion O(h), worst-case O(n); traversal O(n).</p><a class="button lab-launch" href="lab.html?demo=java-shapes">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">6 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>Shape.java</span><a href="coursework/csce145/shapes/Shape.java" download>Download <span class="sr-only">Shape.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Shape.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Shape.java"><code>//ceily green
+public abstract class Shape implements Comparable&lt;Shape&gt; {//abstract b/c other classes inherit from it, and i will not initialize it
+double surfaceArea;
+String type;
+	
+public abstract String toFileString();//abstract method that LinkedBST uses for filewriting for each node
+
+	public double getSurfaceArea() {
+		return surfaceArea;
+	}
+	
+	public void setSurfaceArea(double surfaceArea) {
+		this.surfaceArea = surfaceArea;
+	}
+	
+	public String getType() {
+		return type;
+	}
+	
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	public int compareTo(Shape a) {
+		if(a==null)
+			return -1;
+		if(this.surfaceArea&gt;a.surfaceArea)
+			return 1;
+		else if(this.surfaceArea&lt;a.surfaceArea)
+			return -1;
+		else //if neither &gt; or &lt;
+			return compareToString(a);
+	}
+	
+	protected int compareToString(Shape a) {
+		return this.type.compareTo(a.type); 
+	
+	}
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>RightT.java</span><a href="coursework/csce145/shapes/RightT.java" download>Download <span class="sr-only">RightT.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for RightT.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for RightT.java"><code>//ceily green
+public class RightT extends Shape{
+double base;
+double height;
+	
+	public RightT(double b, double h) {
+		if(b&lt;0)
+			this.base = 1;
+		else
+			this.base=b;
+		if(h&lt;0)
+			this.height=1;
+		else
+			this.height=h;
+		this.surfaceArea=(b*h)*.5;
+		this.type = &quot;right triangle&quot;;
+	}
+	
+	public String toString() {
+		return &quot;Right Triangle Base: &quot;+this.base+&quot; Height: &quot;+this.height+&quot; Area: &quot;+this.surfaceArea;
+	}
+	public String toFileString() {
+		//toFileString which puts it in correct format for its type
+
+	    return &quot;Right Triangle\t&quot; + base + &quot;\t&quot; + height;
+	}
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>Rectangle.java</span><a href="coursework/csce145/shapes/Rectangle.java" download>Download <span class="sr-only">Rectangle.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Rectangle.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Rectangle.java"><code>//ceily green
+public class Rectangle extends Shape{
+double width;
+double length;
+
+	public Rectangle(double l, double w) {
+		if(w&lt;0)
+			this.width=1;
+		else
+			this.width=w;
+		if(l&lt;0)
+			this.length=1;
+		else
+			this.length=l;
+		this.surfaceArea=l*w;
+		this.type=&quot;rectangle&quot;;
+	}
+	
+	public String toString() {
+		return &quot;Rectangle Length: &quot;+this.length+&quot; Width: &quot;+this.width+&quot; Area: &quot;+this.surfaceArea;
+	}
+	//toFileString which puts it in correct format for its type
+	public String toFileString() {
+	    return &quot;Rectangle\t&quot; + width + &quot;\t&quot; + length;
+	}
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>LinkedBST (1).java</span><a href="coursework/csce145/shapes/LinkedBST%20%281%29.java" download>Download <span class="sr-only">LinkedBST (1).java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for LinkedBST (1).java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for LinkedBST (1).java"><code>//ceily green
+
+import java.io.*;
+public class LinkedBST &lt;T extends Shape &amp; Comparable&lt;Shape&gt;&gt; {//must extend shape to use shape tofilestring data
+	//each node
+	protected class Node{
+		T data;
+		Node leftChild;
+		Node rightChild;
+		public Node(T aData) {
+			data = aData;
+			leftChild=rightChild=null;
+		}
+	}
+	
+	//create root node
+	protected Node root;
+	public LinkedBST() {
+		root=null;
+	}
+	
+	//add new node
+	//start from root, recursively go left &amp; right until null(leaf) is found
+	//replace null(leaf) reference w/ new node 
+	public void add(T aData) {
+		//if tree is empty
+		if(root==null)
+			root=new Node(aData);
+		else
+			add(root, aData);
+	}
+	//recursive method used by add()
+	//currNode is the current node in the tree
+	protected Node add(Node currNode, T aData) {
+		if(currNode==null)//leaf(null)
+			currNode=new Node(aData);
+		else if(aData.compareTo(currNode.data)&lt;0)//if aData is &lt;0 it is smaller than currNode
+			currNode.leftChild=add(currNode.leftChild,aData);//recursively call add using the leftChild from currNode and aData
+		else if(aData.compareTo(currNode.data)&gt;0)//go right
+			currNode.rightChild=add(currNode.rightChild,aData);//recursively call add using the rightChild from currNode and aData
+		return currNode;
+	}
+	
+	public void remove(T aData) {
+		root=remove(root,aData);
+	}
+	
+	protected Node remove(Node currNode, T aData) {
+		//Search
+		if(currNode==null)
+			return null;//data not found
+		if(aData.compareTo(currNode.data)&lt;0)//aData&lt;currNode, go left
+			currNode.leftChild=remove(currNode.leftChild,aData);
+		else if(aData.compareTo(currNode.data)&gt;0)//go right
+			currNode.rightChild=remove(currNode.rightChild,aData);
+		else{//found data
+
+			//Case 0: found node has no children &amp; 1/2 case 1
+			if(currNode.rightChild==null)
+				return currNode.leftChild;
+			if(currNode.leftChild==null)//Other part of case 1
+				return currNode.rightChild;
+			//if we reach here case2
+			Node temp =findMinInTree(currNode.rightChild);//temp value, calls find min for rightsubtree of currNode
+			currNode.data = temp.data;
+			currNode.rightChild = remove(currNode.rightChild,temp.data);//removes the duplicate
+			
+		}
+		return currNode;
+			
+		
+	}
+	//remove greater
+		public void removeGreaterThan(T aData) {
+			root=removeGreaterThan(root,aData);
+		}
+		protected Node removeGreaterThan(Node currNode, T aData) {
+			//search
+			if(currNode==null)
+				return null;
+			if(aData.compareTo(currNode.data)&gt;=0){
+				//currNode is valid, recurse into rightchild
+				currNode.rightChild=removeGreaterThan(currNode.rightChild,aData);
+				return currNode;
+			}
+			else{
+				//currNode is bigger, needs to be removed and its right children
+				//keep left subtree since it is less &amp; just get rid of right
+				return removeGreaterThan(currNode.leftChild,aData);
+			}
+		}
+	protected Node findMinInTree(Node currNode) {
+		if(currNode==null)
+			return null;
+		if(currNode.leftChild==null)//no more left children
+			return currNode;//curNode is smallest value
+		else//if not keep going left
+			return findMinInTree(currNode.leftChild);
+	}
+	
+	public T printMaxInTree() {
+		return printMaxInTree(root);
+	}
+	
+	protected T printMaxInTree(Node currNode) {
+		if(currNode==null)
+			return null;
+		if(currNode.rightChild==null)//no more right children
+			return currNode.data;//currNode is biggest value, print its data
+		else
+			return printMaxInTree(currNode.rightChild);
+	}
+	//to print, you must traverse, not straight like linear structures
+	public void printPreorder() {
+		printPreorder(root);
+	}
+	protected void printPreorder(Node currNode) {
+		if(currNode==null)
+			return;
+		System.out.println(currNode.data);//PROCESS
+		printPreorder(currNode.leftChild);//recursive call left until it reaches currNode==null, then go to preorder.right
+		printPreorder(currNode.rightChild);//recursive call right until reaches currNode==null
+	}
+	
+	public void writeToFile(PrintWriter w) {
+	    writeToFile(root, w);
+	}
+
+	private void writeToFile(Node currNode, PrintWriter w) {
+	    if (currNode == null)
+	        return;
+	    //goes in-order traversal
+	    writeToFile(currNode.leftChild, w);//recursively calls each
+	    w.println(currNode.data.toFileString());//uses printwriter and prints each line using the node&#x27;s personal fileString method
+	    writeToFile(currNode.rightChild, w);
+	}
+	
+	public boolean search(T aData) {
+		return search(root,aData);
+	}
+	public boolean search(Node currNode, T aData) {
+		if(currNode==null)//leaf
+			return false;
+		if(aData.compareTo(currNode.data)==0)//data found
+			return true;
+		else if(aData.compareTo(currNode.data)&lt;0)//if data is &lt; currNode
+			return search(currNode.leftChild, aData);
+		else//if aData is &gt; currNode.data
+			return search(currNode.rightChild, aData);
+		
+	}
+	
+	
+	
+	public void printInOrder() {
+		printInOrder(root);
+	}
+	
+	protected void printInOrder(Node currNode) {
+		if(currNode==null)
+			return;
+		printInOrder(currNode.leftChild);//recusrive call left until reaches null then print
+		System.out.println(currNode.data);
+		printInOrder(currNode.rightChild);//recursive call right 
+	}
+	
+	public void printPostOrder() {
+		printPostOrder(root);
+	}
+	
+	protected void printPostOrder(Node currNode) {
+		if(currNode==null)
+			return;
+		printPostOrder(currNode.leftChild);
+		printPostOrder(currNode.rightChild);
+		System.out.println(currNode.data);
+	}
+	
+	
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>Circle.java</span><a href="coursework/csce145/shapes/Circle.java" download>Download <span class="sr-only">Circle.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Circle.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Circle.java"><code>//ceily green
+public class Circle extends Shape {
+	double radius;
+	//para constructor 
+	public Circle(double r) {
+		if(r&lt;0)
+			this.radius=1.0;
+		else
+			this.radius=r;
+		this.surfaceArea=(this.radius*this.radius)*Math.PI;
+		this.type=&quot;circle&quot;;
+
+
+	}
+	public double getSurfaceArea() {
+		return radius;
+	}
+	public void setRadius(double radius) {
+		this.radius = radius;
+	}
+	public String getType() {
+		return type;
+	}
+	public void setType(String type) {
+		this.type = type;
+	}
+	
+	public String toString() {
+		return &quot;Circle Radius: &quot; +this.radius+&quot; Area: &quot; + this.surfaceArea;
+	}
+	
+	public String toFileString() {	//toFileString which puts it in correct format for its type
+	    return &quot;Circle\t&quot; + radius;
+	}
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>ShapeManager.java</span><a href="coursework/csce145/shapes/ShapeManager.java" download>Download <span class="sr-only">ShapeManager.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for ShapeManager.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for ShapeManager.java"><code>import java.io.*;
+import java.util.Scanner;
+//ceily green
+public class ShapeManager {
+	public static final String DELIM = &quot;\t&quot;;
+	public static LinkedBST&lt;Shape&gt; sBST = new LinkedBST&lt;Shape&gt;();
+
+	public static void main(String[] args) {
+		
+		System.out.println(&quot;Welcome to the Shape Manager!&quot;);
+		boolean play = true;
+		while(play) {
+		System.out.println();
+		System.out.println(&quot;Enter 1. to read from a file&quot;);
+		System.out.println(&quot;Enter 2. to print a tree traversal&quot;);
+		System.out.println(&quot;Enter 3. to add a shape&quot;);
+		System.out.println(&quot;Enter 4. to remove a shape&quot;);
+		System.out.println(&quot;Enter 5. to search for a shape&quot;);
+		System.out.println(&quot;Enter 6. to find the shape with the max area&quot;);
+		System.out.println(&quot;Enter 7. to remove all shapes greater than a max area&quot;);
+		System.out.println(&quot;Enter 8. to write to a file&quot;);
+		System.out.println(&quot;Enter 0. to quit&quot;);
+	
+		Scanner k = new Scanner(System.in);
+		int pChoice = k.nextInt();
+		k.nextLine();
+			if(pChoice==1) {
+				ShapeManager.readFile();
+			}
+			//print
+			if(pChoice==2) {
+				System.out.println(&quot;Which traversal?&quot;);
+				System.out.println(&quot;Enter 1. for Pre-Order&quot;);
+				System.out.println(&quot;Enter 2. for In-Order&quot;);
+				System.out.println(&quot;Enter 3. for Post-Order&quot;);
+				int tChoice=k.nextInt();
+				if(tChoice==1) {
+					System.out.println(&quot;Printing Pre-Order&quot;);
+					sBST.printPreorder();
+				}
+				else if(tChoice==2) {
+					System.out.println(&quot;Printing In-Order&quot;);
+					sBST.printInOrder();
+				}
+				else if(tChoice==3) {
+					System.out.println(&quot;Printing Post-Order&quot;);
+					sBST.printPostOrder();
+				}
+				else {
+					System.out.println(&quot;Invalid input&quot;);
+					continue;
+				}
+
+			}
+			if(pChoice==3) {
+				ShapeManager.addShape();
+			}
+			if(pChoice==4) {
+				ShapeManager.removeShape();
+			}
+			if(pChoice==5) {
+				ShapeManager.searchShape();
+			}
+			if(pChoice==6) {
+				System.out.println(&quot;The shape with the max area is: &quot;+sBST.printMaxInTree());
+			}
+			if(pChoice==7) {
+				ShapeManager.removeGreater();
+			}
+			if(pChoice==8) {
+				ShapeManager.write();
+			}
+			if(pChoice==0) {
+				play=false;
+			}
+		
+		}
+		
+		System.out.println(&quot;Goodbye&quot;);
+		System.exit(0);
+	}
+
+	
+	
+	//read tasksfile
+
+	public static void readFile() {
+		System.out.println(&quot;Insert file name&quot;);
+		Scanner k = new Scanner(System.in);
+		String fileName = k.next();
+		try {
+			Scanner scanner = new Scanner(new File(fileName));
+			while(scanner.hasNextLine()) {
+				String fileLine = scanner.nextLine().trim();
+				
+				String[] splitLine = fileLine.split(DELIM);
+				
+				
+				//fSType looks at first value of line which is fruit type
+				String fSType = splitLine[0].trim();
+				//add fruit to corresponding class
+				if(fSType.toLowerCase().equals(&quot;circle&quot;)) {
+					//get radius from the value in line
+					String sRadius = splitLine[1].trim();
+					//convert to double
+					double radius = Double.parseDouble(sRadius);
+					//create circle object from radius
+					Shape circle = new Circle(radius);
+					//add to tree
+					sBST.add(circle);
+
+				}
+				if(fSType.toLowerCase().equals(&quot;rectangle&quot;)) {
+					//takes length which is 2nd value in line
+					String sLength = splitLine[1].trim();
+					//takes width which is 3rd value in line
+					String sWidth=splitLine[2].trim();
+					//convert both to double
+					double length = Double.parseDouble(sLength);
+					double width = Double.parseDouble(sWidth);
+					//create rectangle object 
+					Shape rectangle = new Rectangle(length,width);
+					//add to tree
+					sBST.add(rectangle);
+				}
+				if(fSType.toLowerCase().equals(&quot;right triangle&quot;)) {
+					//takes base which is 2nd value
+					String sBase=splitLine[1].trim();
+					//same w height
+					String sHeight=splitLine[2].trim();
+					//convert to double
+					double base = Double.parseDouble(sBase);
+					double height = Double.parseDouble(sHeight);
+					//create RightT object
+					Shape rightT=new RightT(base,height);
+					//add to tree
+					sBST.add(rightT);
+				}
+			}
+			scanner.close();
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+				
+		System.out.println(&quot;Printing In-Order after reading:&quot;);
+		sBST.printInOrder();
+	}
+	
+	
+	
+	//add
+	public static void addShape() {
+		System.out.println(&quot;Enter the type of shape to add&quot;);
+		Scanner k = new Scanner(System.in);
+		String sType = k.nextLine().trim();
+		//if user inputs circle
+		if(sType.toLowerCase().equals(&quot;circle&quot;)) {
+			System.out.println(&quot;Enter radius&quot;);
+			double radius = k.nextDouble();
+			//uses radius input for new circle object
+			Shape circle = new Circle(radius);
+			//add to tree
+			sBST.add(circle);
+		}
+		//if user inputs rectangle
+		else if(sType.toLowerCase().equals(&quot;rectangle&quot;)) {
+			System.out.println(&quot;Enter length&quot;);
+			double length = k.nextDouble();
+			System.out.println(&quot;Enter width&quot;);
+			double width = k.nextDouble();
+			Shape rectangle = new Rectangle(length,width);
+			sBST.add(rectangle);
+		}
+		//if user inputs right triangle
+		else if(sType.toLowerCase().equals(&quot;right triangle&quot;)) {
+			System.out.println(&quot;Enter base&quot;);
+			double base = k.nextDouble();
+			System.out.println(&quot;Enter height&quot;);
+			double height=k.nextDouble();
+			Shape rightT=new RightT(base,height);
+			sBST.add(rightT);
+		}
+		else {
+			System.out.println(&quot;Invalid input&quot;);
+		}
+		
+		
+	}
+	
+	//remove
+	public static void removeShape() {
+		Scanner k = new Scanner(System.in);
+		System.out.println(&quot;Enter the type of shape to remove&quot;);
+		String sType = k.nextLine().trim();
+		//if type is circle
+		if(sType.toLowerCase().equals(&quot;circle&quot;)) {
+			System.out.println(&quot;Enter radius&quot;);
+			double radius = k.nextDouble();
+			//create new circle object to find and remove
+			Shape circle = new Circle(radius);
+			sBST.remove(circle);
+		}
+		else if(sType.toLowerCase().equals(&quot;rectangle&quot;)) {
+			System.out.println(&quot;Enter length&quot;);
+			double length = k.nextDouble();
+			System.out.println(&quot;Enter width&quot;);
+			double width = k.nextDouble();
+			//create new rectangle
+			Shape rectangle = new Rectangle(length,width);
+			//remove from sBST
+			sBST.remove(rectangle);
+		}
+		else if(sType.toLowerCase().equals(&quot;right triangle&quot;)) {
+			System.out.println(&quot;Enter base&quot;);
+			double base = k.nextDouble();
+			System.out.println(&quot;enter height&quot;);
+			double height = k.nextDouble();
+			//create new right tri
+			Shape rightT=new RightT(base,height);
+			sBST.remove(rightT);
+		}
+		else {
+			System.out.println(&quot;Invalid Input&quot;);
+		}
+	}
+	
+	//search for a shape
+	public static void searchShape() {
+		Scanner k = new Scanner(System.in);
+		System.out.println(&quot;Enter the type of shape to search for&quot;);
+		String sType=k.nextLine();
+		//if type is circle
+		if(sType.toLowerCase().equals(&quot;circle&quot;)) {
+			System.out.println(&quot;Enter radius&quot;);
+			double radius = k.nextDouble();
+			//create new circle object to find 
+			Shape circle = new Circle(radius);
+			System.out.println(&quot;Was the shape found?&quot;+sBST.search(circle));
+		}
+		else if(sType.toLowerCase().equals(&quot;rectangle&quot;)) {
+			System.out.println(&quot;Enter length&quot;);
+			double length = k.nextDouble();
+			System.out.println(&quot;Enter width&quot;);
+			double width = k.nextDouble();
+			//create new rectangle
+			Shape rectangle = new Rectangle(length,width);
+			//search from sBST
+			System.out.println(&quot;Was the shape found?&quot;+sBST.search(rectangle));
+
+		}
+		else if(sType.toLowerCase().equals(&quot;right triangle&quot;)) {
+			System.out.println(&quot;Enter base&quot;);
+			double base = k.nextDouble();
+			System.out.println(&quot;enter height&quot;);
+			double height = k.nextDouble();
+			//create new right tri
+			Shape rightT=new RightT(base,height);
+			System.out.println(&quot;Was the shape found?&quot;+sBST.search(rightT));		
+		}
+		else {
+			System.out.println(&quot;Invalid Input&quot;);
+		}
+
+		
+		
+	}
+	//remove shapes greater than a given area
+	public static void removeGreater() {
+		System.out.println(&quot;Enter a max area to remove shapes that have greater than&quot;);
+		Scanner k = new Scanner(System.in);
+		double max=k.nextDouble();
+		//create node to compare based off input
+		Shape temp= new Circle(Math.sqrt(max/Math.PI));
+		sBST.removeGreaterThan(temp);
+	}
+	
+	public static void write() {
+		System.out.println(&quot;Enter file name&quot;);
+		Scanner k = new Scanner(System.in);
+		String fName = k.next();
+
+		try {
+			PrintWriter writer = new PrintWriter(new FileOutputStream(new File(fName)));
+			sBST.writeToFile(writer);
+			writer.close();
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-games"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Video game search</h2><p class="assignment-description">Walk parallel generic linked lists and filter game names and console names using case-insensitive substring matching.</p><ul class="tags"><li>Generic linked list</li><li>Linear search</li><li>Parallel lists</li></ul><p class="assignment-description complexity">Search O(n) list visits plus string matching; append O(n) per record.</p><a class="button lab-launch" href="lab.html?demo=java-games">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">2 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>GameTester.java</span><a href="coursework/csce145/games/GameTester.java" download>Download <span class="sr-only">GameTester.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for GameTester.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for GameTester.java"><code>import java.util.Scanner;
+import java.io.*;
+public class GameTester {
+//ceily green
+	//&quot;./Collection.txt&quot;
+	public static GenLL&lt;String&gt; totalNameList = new GenLL&lt;String&gt;();
+	public static GenLL&lt;String&gt; totalConsoleList = new GenLL&lt;String&gt;();
+	public static GenLL&lt;String&gt; specNameList=new GenLL&lt;String&gt;();
+	public static GenLL&lt;String&gt; specConsoleList=new GenLL&lt;String&gt;();
+	
+	public static final String DELIM = &quot;\t&quot;;
+	public static final int FIELD_AMT = 2;
+
+	public static void main(String[] args) {
+	
+		System.out.println(&quot;Welcome to the Video Game Database&quot;);
+		boolean play = true;
+		while(play) {
+		Scanner k = new Scanner(System.in);
+		System.out.println(&quot;Enter 1 to load database&quot;);
+		System.out.println(&quot;Enter 2 to search database&quot;);
+		System.out.println(&quot;Enter 3 to print current results to console&quot;);
+		System.out.println(&quot;Enter 4 to print current results to a file&quot;);
+		System.out.println(&quot;Enter 0 to quit&quot;);
+		int choice = k.nextInt();
+		//validation check
+		if(choice != 1 &amp;&amp; choice != 2 &amp;&amp; choice != 3 &amp;&amp; choice != 4 &amp;&amp; choice !=0) {
+			System.out.println(&quot;Invalid choice&quot;);
+			continue;
+		}
+		
+		switch(choice) {
+		case 1:
+			try {	
+				//Read text file
+				k.nextLine();
+				System.out.println(&quot;Enter file name&quot;);
+				String fileName = k.next();
+				Scanner fileScanner = new Scanner(new File(fileName));
+				
+				while(fileScanner.hasNextLine()) {
+					String fileLine = fileScanner.nextLine();
+					
+					String[] splitLines = fileLine.split(DELIM);
+					
+					//line validation
+					if(splitLines.length!=FIELD_AMT)
+						continue;
+					String vName = splitLines[0];
+					String vConsole = splitLines[1];
+					
+					totalNameList.add(vName);
+
+					totalConsoleList.add(vConsole);
+					
+				}				
+				}
+			catch(Exception e) {
+				e.printStackTrace();
+				}
+			System.out.println();
+
+			continue;
+			
+		case 2: 
+		System.out.println(&quot;Enter name of the game or &#x27;*&#x27; for all&quot;);
+		String chosenName = k.next();
+		//validation check :D
+		
+			if(chosenName == null) {
+				System.out.println(&quot;Null Value&quot;);
+				continue;
+			}
+		
+		
+		
+		
+			if(chosenName.equals(&quot;*&quot;)) { 
+				
+				System.out.println(&quot;Enter name of console or &#x27;*&#x27; for all&quot;);
+				String chosenConsole=k.next();
+				
+				if(chosenConsole == null) {
+					System.out.println(&quot;Null Value&quot;);
+					continue;
+				}
+				
+				
+				if(chosenConsole.equals(&quot;*&quot;)) {
+					//if chosen name =* and chosen console = *
+					while(totalConsoleList.hasMore()) {
+					System.out.println(totalNameList.getCurrent()+&quot; &quot;+totalConsoleList.getCurrent());
+					specConsoleList.add(totalConsoleList.getCurrent());
+					specNameList.add(totalNameList.getCurrent());
+					totalConsoleList.gotoNext();
+					totalNameList.gotoNext();
+					
+					}
+					totalConsoleList.reset();
+					totalNameList.reset();
+					System.out.println();
+
+					continue;
+				}
+				else{
+					//if chosen name =* and chosen console !=*
+					while(totalConsoleList.hasMore()) {
+					if(totalConsoleList.getCurrent().toLowerCase().contains(chosenConsole.toLowerCase())) {
+						System.out.println(totalNameList.getCurrent()+&quot; &quot;+totalConsoleList.getCurrent());
+						specConsoleList.add(totalConsoleList.getCurrent());
+						specNameList.add(totalNameList.getCurrent());
+						
+
+					}
+					totalConsoleList.gotoNext();
+					totalNameList.gotoNext();
+					
+					}
+					totalConsoleList.reset();
+					totalNameList.reset();
+					System.out.println();
+
+					continue;
+					
+				}//
+				
+				
+			}
+			//if name !=*
+			else {
+				System.out.println(&quot;Enter name of console or &#x27;*&#x27; for all&quot;);
+				String chosenConsole=k.next();
+				//if name !=* &amp;&amp; console = *
+				if(chosenConsole.equals(&quot;*&quot;)) {
+					while(totalNameList.hasMore()) {
+						
+						if(totalNameList.getCurrent().toLowerCase().contains(chosenName.toLowerCase())) {
+							System.out.println(totalNameList.getCurrent()+&quot; &quot;+totalConsoleList.getCurrent());
+							specConsoleList.add(totalConsoleList.getCurrent());
+							specNameList.add(totalNameList.getCurrent());
+														
+						}
+						totalConsoleList.gotoNext();
+						totalNameList.gotoNext();
+
+					
+					}
+					totalConsoleList.reset();
+					totalNameList.reset();
+
+					System.out.println();
+
+					continue;
+					
+					
+					
+					
+				}//if name != * &amp;&amp;  console !=*
+				else{
+					while(totalConsoleList.hasMore()) {
+					if(totalConsoleList.getCurrent().toLowerCase().contains(chosenConsole.toLowerCase())
+							&amp;&amp; totalNameList.getCurrent().toLowerCase().contains(chosenName.toLowerCase())) {
+						System.out.println(totalNameList.getCurrent()+&quot; &quot;+totalConsoleList.getCurrent());
+						specConsoleList.add(totalConsoleList.getCurrent());
+						specNameList.add(totalNameList.getCurrent());
+					}
+					totalConsoleList.gotoNext();
+					totalNameList.gotoNext();
+
+					}
+					totalConsoleList.reset();
+					totalNameList.reset();
+					System.out.println();
+					continue;
+					
+				}
+				}
+			
+			//print results to console
+		case 3:
+			while(specConsoleList.hasMore() &amp;&amp; specNameList.hasMore()) {
+				System.out.println(specNameList.getCurrent() +&quot; &quot;+ specConsoleList.getCurrent());
+				specNameList.gotoNext();
+				specConsoleList.gotoNext();
+				}
+			specNameList.reset();
+			specConsoleList.reset();
+			System.out.println();
+			continue;
+			
+			//print results to file
+		case 4:
+			System.out.println(&quot;Enter file name&quot;);
+			String outputName = k.next();
+			if(outputName == null) {
+				System.out.println(&quot;Null Value&quot;);
+				continue;
+			}
+			try {
+				System.out.println(&quot;Would you like to append? Yes or No&quot;);
+				String aChoice = k.next().toLowerCase();
+				if(aChoice == null) {
+					System.out.println(&quot;Null Value&quot;);
+					continue;
+				}
+				//yes append
+				if(aChoice.equals(&quot;yes&quot;)) {
+					PrintWriter appWriter = new PrintWriter(new FileOutputStream(new File(outputName),true));
+					while(specNameList.hasMore()) {
+						//print each line by line
+						appWriter.println(specNameList.getCurrent() + &quot; &quot; + specConsoleList.getCurrent());
+						specNameList.gotoNext();
+						specConsoleList.gotoNext();
+						}
+					specNameList.reset();
+					specConsoleList.reset();
+					System.out.println();
+					appWriter.close();
+					continue;
+					}
+				
+				//if no append
+				else {
+					PrintWriter writer = new PrintWriter(new FileOutputStream(new File(outputName)));
+					while(specNameList.hasMore()) {
+						//print each line by line
+						writer.println(specNameList.getCurrent() + &quot; &quot; + specConsoleList.getCurrent());
+						specNameList.gotoNext();
+						specConsoleList.gotoNext();
+						}
+					specNameList.reset();
+					specConsoleList.reset();
+					System.out.println();
+					writer.close();
+					continue;
+
+				}
+			
+			}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+			
+		case 0:
+			System.out.println(&quot;Bye&quot;);
+			play = false;
+			
+			
+			
+			
+			
+			
+			
+			}
+			
+		
+			
+			
+		}
+		
+				
+	
+	
+	}
+	}
+
+
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>GenLL (1).java</span><a href="coursework/csce145/games/GenLL%20%281%29.java" download>Download <span class="sr-only">GenLL (1).java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for GenLL (1).java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for GenLL (1).java"><code>//ceily green
+public class GenLL &lt;T&gt;{
+	
+	protected class ListNode{
+		T data;
+		ListNode link;
+		public ListNode(T aData, ListNode aLink) {
+			data = aData;
+			link = aLink;
+		}
+	}
+	protected ListNode head;
+	protected ListNode current;
+	protected ListNode previous; //previous.link == current
+	protected int size;
+	
+	public GenLL() {
+		head = current = previous = null;
+		this.size=0;
+	}
+	
+	public void add(T aData) {//adds to end of linked list
+		
+		ListNode newNode = new ListNode(aData, null);
+		if(head == null) {//empty list
+			head = current= newNode;//if list is empty, set first and current to the newnode
+			this.size =1;
+			return;
+		}
+		ListNode temp = head;
+		while(temp.link != null) 
+			temp = temp.link;
+		
+		//now temp is last node
+		temp.link = newNode;
+		this.size++;
+		
+		
+	}
+	public void print() {
+		/*ListNode temp = head;
+		while(temp != null) {
+			System.out.println(temp.data);
+			temp=temp.link;
+		}*/
+		for(ListNode temp=head; temp!=null; temp=temp.link) 
+			System.out.println(temp.data);
+		
+	}
+	
+	public T getCurrent() {
+		if(current == null)
+			return null;
+		return current.data;
+		
+	}
+	public void setCurrent(T aData) {
+		if(current != null)
+			current.data = aData;
+	}
+	
+	public void gotoNext() {
+		if(current == null)
+			return;
+		previous = current;
+		current = current.link;//sets current to 1 ahead
+		
+	}
+	
+	public void reset() {
+		current = head;
+		previous = null;
+	}
+	public boolean hasMore() {
+		return current != null;
+	}
+	
+	public void addAfterCurrent(T aData) {
+		if(current == null)
+			return;
+		ListNode newNode = new ListNode(aData, current.link);
+		current.link = newNode;
+		this.size++;
+	
+	}
+	
+	public void removeCurrent() {
+		if(current == null)
+			return;
+		if(current == head) {
+			head = head.link;
+			current = head;
+		}
+		else {
+			previous.link = current.link;
+			current = current.link;
+		}
+		this.size--;
+			
+	}
+	
+	public int getSize() {
+		return this.size;
+	}
+	
+	
+	
+	public T getAt(int index) {
+		if(index&lt;0 || index&gt;= this.size)
+			return null;
+		ListNode temp = head;
+		for(int i=0;i&lt;index;i++)
+			temp=temp.link;
+		return temp.data;
+	}
+	
+	public void setAt(int index, T aData) {
+		if(index&lt;0 || index&gt;=this.size || aData == null)
+			return;
+		ListNode temp = head;
+		for(int i=0;i&lt;index;i++)
+			temp = temp.link;
+		temp.data = aData;
+	}
+	
+	public void showList() {
+		//temp node starts at head
+		//as long as node is not empty
+		//node moves to its link
+		for(ListNode temp = head; temp!=null;temp=temp.link)
+			System.out.println(temp.data);
+	}
+	
+	public boolean contains(T game) {
+		boolean check = false;
+		for(ListNode temp = head; temp!=null; temp=temp.link) {
+			if(temp.data.equals(game)){
+					check = true;
+					return check;
+			}
+			
+		}
+		return check;
+	}
+
+	
+	
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-triangle"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Recursive triangle</h2><p class="assignment-description">Watch midpoint subdivision carve a triangular fractal. The width input controls the same PIXEL_LIMIT stopping rule as the Java code.</p><ul class="tags"><li>Recursion</li><li>Divide and conquer</li><li>Call stack</li></ul><p class="assignment-description complexity">O(3^d) recursive calls for depth d; O(d) call-stack space.</p><a class="button lab-launch" href="lab.html?demo=java-triangle">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">2 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>Triangle.java</span><a href="coursework/csce145/triangle/Triangle.java" download>Download <span class="sr-only">Triangle.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Triangle.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Triangle.java"><code>//ceily green
+
+
+import java.awt.*;
+import javax.swing.*;
+import java.util.*;
+
+public class Triangle extends Canvas {
+    private static final double PIXEL_LIMIT = 40;
+
+	public static void main(String[] args) {
+		//create frame to hold window
+		JFrame frame = new JFrame(&quot;Triangle&quot;);
+		//sets width and height
+		frame.setSize(800,1200);
+		Triangle t = new Triangle();
+		frame.add(t);
+		//frame cannot be visible until set
+		frame.setVisible(true);
+		//
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+	}
+	
+	
+	
+	//called by setVisible
+		public void paint(Graphics g) {			
+			//bottom left cords
+			Point a = new Point(0,600);
+			//top middle cords
+			Point b = new Point(300,0);
+			//bottom right cords
+			Point c = new Point(600,600);
+			
+			
+			//draw first tri
+			int[] xPs= {a.x,b.x,c.x};
+			int[] yPs= {a.y,b.y,c.y};
+			
+			g.setColor(Color.black);
+			g.fillPolygon(xPs, yPs, 3);
+
+			//recursive call
+			drawTri(a,b,c,g);
+		}
+
+		
+		//recursion
+		public void drawTri(Point a, Point b, Point c,Graphics g) {
+	    int side = 900;
+	        //checks if x value for 3rd point is &lt;4
+	        if (c.x-a.x &lt;= PIXEL_LIMIT) {
+	            return;
+	        }
+			// calculate midpoints
+	        Point mAB = new Point((a.x + b.x) / 2, (a.y + b.y) / 2); //pointA.x + pointB.x /2, a.y+b.y/2
+	        Point mBC = new Point((b.x + c.x) / 2, (b.y + c.y) / 2);//b.x+c.x/2 etc
+	        Point mCA = new Point((c.x + a.x) / 2, (c.y + a.y) / 2);
+			
+			//populate new midpoint arrays for fillpoly
+			int[] xMid = {mAB.x, mBC.x, mCA.x};
+			int[] yMid = {mAB.y, mBC.y, mCA.y};
+			g.setColor(Color.WHITE);
+			g.fillPolygon(xMid, yMid, 3);			
+		
+			//recursive, takes original triangle a,b,c points and uses new midpoints 
+		    drawTri(a, mAB, mCA, g);
+		    drawTri(mAB, b, mBC, g);
+		    drawTri(mCA, mBC, c, g);
+			
+			
+			
+			
+		}
+		
+		
+		
+		
+		
+
+
+
+
+}
+
+
+
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>Point.java</span><a href="coursework/csce145/triangle/Point.java" download>Download <span class="sr-only">Point.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Point.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Point.java"><code>//ceily green
+public class Point {
+	int x;//x for each point
+	int y;//y for each point
+	
+	public Point(int x, int y) {//paramterized constructor 
+		this.x = x;
+		this.y = y;
+	}
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-sort"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Linked list &amp; merge sort</h2><p class="assignment-description">Count non-overlapping occurrences of “sort” in each string, then merge-sort the paired counts and strings.</p><ul class="tags"><li>Generic linked list</li><li>Merge sort</li><li>Stable merge</li></ul><p class="assignment-description complexity">Merge sort O(n log n) time, O(n) auxiliary storage; list loading O(n²).</p><a class="button lab-launch" href="lab.html?demo=java-sort">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">2 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>Sort.java</span><a href="coursework/csce145/sort/Sort.java" download>Download <span class="sr-only">Sort.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Sort.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Sort.java"><code>//ceily green
+
+import java.util.Scanner;
+public class Sort {
+
+	public static void main(String[] args) {
+		//play again boolean
+		boolean play = true;
+		while(play) {
+			//creates data structure
+			GenLL&lt;String&gt; array = new GenLL&lt;String&gt;();
+			
+			int count=0;
+			//quit check
+			boolean quit= false;
+			System.out.println(&quot;Enter any number of strings and it will be sorted by SORT&#x27;s. Once done, enter &#x27;quit&#x27;&quot;);
+			Scanner k = new Scanner(System.in);
+			
+			while(!quit) {
+				String line = k.nextLine().toLowerCase();
+				if(line.equals(&quot;quit&quot;)) {
+					quit=true;
+				}
+				else {
+					array.add(line);
+				}
+			}
+			array.reset();
+			//create string[] for lines from LL
+			String[] lines = new String[array.getSize()];
+			for(int i=0;i&lt;lines.length;i++) {
+				lines[i] = array.getCurrent();
+				array.gotoNext();
+			}
+			array.reset();
+			
+			int[] sortAmt = new int[array.getSize()];
+			//finds amount of sort in each line
+			for(int i=0; i&lt;sortAmt.length;i++) {
+				String currLine = array.getCurrent();
+				int countSort=0;
+				int index=0;
+				//while there are &quot;sorts&quot;, will return 0 instead of -1
+				while ((index = currLine.indexOf(&quot;sort&quot;, index)) != -1) {
+					//count increases
+			        countSort++;      
+			        //index increases by 4 since sort = 4 chars
+			        index += 4;       
+			    }
+				
+				//count stored into i for sortAmt
+				sortAmt[i]=countSort;
+				array.gotoNext();
+				
+			}
+			
+			
+			System.out.println(&quot;sorting....&quot;);
+			mergeSort(sortAmt,lines);
+			for(int i =0;i&lt;lines.length;i++) {
+				System.out.println(lines[i]);
+			}
+			System.out.println(&quot;Would you like to sort more? Enter no to quit&quot;);
+			if(k.nextLine().toLowerCase().equals(&quot;no&quot;)) {
+				System.out.println(&quot;Bye....&quot;);
+				play=false;
+			}
+						
+		}
+	}
+
+	//O(lg(N)
+	//mergesort with implemented String[] so it can sort string[]
+		public static void mergeSort(int[] a, String[] s) {
+			int size=a.length;
+			if(size&lt;2)//reaches single numeric elements
+				return;
+			int mid = size/2;
+			int leftSize=mid;
+			int rightSize=size-mid;
+			int[] left = new int[leftSize];
+			int[] right = new int[rightSize];
+			String[] leftS = new String[leftSize];
+		    String[] rightS = new String[rightSize];
+			for(int i=0; i&lt;mid;i++) {
+				left[i]=a[i];
+				leftS[i] = s[i];
+			}
+			for(int i=mid;i&lt;size;i++) {
+				right[i-mid]=a[i]; //i-mid avoids out of bound exception
+		        rightS[i-mid] = s[i];
+
+			}
+			mergeSort(left, leftS);
+			mergeSort(right, rightS);
+			merge(left,right,a,leftS,rightS,s);//merges them back together
+		}
+		
+		
+		public static void merge(int[] left,int[] right, int a[],String[] leftS, String[] rightS,String[] s) {
+			int leftSize = left.length;
+			int rightSize=right.length;
+			int i=0;//left
+			int j=0;//right
+			int k=0;//merged array a
+			
+			while(i&lt;leftSize &amp;&amp; j&lt;rightSize) {
+				if(left[i]&lt;=right[j]) {
+					a[k]=left[i];
+					s[k]=leftS[i];
+					i++;
+					k++;
+				}
+				else {
+					//right is less
+					a[k]=right[j];
+					s[k]=rightS[j];
+					j++;
+					k++;
+				}
+			}
+			while(i&lt;leftSize) {
+				a[k]=left[i];
+				s[k]=leftS[i];
+				i++;
+				k++;
+			}
+			while(j&lt;rightSize) {
+				a[k]=right[j];
+				s[k]=rightS[j];
+				j++;
+				k++;
+			}
+		}
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>GenLL.java</span><a href="coursework/csce145/sort/GenLL.java" download>Download <span class="sr-only">GenLL.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for GenLL.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for GenLL.java"><code>
+public class GenLL &lt;T&gt;{
+	//ceily green
+	protected class ListNode{
+		T data;
+		ListNode link;
+		public ListNode(T aData, ListNode aLink) {
+			data = aData;
+			link = aLink;
+		}
+	}
+	protected ListNode head;
+	protected ListNode current;
+	protected ListNode previous; //previous.link == current
+	protected int size;
+	
+	public GenLL() {
+		head = current = previous = null;
+		this.size=0;
+	}
+	
+	public void add(T aData) {//adds to end of linked list
+		
+		ListNode newNode = new ListNode(aData, null);
+		if(head == null) {//empty list
+			head = current= newNode;//if list is empty, set first and current to the newnode
+			this.size =1;
+			return;
+		}
+		ListNode temp = head;
+		while(temp.link != null) 
+			temp = temp.link;
+		
+		//now temp is last node
+		temp.link = newNode;
+		this.size++;
+		
+		
+	}
+	public void print() {
+		/*ListNode temp = head;
+		while(temp != null) {
+			System.out.println(temp.data);
+			temp=temp.link;
+		}*/
+		for(ListNode temp=head; temp!=null; temp=temp.link) 
+			System.out.println(temp.data);
+		
+	}
+	
+	public T getCurrent() {
+		if(current == null)
+			return null;
+		return current.data;
+		
+	}
+	public void setCurrent(T aData) {
+		if(current != null)
+			current.data = aData;
+	}
+	
+	public void gotoNext() {
+		if(current == null)
+			return;
+		previous = current;
+		current = current.link;//sets current to 1 ahead
+		
+	}
+	
+	public void reset() {
+		current = head;
+		previous = null;
+	}
+	public boolean hasMore() {
+		return current != null;
+	}
+	
+	public void addAfterCurrent(T aData) {
+		if(current == null)
+			return;
+		ListNode newNode = new ListNode(aData, current.link);
+		current.link = newNode;
+		this.size++;
+	
+	}
+	
+	public void removeCurrent() {
+		if(current == null)
+			return;
+		if(current == head) {
+			head = head.link;
+			current = head;
+		}
+		else {
+			previous.link = current.link;
+			current = current.link;
+		}
+		this.size--;
+			
+	}
+	
+	public int getSize() {
+		return this.size;
+	}
+	
+	
+	
+	public T getAt(int index) {
+		if(index&lt;0 || index&gt;= this.size)
+			return null;
+		ListNode temp = head;
+		for(int i=0;i&lt;index;i++)
+			temp=temp.link;
+		return temp.data;
+	}
+	
+	public void setAt(int index, T aData) {
+		if(index&lt;0 || index&gt;=this.size || aData == null)
+			return;
+		ListNode temp = head;
+		for(int i=0;i&lt;index;i++)
+			temp = temp.link;
+		temp.data = aData;
+	}
+	
+	public boolean contains(T aData) {
+		ListNode temp = head;
+		
+		while(temp!=null) {
+			if(temp.data == aData) {
+				return true;
+				
+			}
+			temp=temp.link;
+			
+		}
+		return false;
+
+		
+	}
+//
+//	public int containAmt(T aData) {
+//		ListNode temp = head;
+//		while(temp!=null) {
+//			if(temp.data.toString().split(aData)) {
+//				
+//			}
+//		}
+//	}
+	
+}
+</code></pre></details></div></div></details></article><article class="assignment" id="java-fruit"><p class="eyebrow">JAVA / DATA STRUCTURES & ALGORITHMS</p><h2>Fruit search tree</h2><p class="assignment-description">Insert fruits by weight, break ties by type, and inspect preorder, in-order, or postorder traversal.</p><ul class="tags"><li>Binary search tree</li><li>Comparable</li><li>Tree traversal</li></ul><p class="assignment-description complexity">Insertion O(h), worst-case O(n); traversal O(n).</p><a class="button lab-launch" href="lab.html?demo=java-fruit">Open interactive lab <span aria-hidden="true">↗</span></a><details class="assignment-sources"><summary>Original source files <span class="small-label">3 FILES</span><span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>FruitTreeTester.java</span><a href="coursework/csce145/fruit/FruitTreeTester.java" download>Download <span class="sr-only">FruitTreeTester.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for FruitTreeTester.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for FruitTreeTester.java"><code>//Ceily Green
+
+import java.io.*;
+import java.util.Scanner;
+
+public class FruitTreeTester {
+
+	public static final String DELIM = &quot;\t&quot;;
+	
+	public static void main(String[] args) {
+
+		//creates LinkedBST for Fruit
+		LinkedBST&lt;Fruit&gt; fBST = new LinkedBST&lt;Fruit&gt;();
+		
+		System.out.println(&quot;Enter file name&quot;);
+		Scanner k = new Scanner(System.in);
+		String fileName = k.next();
+		try {
+			Scanner scanner = new Scanner(new File(fileName));
+			while(scanner.hasNextLine()) {
+				String fileLine = scanner.nextLine().trim();
+				
+				String[] splitLine = fileLine.split(DELIM);
+				
+				//validate
+				if(splitLine.length!=2)
+					continue;
+				
+				//fType looks at first value of line
+				String fType = splitLine[0].trim();
+				//fSWeight looks at second value of line
+				String fSWeight = splitLine[1].trim();
+				//turn fType to lowercase
+				fType=fType.toLowerCase();
+				//parse String value of weight into double
+				double fWeight = Double.parseDouble(fSWeight);
+
+				
+				//validate
+				if((fType.equals(&quot;apple&quot;)||fType.equals(&quot;banana&quot;)||fType.equals(&quot;orange&quot;)||fType.equals(&quot;kiwi&quot;)||fType.equals(&quot;tomato&quot;)) 
+						&amp;&amp; fWeight&gt;0) {
+					Fruit fruit = new Fruit(fType, fWeight);
+					fBST.add(fruit);
+				}
+			}
+		}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+		
+		
+		System.out.println(&quot;Values added!&quot;);
+		System.out.println(&quot;Printing Preorder:&quot;);
+		fBST.printPreorder();
+		System.out.println(&quot;Printing In-Order:&quot;);
+		fBST.printInOrder();
+		System.out.println(&quot;Printing Post-Order:&quot;);
+		fBST.printPostOrder();
+		
+
+		System.out.println(&quot;Deleting root fruit: apple	0.4859853412170728&quot;);
+		fBST.remove(fBST.root.data);
+		System.out.println(&quot;Fruit removed! Printing in In-Order&quot;);
+		fBST.printInOrder();
+	}
+
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>Fruit.java</span><a href="coursework/csce145/fruit/Fruit.java" download>Download <span class="sr-only">Fruit.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for Fruit.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for Fruit.java"><code>//ceily green
+public class Fruit implements Comparable&lt;Fruit&gt; {
+
+	double weight;
+	String type;
+	
+	//default constructor
+	public Fruit() {
+		this.weight = 1.0;
+		this.type = &quot;apple&quot;;
+	}
+	
+	//parameterized constructor
+	public Fruit(String aType, double aWeight) {
+		//type validation
+		if(!aType.equals(&quot;apple&quot;)&amp;&amp;!aType.equals(&quot;banana&quot;)&amp;&amp;!aType.equals(&quot;orange&quot;)&amp;&amp;!aType.equals(&quot;kiwi&quot;)&amp;&amp;!aType.equals(&quot;tomato&quot;))
+			this.type = &quot;apple&quot;;
+		else
+			this.type = aType;
+		//weight validation
+		if(aWeight&gt;0)
+			this.weight = aWeight;
+		else
+			this.weight = 1.0;
+	}
+	
+	//weight accessor
+	public double getWeight() {
+		return this.weight;
+	}
+	//weight mutator
+	public void setWeight(double weight) {
+		if(weight&gt;0)
+			this.weight = weight;
+		else
+			this.weight = 1.0;
+	}
+	//type accessor
+	public String getType() {
+		return type;
+	}
+	//type mutator
+	public void setType(String aType) {
+		if(!aType.equals(&quot;apple&quot;)&amp;&amp;!aType.equals(&quot;banana&quot;)&amp;&amp;!aType.equals(&quot;orange&quot;)&amp;&amp;!aType.equals(&quot;kiwi&quot;)&amp;&amp;!aType.equals(&quot;tomato&quot;))
+			this.type = &quot;apple&quot;;
+		else
+			this.type = aType;	
+		}
+	//toString method
+	public String toString() {
+		return &quot;Type: &quot; +this.type+&quot; Weight: &quot;+this.weight;
+	}
+	
+	public int compareTo(Fruit f) {
+		if(f==null)
+			return -1;
+		if(this.weight&gt;f.weight)
+			return 1;
+		else if(this.weight&lt;f.weight)
+			return -1;
+		else //if neither &gt; or &lt;
+			return compareToString(f);
+			
+	}
+	protected int compareToString(Fruit f) {
+		
+		return this.type.compareTo(f.type); 
+		
+			
+	}
+	
+}
+</code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>LinkedBST.java</span><a href="coursework/csce145/fruit/LinkedBST.java" download>Download <span class="sr-only">LinkedBST.java</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for LinkedBST.java</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for LinkedBST.java"><code>//ceily green
+
+
+public class LinkedBST &lt;T extends Comparable&lt;T&gt;&gt; {
+	//each node
+	protected class Node{
+		T data;
+		Node leftChild;
+		Node rightChild;
+		public Node(T aData) {
+			data = aData;
+			leftChild=rightChild=null;
+		}
+	}
+	
+	//create root node
+	protected Node root;
+	public LinkedBST() {
+		root=null;
+	}
+	
+	//add new node
+	//start from root, recursively go left &amp; right until null(leaf) is found
+	//replace null(leaf) reference w/ new node 
+	public void add(T aData) {
+		//if tree is empty
+		if(root==null)
+			root=new Node(aData);
+		else
+			add(root, aData);
+	}
+	//recursive method used by add()
+	//currNode is the current node in the tree
+	protected Node add(Node currNode, T aData) {
+		if(currNode==null)//leaf(null)
+			currNode=new Node(aData);
+		else if(aData.compareTo(currNode.data)&lt;0)//if aData is &lt;0 it is smaller than currNode
+			currNode.leftChild=add(currNode.leftChild,aData);//recursively call add using the leftChild from currNode and aData
+		else if(aData.compareTo(currNode.data)&gt;0)//go right
+			currNode.rightChild=add(currNode.rightChild,aData);//recursively call add using the rightChild from currNode and aData
+		return currNode;
+	}
+	
+	public void remove(T aData) {
+		root=remove(root,aData);
+	}
+	
+	protected Node remove(Node currNode, T aData) {
+		//Search
+		if(currNode==null)
+			return null;//data not found
+		if(aData.compareTo(currNode.data)&lt;0)//aData&lt;currNode, go left
+			currNode.leftChild=remove(currNode.leftChild,aData);
+		else if(aData.compareTo(currNode.data)&gt;0)//go right
+			currNode.rightChild=remove(currNode.rightChild,aData);
+		else{//found data
+
+			//Case 0: found node has no children &amp; 1/2 case 1
+			if(currNode.rightChild==null)
+				return currNode.leftChild;
+			if(currNode.leftChild==null)//Other part of case 1
+				return currNode.rightChild;
+			//if we reach here case2
+			Node temp =findMinInTree(currNode.rightChild);//temp value, calls find min for rightsubtree of currNode
+			currNode.data = temp.data;
+			currNode.rightChild = remove(currNode.rightChild,temp.data);//removes the duplicate
+			
+		}
+		return currNode;
+			
+		
+	}
+	protected Node findMinInTree(Node currNode) {
+		if(currNode==null)
+			return null;
+		if(currNode.leftChild==null)//no more left children
+			return currNode;//curNode is smallest value
+		else//if not keep going left
+			return findMinInTree(currNode.leftChild);
+	}
+	//to print, you must traverse, not straight like linear structures
+	public void printPreorder() {
+		printPreorder(root);
+	}
+	protected void printPreorder(Node currNode) {
+		if(currNode==null)
+			return;
+		System.out.println(currNode.data);//PROCESS
+		printPreorder(currNode.leftChild);//recursive call left until it reaches currNode==null, then go to preorder.right
+		printPreorder(currNode.rightChild);//recursive call right until reaches currNode==null
+	}
+	
+	
+	
+	public boolean search(T aData) {
+		return search(root,aData);
+	}
+	public boolean search(Node currNode, T aData) {
+		if(currNode==null)//leaf
+			return false;
+		if(aData.compareTo(currNode.data)==0)//data found
+			return true;
+		else if(aData.compareTo(currNode.data)&lt;0)//if data is &lt; currNode
+			return search(currNode.leftChild, aData);
+		else//if aData is &gt; currNode.data
+			return search(currNode.rightChild, aData);
+		
+	}
+	
+	
+	
+	public void printInOrder() {
+		printInOrder(root);
+	}
+	
+	protected void printInOrder(Node currNode) {
+		if(currNode==null)
+			return;
+		printInOrder(currNode.leftChild);//recusrive call left until reaches null then print
+		System.out.println(currNode.data);
+		printInOrder(currNode.rightChild);//recursive call right 
+	}
+	
+	public void printPostOrder() {
+		printPostOrder(root);
+	}
+	
+	protected void printPostOrder(Node currNode) {
+		if(currNode==null)
+			return;
+		printPostOrder(currNode.leftChild);
+		printPostOrder(currNode.rightChild);
+		System.out.println(currNode.data);
+	}
+	
+	
+	
+}
+</code></pre></details></div></div></details></article></main><footer class="wrap site-footer"><a href="index.html#work">← Portfolio</a><p>Ceily Green · Java coursework</p><a href="csce240.html">Explore C++ ↗</a></footer></body></html>
