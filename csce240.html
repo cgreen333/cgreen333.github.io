@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore five of Ceily Green's CSCE 240 C++ assignments, with source previews and file downloads."><meta name="theme-color" content="#1e1e2e"><title>CSCE 240 · C++ Coursework — Ceily Green</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="coursework.css"><link rel="stylesheet" href="theme.css">
 </head>
 <body><a class="skip-link" href="#main">Skip to coursework</a><header class="site-header"><a class="wordmark" href="index.html" aria-label="Ceily Green, home">cg<span>.</span></a><nav aria-label="Coursework navigation"><a href="index.html#work">← Portfolio</a><a href="#assignments">Assignments ↓</a></nav></header>
-<main id="main" class="wrap coursework-page"><section class="course-intro"><p class="eyebrow">COURSEWORK / CSCE 240</p><h1>Thinking in C++<span class="accent">.</span></h1><p class="course-lead">Five assignments exploring the path from control flow and functions to dynamic memory and polymorphism.</p><p class="muted course-context">University of South Carolina · C++ coursework</p><nav class="assignment-nav" aria-label="Jump to assignment"><a href="#program-1">01 / Number base conversion</a><a href="#program-2">02 / Primes &amp; purchase functions</a><a href="#program-3">03 / Arrays, strings &amp; matrices</a><a href="#assignment-4">04 / Height classes &amp; dynamic storage</a><a href="#assignment-5">05 / A polymorphic question hierarchy</a></nav></section><a class="button lab-launch" href="lab.html?demo=cpp-base">Enter the interactive lab ↗</a><section class="quality-panel compact-quality" aria-label="Reviewed C++ quality"><p class="eyebrow">REVIEWED VERSIONS</p><h2>Style checked. Memory ownership made explicit.</h2><p>All 19 files in the reviewed variants pass Google C++ style checks with cpplint. RAII-managed arrays, boundary checks, and allocation-failure tests support careful memory management.</p><ul class="tags"><li>cpplint: 19 / 19</li><li>27 instructor test targets</li><li>RAII ownership</li></ul><a class="text-link" href="cpp-review.html">Explore the reviewed code & verification ↗</a></section><div id="assignments"><p class="source-note">Source files are presented as submitted, including original comments and starter-code attribution. Some uploads contain only part of an assignment; file availability is noted below.</p><article class="assignment" id="program-1"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 01</span><span class="small-label">1 SOURCE FILE</span></div><h2>Number base conversion</h2><p class="assignment-description">Converts signed values from bases 2–9 into decimal, checks input digits, and tracks the largest value entered.</p><ul class="tags" aria-label="Concepts"><li>Arithmetic</li><li>Input validation</li><li>Control flow</li></ul><p class="availability"><span class="small-label">IN THIS UPLOAD</span><br>A standalone console program with a main function, plus the instructor’s six sample input/output cases and checkers.</p><a class="button lab-launch" href="lab.html?demo=cpp-base">Open interactive lab <span aria-hidden="true">↗</span></a><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>program1.cc</span><a href="coursework/csce240/program-1/program1.cc" download>Download <span class="sr-only">program1.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for program1.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for program1.cc"><code>// Copyright 2026 chgreen
+<main id="main" class="wrap coursework-page"><section class="course-intro"><p class="eyebrow">COURSEWORK / CSCE 240</p><h1>C++ coursework</h1><p class="course-lead">Five CSCE 240 assignments, with code and demos.</p><p class="muted course-context">University of South Carolina · C++ coursework</p><nav class="assignment-nav" aria-label="Jump to assignment"><a href="#program-1">01 / Number base conversion</a><a href="#program-2">02 / Primes &amp; purchase functions</a><a href="#program-3">03 / Arrays, strings &amp; matrices</a><a href="#assignment-4">04 / Height classes &amp; dynamic storage</a><a href="#assignment-5">05 / A polymorphic question hierarchy</a></nav></section><a class="button lab-launch" href="lab.html?demo=cpp-base">Enter the interactive lab ↗</a><section class="quality-panel compact-quality" aria-label="Reviewed C++ quality"><h2>Reviewed code</h2><p>All 19 reviewed files pass cpplint. Tests also check array bounds and cleanup.</p><ul class="tags"><li>cpplint: 19 / 19</li><li>27 instructor test targets</li><li>RAII ownership</li></ul><a class="text-link" href="cpp-review.html">Checks &amp; reviewed files ↗</a></section><div id="assignments"><p class="source-note">Original submissions, instructor files, and separate reviewed versions.</p><article class="assignment" id="program-1"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 01</span><span class="small-label">1 SOURCE FILE</span></div><h2>Number base conversion</h2><p class="assignment-description">Convert numbers from bases 2–9 and find the largest.</p><ul class="tags" aria-label="Concepts"><li>Arithmetic</li><li>Input validation</li><li>Control flow</li></ul><a class="button lab-launch" href="lab.html?demo=cpp-base">Try demo ↗</a><details class="assignment-sources"><summary>Original files (1)<span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>program1.cc</span><a href="coursework/csce240/program-1/program1.cc" download>Download <span class="sr-only">program1.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for program1.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for program1.cc"><code>// Copyright 2026 chgreen
 #include&lt;iostream&gt;
 
 using std::cout;
@@ -17,7 +17,7 @@ int main() {
   do {
     cin &gt;&gt; value &gt;&gt; base &gt;&gt; choice;
     if ( base &lt; 2 || base &gt; 9 ) {
-      cout &lt;&lt; &quot;Base Not Accepted&quot; &lt;&lt; endl;
+      cout &lt;&lt; "Base Not Accepted" &lt;&lt; endl;
       return 0;
     }
     int checkValue = value;
@@ -33,7 +33,7 @@ int main() {
       int digit = checkValue % 10;
 
       if ( digit &gt;= base ) {
-        cout &lt;&lt; &quot;Invalid Digit(s) in Number&quot; &lt;&lt; endl;
+        cout &lt;&lt; "Invalid Digit(s) in Number" &lt;&lt; endl;
         return 0;
       }
       decimal = decimal + digit * i;
@@ -51,24 +51,24 @@ int main() {
       largestNum = decimal;
       largestBase = count;
     }
-  } while ( choice == &#x27;y&#x27;);
+  } while ( choice == 'y');
 
   if ( largestBase == 1 )
-    cout &lt;&lt; &quot;Of the &quot; &lt;&lt; count &lt;&lt; &quot; values input, the &quot; &lt;&lt; largestBase &lt;&lt;
-&quot;st value entered &quot; &lt;&lt; &quot;(&quot; &lt;&lt; largestNum &lt;&lt; &quot;)&quot; &lt;&lt; &quot; was the largest&quot; &lt;&lt; endl;
+    cout &lt;&lt; "Of the " &lt;&lt; count &lt;&lt; " values input, the " &lt;&lt; largestBase &lt;&lt;
+"st value entered " &lt;&lt; "(" &lt;&lt; largestNum &lt;&lt; ")" &lt;&lt; " was the largest" &lt;&lt; endl;
   else if ( largestBase == 2 )
-    cout &lt;&lt; &quot;Of the &quot; &lt;&lt; count &lt;&lt; &quot; values input, the &quot; &lt;&lt; largestBase &lt;&lt;
-&quot;nd value entered &quot; &lt;&lt; &quot;(&quot; &lt;&lt; largestNum &lt;&lt; &quot;)&quot; &lt;&lt; &quot; was the largest&quot; &lt;&lt; endl;
+    cout &lt;&lt; "Of the " &lt;&lt; count &lt;&lt; " values input, the " &lt;&lt; largestBase &lt;&lt;
+"nd value entered " &lt;&lt; "(" &lt;&lt; largestNum &lt;&lt; ")" &lt;&lt; " was the largest" &lt;&lt; endl;
   else if ( largestBase == 3 )
-    cout &lt;&lt; &quot;Of the &quot; &lt;&lt; count &lt;&lt; &quot; values input, the &quot; &lt;&lt; largestBase &lt;&lt;
-&quot;rd value entered &quot; &lt;&lt; &quot;(&quot; &lt;&lt; largestNum &lt;&lt; &quot;)&quot; &lt;&lt; &quot; was the largest&quot; &lt;&lt; endl;
+    cout &lt;&lt; "Of the " &lt;&lt; count &lt;&lt; " values input, the " &lt;&lt; largestBase &lt;&lt;
+"rd value entered " &lt;&lt; "(" &lt;&lt; largestNum &lt;&lt; ")" &lt;&lt; " was the largest" &lt;&lt; endl;
   else
-    cout &lt;&lt; &quot;Of the &quot; &lt;&lt; count &lt;&lt; &quot; values input, the &quot; &lt;&lt; largestBase &lt;&lt;
-&quot;th value entered &quot; &lt;&lt; &quot;(&quot; &lt;&lt; largestNum &lt;&lt; &quot;)&quot; &lt;&lt; &quot; was the largest&quot; &lt;&lt; endl;
+    cout &lt;&lt; "Of the " &lt;&lt; count &lt;&lt; " values input, the " &lt;&lt; largestBase &lt;&lt;
+"th value entered " &lt;&lt; "(" &lt;&lt; largestNum &lt;&lt; ")" &lt;&lt; " was the largest" &lt;&lt; endl;
   return 0;
 }
-</code></pre></details></div></div><div class="version-links"><a class="text-link" href="cpp-review.html#program-1">Reviewed version · cpplint verified ↗</a><span>Code shown above is the original submission.</span></div><details class="assignment-sources"><summary>Instructor tests & starter files <span class="small-label">15 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Provided files are preserved as uploaded. Starter templates are kept here separately so they do not overwrite my completed code.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/program-1/instructor/checkincludes.cc" download>checkincludes.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/checkit.cc" download>checkit.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output1.txt" download>expected-output1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output2.txt" download>expected-output2.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output3.txt" download>expected-output3.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output4.txt" download>expected-output4.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output5.txt" download>expected-output5.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output6.txt" download>expected-output6.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input1.txt" download>sample-input1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input2.txt" download>sample-input2.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input3.txt" download>sample-input3.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input4.txt" download>sample-input4.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input5.txt" download>sample-input5.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input6.txt" download>sample-input6.txt ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="program-2"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 02</span><span class="small-label">2 SOURCE FILES</span></div><h2>Primes &amp; purchase functions</h2><p class="assignment-description">A collection of functions for finding nearby primes, printing prime ranges, finding prime digit sequences, formatting currency, and selecting bills and coins for a purchase.</p><ul class="tags" aria-label="Concepts"><li>Functions &amp; references</li><li>Prime numbers</li><li>Recursive search</li></ul><p class="availability"><span class="small-label">IN THIS UPLOAD</span><br>Original function implementations and header, plus the instructor’s test drivers and expected output, are included.</p><a class="button lab-launch" href="lab.html?demo=cpp-prime">Open interactive lab <span aria-hidden="true">↗</span></a><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>program2functions.cc</span><a href="coursework/csce240/program-2/program2functions.cc" download>Download <span class="sr-only">program2functions.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for program2functions.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for program2functions.cc"><code>// Copyright chgreen 2026
-#include &quot;program2functions.h&quot;
+</code></pre></details></div></div></details><div class="version-links"><a class="text-link" href="cpp-review.html#program-1">Reviewed code ↗</a></div><details class="assignment-sources"><summary>Instructor tests &amp; starter files <span class="small-label">15 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Instructor files, including the unchanged starter templates.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/program-1/instructor/checkincludes.cc" download>checkincludes.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/checkit.cc" download>checkit.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output1.txt" download>expected-output1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output2.txt" download>expected-output2.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output3.txt" download>expected-output3.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output4.txt" download>expected-output4.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output5.txt" download>expected-output5.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/expected-output6.txt" download>expected-output6.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input1.txt" download>sample-input1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input2.txt" download>sample-input2.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input3.txt" download>sample-input3.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input4.txt" download>sample-input4.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input5.txt" download>sample-input5.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-1/instructor/sample-input6.txt" download>sample-input6.txt ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="program-2"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 02</span><span class="small-label">2 SOURCE FILES</span></div><h2>Primes &amp; purchase functions</h2><p class="assignment-description">Prime-number searches and money calculations.</p><ul class="tags" aria-label="Concepts"><li>Functions &amp; references</li><li>Prime numbers</li><li>Recursive search</li></ul><a class="button lab-launch" href="lab.html?demo=cpp-prime">Try demo ↗</a><details class="assignment-sources"><summary>Original files (2)<span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>program2functions.cc</span><a href="coursework/csce240/program-2/program2functions.cc" download>Download <span class="sr-only">program2functions.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for program2functions.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for program2functions.cc"><code>// Copyright chgreen 2026
+#include "program2functions.h"
 #include&lt;iostream&gt;
 int ToClosestPrime(int number) {
   for (int distance = 0; ; ++distance) {
@@ -110,7 +110,7 @@ void PrintPrimesBetween(int lower, int upper, bool include_bounds) {
     }
     if (prime) {
       if (!first_prime) {
-        std::cout &lt;&lt; &quot;, &quot;;
+        std::cout &lt;&lt; ", ";
       }
       std::cout &lt;&lt; number;
       first_prime = false;
@@ -150,9 +150,9 @@ int LargestPrimeSequence(int number) {
   return largest_prime;
 }
 void PrintAsDollarsAndCents(int cents) {
-  std::cout &lt;&lt; &#x27;$&#x27; &lt;&lt; cents / 100 &lt;&lt; &#x27;.&#x27;;
+  std::cout &lt;&lt; '$' &lt;&lt; cents / 100 &lt;&lt; '.';
   if (cents % 100 &lt; 10) {
-    std::cout &lt;&lt; &#x27;0&#x27;;
+    std::cout &lt;&lt; '0';
   }
   std::cout &lt;&lt; cents % 100;
 }
@@ -261,10 +261,10 @@ bool MakePurchase(int cost, int&amp; twenties, int&amp; tens,
 int&amp; fives, int&amp; ones, int&amp; quarters, int&amp; dimes, int&amp; nickels, int&amp; pennies);
 
 #endif
-</code></pre></details></div></div><div class="version-links"><a class="text-link" href="cpp-review.html#program-2">Reviewed version · cpplint verified ↗</a><span>Code shown above is the original submission.</span></div><details class="assignment-sources"><summary>Instructor tests & starter files <span class="small-label">11 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Provided files are preserved as uploaded. Starter templates are kept here separately so they do not overwrite my completed code.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/program-2/instructor/checkcontainers.cc" download>checkcontainers.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/expected-money-output.txt" download>expected-money-output.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/expected-primes-output.txt" download>expected-primes-output.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testLargestPrimeSequence.cc" download>testLargestPrimeSequence.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testMakePurchase.cc" download>testMakePurchase.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintAsDollarsAndCentsCall.cc" download>testPrintAsDollarsAndCentsCall.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintAsDollarsAndCentsOutput.cc" download>testPrintAsDollarsAndCentsOutput.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintPrimesBetweenCall.cc" download>testPrintPrimesBetweenCall.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintPrimesBetweenOutput.cc" download>testPrintPrimesBetweenOutput.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testToClosestPrime.cc" download>testToClosestPrime.cc ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="program-3"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 03</span><span class="small-label">2 SOURCE FILES</span></div><h2>Arrays, strings &amp; matrices</h2><p class="assignment-description">Array removal and shifting, anagram detection, in-place character replacement, and square-matrix transposition.</p><ul class="tags" aria-label="Concepts"><li>Arrays</li><li>C-style strings</li><li>Matrices</li></ul><p class="availability"><span class="small-label">IN THIS UPLOAD</span><br>The instructor’s p3compares.h, comparison implementation, and five test drivers are now included below. The original implementation remains unchanged.</p><a class="button lab-launch" href="lab.html?demo=cpp-arrays">Open interactive lab <span aria-hidden="true">↗</span></a><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>program3functions.cc</span><a href="coursework/csce240/program-3/program3functions.cc" download>Download <span class="sr-only">program3functions.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for program3functions.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for program3functions.cc"><code>// Copyright 2026 chgreen
+</code></pre></details></div></div></details><div class="version-links"><a class="text-link" href="cpp-review.html#program-2">Reviewed code ↗</a></div><details class="assignment-sources"><summary>Instructor tests &amp; starter files <span class="small-label">11 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Instructor files, including the unchanged starter templates.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/program-2/instructor/checkcontainers.cc" download>checkcontainers.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/expected-money-output.txt" download>expected-money-output.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/expected-primes-output.txt" download>expected-primes-output.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testLargestPrimeSequence.cc" download>testLargestPrimeSequence.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testMakePurchase.cc" download>testMakePurchase.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintAsDollarsAndCentsCall.cc" download>testPrintAsDollarsAndCentsCall.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintAsDollarsAndCentsOutput.cc" download>testPrintAsDollarsAndCentsOutput.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintPrimesBetweenCall.cc" download>testPrintPrimesBetweenCall.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testPrintPrimesBetweenOutput.cc" download>testPrintPrimesBetweenOutput.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-2/instructor/testToClosestPrime.cc" download>testToClosestPrime.cc ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="program-3"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 03</span><span class="small-label">2 SOURCE FILES</span></div><h2>Arrays, strings &amp; matrices</h2><p class="assignment-description">Array operations, anagrams, and character replacement.</p><ul class="tags" aria-label="Concepts"><li>Arrays</li><li>C-style strings</li><li>Matrices</li></ul><a class="button lab-launch" href="lab.html?demo=cpp-arrays">Try demo ↗</a><details class="assignment-sources"><summary>Original files (2)<span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>program3functions.cc</span><a href="coursework/csce240/program-3/program3functions.cc" download>Download <span class="sr-only">program3functions.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for program3functions.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for program3functions.cc"><code>// Copyright 2026 chgreen
 #include&lt;iostream&gt;
-#include&quot;program3functions.h&quot;
-#include&quot;p3compares.h&quot;
+#include"program3functions.h"
+#include"p3compares.h"
 
 void RemoveValues(int a[], int size, int value) {
   int newNum = 0;
@@ -294,24 +294,24 @@ void ShiftArray(int a[], int size, int move) {
 bool IsAnagram(const char first[], const char second[], bool capital) {
   int letters[52] = {0};
   int index;
-  for ( int i = 0; first[i] != &#x27;\0&#x27;; i++ ) {
-    if ( first[i] &gt;= &#x27;A&#x27; &amp;&amp; first[i] &lt;= &#x27;Z&#x27; ) {
-      index = first[i] - &#x27;A&#x27;;
+  for ( int i = 0; first[i] != '\0'; i++ ) {
+    if ( first[i] &gt;= 'A' &amp;&amp; first[i] &lt;= 'Z' ) {
+      index = first[i] - 'A';
       letters[index]++;
-    } else if ( first[i] &gt;= &#x27;a&#x27; &amp;&amp; first[i] &lt;= &#x27;z&#x27; ) {
-      index = first[i] - &#x27;a&#x27;;
+    } else if ( first[i] &gt;= 'a' &amp;&amp; first[i] &lt;= 'z' ) {
+      index = first[i] - 'a';
       if (capital) {
         index += 26;
       }
       letters[index]++;
     }
   }
-  for ( int i = 0; second[i] != &#x27;\0&#x27;; i++ ) {
-    if ( second[i] &gt;= &#x27;A&#x27; &amp;&amp; second[i] &lt;= &#x27;Z&#x27; ) {
-      index = second[i] - &#x27;A&#x27;;
+  for ( int i = 0; second[i] != '\0'; i++ ) {
+    if ( second[i] &gt;= 'A' &amp;&amp; second[i] &lt;= 'Z' ) {
+      index = second[i] - 'A';
       letters[index]--;
-    } else if ( second[i] &gt;= &#x27;a&#x27; &amp;&amp; second[i] &lt;= &#x27;z&#x27; ) {
-      index = second[i] - &#x27;a&#x27;;
+    } else if ( second[i] &gt;= 'a' &amp;&amp; second[i] &lt;= 'z' ) {
+      index = second[i] - 'a';
       if (capital) {
         index += 26;
     }
@@ -328,7 +328,7 @@ bool IsAnagram(const char first[], const char second[], bool capital) {
 bool Replace1With2(char a[], int size, char find, char r1, char r2) {
   int length = 0;
   int found = 0;
-  for ( int i = 0; a[i] != &#x27;\0&#x27;; i++ ) {
+  for ( int i = 0; a[i] != '\0'; i++ ) {
     length++;
     if ( a[i] == find )
       found++;
@@ -336,7 +336,7 @@ bool Replace1With2(char a[], int size, char find, char r1, char r2) {
   if ( length + found + 1 &gt; size )
     return false;
   int index = length + found;
-  a[index] = &#x27;\0&#x27;;
+  a[index] = '\0';
   for ( int i = length - 1; i &gt;= 0; i-- ) {
     if ( a[i] == find ) {
       a[--index] = r2;
@@ -360,7 +360,7 @@ void SwapRowsAndColumns(int a[][kSquareSize]) {
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>program3functions.h</span><a href="coursework/csce240/program-3/program3functions.h" download>Download <span class="sr-only">program3functions.h</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for program3functions.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for program3functions.h"><code>// Copyright chgreen 2026
 #ifndef PROGRAM3FUNCTIONS_H_
 #define PROGRAM3FUNCTIONS_H_
-#include&quot;p3compares.h&quot;
+#include"p3compares.h"
 void RemoveValues(int[], int size, int value);
 
 void ShiftArray(int[], int size, int move);
@@ -371,7 +371,7 @@ bool Replace1With2(char[], int size, char find, char c1, char c2);
 void SwapRowsAndColumns(int[kSquareSize][kSquareSize]);
 
 #endif
-</code></pre></details></div></div><div class="version-links"><a class="text-link" href="cpp-review.html#program-3">Reviewed version · cpplint verified ↗</a><span>Code shown above is the original submission.</span></div><details class="assignment-sources"><summary>Instructor support files <span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>p3compares.h <small class="file-provenance">instructor</small></span><a href="coursework/csce240/program-3/p3compares.h" download>Download <span class="sr-only">p3compares.h</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p3compares.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p3compares.h"><code>// Copyright 2026 bhipp
+</code></pre></details></div></div></details><div class="version-links"><a class="text-link" href="cpp-review.html#program-3">Reviewed code ↗</a></div><details class="assignment-sources"><summary>Instructor support files <span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>p3compares.h <small class="file-provenance">instructor</small></span><a href="coursework/csce240/program-3/p3compares.h" download>Download <span class="sr-only">p3compares.h</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p3compares.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p3compares.h"><code>// Copyright 2026 bhipp
 #ifndef P3COMPARES_H_
 #define P3COMPARES_H_
 
@@ -401,7 +401,7 @@ double PercentMatch(const int[][kSquareSize], const int[][kSquareSize]);
 
 #endif
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>p3compares.cc <small class="file-provenance">instructor</small></span><a href="coursework/csce240/program-3/p3compares.cc" download>Download <span class="sr-only">p3compares.cc</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p3compares.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p3compares.cc"><code>// Copyright 2026 bhipp
-#include&quot;p3compares.h&quot;
+#include"p3compares.h"
 #include&lt;iostream&gt;
 using std::cout;
 using std::endl;
@@ -414,8 +414,8 @@ double PercentMatch(const int expected[], const int actual[], int size) {
     if ( expected[i] == actual[i] )
       ++match;
     else
-      cout &lt;&lt; &quot;(expected &quot; &lt;&lt; expected[i] &lt;&lt; &quot;)&quot;;
-    cout &lt;&lt; &quot; &quot;;
+      cout &lt;&lt; "(expected " &lt;&lt; expected[i] &lt;&lt; ")";
+    cout &lt;&lt; " ";
   }
   cout &lt;&lt; endl;
   return 100 * match / static_cast&lt;double&gt;(size);
@@ -426,17 +426,17 @@ double PercentMatch(const int expected[], const int actual[], int size) {
 //                the cstring
 double PercentMatch(const char expected[], const char actual[]) {
   int match = 0, i = 0;
-  cout &lt;&lt; &quot;Actual:\n&quot;;
-  while ( expected[i] != &#x27;\0&#x27; ) {
+  cout &lt;&lt; "Actual:\n";
+  while ( expected[i] != '\0' ) {
     cout &lt;&lt; actual[i];
     if ( expected[i] == actual[i] )
       ++match;
     ++i;
   }
-  if ( actual[i++] == &#x27;\0&#x27; )
+  if ( actual[i++] == '\0' )
     ++match;
   if ( i != match )
-    cout &lt;&lt; &quot;\nExpected:\n&quot; &lt;&lt; expected;
+    cout &lt;&lt; "\nExpected:\n" &lt;&lt; expected;
   cout &lt;&lt; endl;
   return 100 * match / static_cast&lt;double&gt;(i);
 }
@@ -452,22 +452,22 @@ double PercentMatch(const int expected[][kSquareSize],
       if ( expected[i][j] == actual[i][j] )
         ++match;
       else
-        cout &lt;&lt; &quot;(expected &quot; &lt;&lt; expected[i][j] &lt;&lt; &quot;)&quot;;
-      cout &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; "(expected " &lt;&lt; expected[i][j] &lt;&lt; ")";
+      cout &lt;&lt; " ";
     }
     cout &lt;&lt; endl;
   }
   return 100 * match / static_cast&lt;double&gt;(kSquareSize * kSquareSize);
 }
-</code></pre></details></div></div></details><details class="assignment-sources"><summary>Instructor tests & starter files <span class="small-label">9 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Provided files are preserved as uploaded. Starter templates are kept here separately so they do not overwrite my completed code.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/program-3/instructor/checkforstrings.cc" download>checkforstrings.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/p3compares.cc" download>p3compares.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/p3compares.h" download>p3compares.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testIsAnagram.cc" download>testIsAnagram.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testRemoveValues.cc" download>testRemoveValues.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testReplace1With2.cc" download>testReplace1With2.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testShiftArray.cc" download>testShiftArray.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testSwapRowsAndColumns.cc" download>testSwapRowsAndColumns.cc ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="assignment-4"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 04</span><span class="small-label">4 SOURCE FILES</span></div><h2>Height classes &amp; dynamic storage</h2><p class="assignment-description">A Height class with unit conversion and overloaded comparison and stream operators. The console program grows a dynamic array and sorts heights while retaining their original units.</p><ul class="tags" aria-label="Concepts"><li>Dynamic memory</li><li>Operator overloading</li><li>Classes &amp; sorting</li></ul><p class="availability"><span class="small-label">IN THIS UPLOAD</span><br>The instructor’s p4functions.h, class tests, sort test, and sample console input/output are now included. Original starter-code attribution is retained.</p><a class="button lab-launch" href="lab.html?demo=cpp-height">Open interactive lab <span aria-hidden="true">↗</span></a><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>p4.cc</span><a href="coursework/csce240/assignment-4/p4.cc" download>Download <span class="sr-only">p4.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p4.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p4.cc"><code>// Copyright 2026 - started by Hipp, finished by __chgreen____
+</code></pre></details></div></div></details><details class="assignment-sources"><summary>Instructor tests &amp; starter files <span class="small-label">9 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Instructor files, including the unchanged starter templates.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/program-3/instructor/checkforstrings.cc" download>checkforstrings.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/p3compares.cc" download>p3compares.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/p3compares.h" download>p3compares.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testIsAnagram.cc" download>testIsAnagram.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testRemoveValues.cc" download>testRemoveValues.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testReplace1With2.cc" download>testReplace1With2.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testShiftArray.cc" download>testShiftArray.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/program-3/instructor/testSwapRowsAndColumns.cc" download>testSwapRowsAndColumns.cc ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="assignment-4"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 04</span><span class="small-label">4 SOURCE FILES</span></div><h2>Height classes &amp; dynamic storage</h2><p class="assignment-description">Height conversion, sorting, and dynamic storage.</p><ul class="tags" aria-label="Concepts"><li>Dynamic memory</li><li>Operator overloading</li><li>Classes &amp; sorting</li></ul><a class="button lab-launch" href="lab.html?demo=cpp-height">Try demo ↗</a><details class="assignment-sources"><summary>Original files (4)<span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>p4.cc</span><a href="coursework/csce240/assignment-4/p4.cc" download>Download <span class="sr-only">p4.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p4.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p4.cc"><code>// Copyright 2026 - started by Hipp, finished by __chgreen____
 #include&lt;iostream&gt;
 using std::cout;
 using std::endl;
 using std::cin;
 #include&lt;string&gt;
 using std::string;
-#include&quot;height.h&quot;
-#include&quot;p4functions.h&quot;
+#include"height.h"
+#include"p4functions.h"
 
 int main() {
   int current_size = 5, current_position = 0;
@@ -479,19 +479,19 @@ int main() {
   string another, height_unit;
   double height_value;
 
-  // user enters a height value and unit (DON&#x27;T prompt/ask for this)
+  // user enters a height value and unit (DON'T prompt/ask for this)
   cin &gt;&gt; height_value &gt;&gt; height_unit;
 
   ptr[current_position].SetValue(height_value);
   ptr[current_position].SetUnits(height_unit);
   ++current_position;
 
-  // user enters &quot;yes&quot; if they&#x27;d like to enter another height
-  // (DON&#x27;T prompt/ask for this)
+  // user enters "yes" if they'd like to enter another height
+  // (DON'T prompt/ask for this)
   cin &gt;&gt; another;
 
-  // continue to get heights while the user enters &quot;yes&quot;
-  while ( another == &quot;yes&quot; ) {
+  // continue to get heights while the user enters "yes"
+  while ( another == "yes" ) {
     if ( current_position == current_size ) {
       current_size = current_size * 2;
       Height * temp = new Height[current_size];
@@ -511,31 +511,31 @@ int main() {
   SortHeights(ptr, current_position);
 
   for ( int i = 0; i &lt; current_position; ++i )
-    cout &lt;&lt; ptr[i] &lt;&lt; (i &lt; current_position - 1?&quot;, &quot;:&quot;&quot;);
+    cout &lt;&lt; ptr[i] &lt;&lt; (i &lt; current_position - 1?", ":"");
   cout &lt;&lt; endl;
   delete[] ptr;
   return 0;
 }
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>p4functions.cc</span><a href="coursework/csce240/assignment-4/p4functions.cc" download>Download <span class="sr-only">p4functions.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p4functions.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p4functions.cc"><code>// Copyright 2026 chgreen
-#include&quot;p4functions.h&quot;
+#include"p4functions.h"
 #include&lt;iostream&gt;
 #include&lt;string&gt;
-#include&quot;height.h&quot;
+#include"height.h"
 using std::string;
 
 
 void SortHeights(Height* ptr, int num) {
 /*
   for ( int i = 0; i &lt; num; ++i ) {
-    (ptr+i)-&gt;ConvertUnits(&quot;feet&quot;);
+    (ptr+i)-&gt;ConvertUnits("feet");
   }
 */
   for ( int i = 0; i &lt; num - 1; ++i ) {
     for ( int j = 0; j &lt; num - 1 - i; ++j ) {
       Height a = *(ptr + j);
       Height b = *(ptr + j + 1);
-      a.ConvertUnits(&quot;feet&quot;);
-      b.ConvertUnits(&quot;feet&quot;);
+      a.ConvertUnits("feet");
+      b.ConvertUnits("feet");
       if (a.GetValue() &gt; b.GetValue()) {
         Height temp = *(ptr+j);
         *(ptr+j) = *(ptr+j+1);
@@ -547,14 +547,14 @@ void SortHeights(Height* ptr, int num) {
 // implement the SortHeights function (whose prototype is in p4functions.h)
 // in this file
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>height.cc</span><a href="coursework/csce240/assignment-4/height.cc" download>Download <span class="sr-only">height.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for height.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for height.cc"><code>// Copyright 2026 chgreen
-#include&quot;height.h&quot;
+#include"height.h"
 #include&lt;iostream&gt;
 #include&lt;string&gt;
 using std::string;
 using std::ostream;
 
 ostream&amp; operator &lt;&lt; (ostream&amp; whereto, const Height&amp; right) {
-  whereto &lt;&lt; right.value_ &lt;&lt; &quot; &quot; &lt;&lt; right.units_;
+  whereto &lt;&lt; right.value_ &lt;&lt; " " &lt;&lt; right.units_;
   return whereto;
 }
 
@@ -568,7 +568,7 @@ bool Height::operator &gt; (Height right) const {
   return value_ &gt; right.value_;
 }
 
-Height::Height(double value, string unit) : value_(0), units_(&quot;feet&quot;) {
+Height::Height(double value, string unit) : value_(0), units_("feet") {
   SetValue(value);
   SetUnits(unit);
 }
@@ -587,47 +587,47 @@ string Height::GetUnits() const {
 }
 
 void Height::ConvertUnits(string unit) {
-  if ( unit[0] == &#x27;f&#x27; ) {
-    if ( this-&gt;units_[0] == &#x27;m&#x27; ) {
+  if ( unit[0] == 'f' ) {
+    if ( this-&gt;units_[0] == 'm' ) {
       this-&gt;value_ = this-&gt;value_ / .3048;
     }
-    if ( this-&gt;units_[0] == &#x27;i&#x27; ) {
+    if ( this-&gt;units_[0] == 'i' ) {
       this-&gt;value_ = this-&gt;value_ / 12;
     }
-    if ( this-&gt;units_[0] == &#x27;c&#x27; ) {
+    if ( this-&gt;units_[0] == 'c' ) {
       this-&gt;value_ = this-&gt;value_ / 30.48;
     }
   }
-  if ( unit[0] == &#x27;m&#x27; ) {
-    if ( this-&gt;units_[0] == &#x27;f&#x27; ) {
+  if ( unit[0] == 'm' ) {
+    if ( this-&gt;units_[0] == 'f' ) {
       this-&gt;value_ = this-&gt;value_ / 3.281;
     }
-    if ( this-&gt;units_[0] == &#x27;i&#x27; ) {
+    if ( this-&gt;units_[0] == 'i' ) {
       this-&gt;value_ = this-&gt;value_ / 39.3701;
     }
-    if ( this-&gt;units_[0] == &#x27;c&#x27; ) {
+    if ( this-&gt;units_[0] == 'c' ) {
       this-&gt;value_ = this-&gt;value_ / 100;
     }
   }
-  if ( unit[0] == &#x27;i&#x27; ) {
-    if ( units_[0] == &#x27;f&#x27; ) {
+  if ( unit[0] == 'i' ) {
+    if ( units_[0] == 'f' ) {
       this-&gt;value_ = this-&gt;value_ * 12;
     }
-    if ( units_[0] == &#x27;c&#x27; ) {
+    if ( units_[0] == 'c' ) {
       this-&gt;value_ = this-&gt;value_ / 2.54;
     }
-    if ( units_[0] == &#x27;m&#x27; ) {
+    if ( units_[0] == 'm' ) {
       this-&gt;value_ = this-&gt;value_ / .0254;
     }
   }
-  if ( unit[0] == &#x27;c&#x27; ) {
-    if ( units_[0] == &#x27;f&#x27; ) {
+  if ( unit[0] == 'c' ) {
+    if ( units_[0] == 'f' ) {
       this-&gt;value_ = this-&gt;value_ * 30.48;
     }
-    if ( units_[0] == &#x27;i&#x27; ) {
+    if ( units_[0] == 'i' ) {
       this-&gt;value_ = this-&gt;value_ * 2.54;
     }
-    if ( units_[0] == &#x27;m&#x27; ) {
+    if ( units_[0] == 'm' ) {
       this-&gt;value_ = this-&gt;value_ * 100;
     }
   }
@@ -636,14 +636,14 @@ void Height::ConvertUnits(string unit) {
 
 
 void Height::SetUnits(string unit) {
-  if ( unit[0] == &#x27;f&#x27; )
-    this-&gt;units_ = &quot;feet&quot;;
-  if ( unit[0] == &#x27;m&#x27; )
-    this-&gt;units_ = &quot;meters&quot;;
-  if ( unit[0] == &#x27;i&#x27; )
-    this-&gt;units_ = &quot;inches&quot;;
-  if ( unit[0] == &#x27;c&#x27; )
-    this-&gt;units_ = &quot;centimeters&quot;;
+  if ( unit[0] == 'f' )
+    this-&gt;units_ = "feet";
+  if ( unit[0] == 'm' )
+    this-&gt;units_ = "meters";
+  if ( unit[0] == 'i' )
+    this-&gt;units_ = "inches";
+  if ( unit[0] == 'c' )
+    this-&gt;units_ = "centimeters";
 }
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>height.h</span><a href="coursework/csce240/assignment-4/height.h" download>Download <span class="sr-only">height.h</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for height.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for height.h"><code>// Copyright 2026 chgreen
 #ifndef _HEIGHT_H_
@@ -664,7 +664,7 @@ class Height {
   friend ostream&amp; operator &lt;&lt; (ostream&amp;, const Height&amp;);
 
  public:
-  explicit Height(double value = 0, string unit = &quot;feet&quot;);
+  explicit Height(double value = 0, string unit = "feet");
   void SetValue(double value);
   void SetUnits(string unit);
   double GetValue() const;
@@ -678,7 +678,7 @@ class Height {
   string units_;
 
   // Add a constructor to allow the user to initialize the value and units, in
-  // that order, with default arguments of 0 and &quot;feet&quot;
+  // that order, with default arguments of 0 and "feet"
   // If the first argument value is invalid, the height value should be
   // initialized to 0. If the second argument is invalid, the height units
   // should be initialized to feet.
@@ -693,13 +693,13 @@ class Height {
 
 
   // Add a ConvertUnits function that takes a string parameter for units to
-  // convert the Height to. If the argument is valid, the object&#x27;s value and
+  // convert the Height to. If the argument is valid, the object's value and
   // units should be updated to the equivalent height in the new units. For
-  // example, if the Height object h has a value of 2 and units of &quot;feet&quot;
-  // then after the function call h.ConvertUnits(&quot;inches&quot;); h should have a
-  // value of 24 and units of &quot;inches&quot;
-  // If the argument sent to the function is not &quot;feet&quot; &quot;inches&quot; &quot;meters&quot;
-  // or &quot;centimeters&quot; then the function should leave the object unchanged.
+  // example, if the Height object h has a value of 2 and units of "feet"
+  // then after the function call h.ConvertUnits("inches"); h should have a
+  // value of 24 and units of "inches"
+  // If the argument sent to the function is not "feet" "inches" "meters"
+  // or "centimeters" then the function should leave the object unchanged.
   // Please see testheight2.cc for more examples.
 
 
@@ -714,17 +714,17 @@ class Height {
 // note: you are welcome to overload any other operators you would like
 
 #endif
-</code></pre></details></div></div><div class="version-links"><a class="text-link" href="cpp-review.html#assignment-4">Reviewed version · cpplint verified ↗</a><span>Code shown above is the original submission.</span></div><details class="assignment-sources"><summary>Instructor support files <span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>p4functions.h <small class="file-provenance">instructor</small></span><a href="coursework/csce240/assignment-4/p4functions.h" download>Download <span class="sr-only">p4functions.h</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p4functions.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p4functions.h"><code>// Copyright 2026 bhipp
-// Don&#x27;t change the code in this file
+</code></pre></details></div></div></details><div class="version-links"><a class="text-link" href="cpp-review.html#assignment-4">Reviewed code ↗</a></div><details class="assignment-sources"><summary>Instructor support files <span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>p4functions.h <small class="file-provenance">instructor</small></span><a href="coursework/csce240/assignment-4/p4functions.h" download>Download <span class="sr-only">p4functions.h</span>↓</a></div><details class="source-preview"><summary>Read source <span class="sr-only">for p4functions.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for p4functions.h"><code>// Copyright 2026 bhipp
+// Don't change the code in this file
 #ifndef _P4FUNCTIONS_H_
 #define _P4FUNCTIONS_H_
 
-#include&quot;height.h&quot;
+#include"height.h"
 
 void SortHeights(Height * ptr, int num);
 
 #endif
-</code></pre></details></div></div></details><details class="assignment-sources"><summary>Instructor tests & starter files <span class="small-label">15 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Provided files are preserved as uploaded. Starter templates are kept here separately so they do not overwrite my completed code.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/assignment-4/instructor/checkit.cc" download>checkit.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/expected-output1.txt" download>expected-output1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/height.cc" download>height.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-4/instructor/height.h" download>height.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/p4.cc" download>p4.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/p4functions.cc" download>p4functions.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/p4functions.h" download>p4functions.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/studentoutput.txt" download>studentoutput.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/test-input1.txt" download>test-input1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight1.cc" download>testheight1.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight2.cc" download>testheight2.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight3.cc" download>testheight3.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight4.cc" download>testheight4.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testsortheights.cc" download>testsortheights.cc ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="assignment-5"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 05</span><span class="small-label">7 SOURCE FILES</span></div><h2>A polymorphic question hierarchy</h2><p class="assignment-description">An abstract Question base class with true/false, short-answer, and multiple-choice implementations. Multiple-choice questions manage dynamic arrays with a copy constructor, assignment operator, and destructor.</p><ul class="tags" aria-label="Concepts"><li>Inheritance &amp; polymorphism</li><li>Abstract classes</li><li>Deep copying</li></ul><p class="availability"><span class="small-label">IN THIS UPLOAD</span><br>Original class headers and implementations, plus the instructor’s question tests, sample data, and expected output, are included.</p><a class="button lab-launch" href="lab.html?demo=cpp-question">Open interactive lab <span aria-hidden="true">↗</span></a><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>question.h</span><a href="coursework/csce240/assignment-5/question.h" download>Download <span class="sr-only">question.h</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for question.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for question.h"><code>// Copyright 2026 CSCE240 chgreen
+</code></pre></details></div></div></details><details class="assignment-sources"><summary>Instructor tests &amp; starter files <span class="small-label">15 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Instructor files, including the unchanged starter templates.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/assignment-4/instructor/checkit.cc" download>checkit.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/expected-output1.txt" download>expected-output1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/height.cc" download>height.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-4/instructor/height.h" download>height.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/p4.cc" download>p4.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/p4functions.cc" download>p4functions.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/p4functions.h" download>p4functions.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/studentoutput.txt" download>studentoutput.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/test-input1.txt" download>test-input1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight1.cc" download>testheight1.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight2.cc" download>testheight2.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight3.cc" download>testheight3.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testheight4.cc" download>testheight4.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-4/instructor/testsortheights.cc" download>testsortheights.cc ↓</a><small>instructor file</small></li></ul></details></article><article class="assignment" id="assignment-5"><div class="assignment-heading"><span class="eyebrow">ASSIGNMENT 05</span><span class="small-label">7 SOURCE FILES</span></div><h2>A polymorphic question hierarchy</h2><p class="assignment-description">Question types with inheritance and deep copying.</p><ul class="tags" aria-label="Concepts"><li>Inheritance &amp; polymorphism</li><li>Abstract classes</li><li>Deep copying</li></ul><a class="button lab-launch" href="lab.html?demo=cpp-question">Try demo ↗</a><details class="assignment-sources"><summary>Original files (7)<span aria-hidden="true">+</span></summary><div class="source-files"><div class="source-file"><div class="source-file-heading"><span>question.h</span><a href="coursework/csce240/assignment-5/question.h" download>Download <span class="sr-only">question.h</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for question.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for question.h"><code>// Copyright 2026 CSCE240 chgreen
 // definition of the Question base class
 #ifndef QUESTION_H_
 #define QUESTION_H_
@@ -737,7 +737,7 @@ namespace csce240_program5 {
 class Question {
  public:
   // do not edit the following three functions
-  explicit Question(string q = &quot;?&quot;) { question_ = q; }
+  explicit Question(string q = "?") { question_ = q; }
   void SetQuestion(string q) { question_ = q; }
   string GetQuestion() const { return question_; }
   
@@ -762,15 +762,15 @@ class Question {
 #define TRUEFALSEQUESTION_H_
 #include&lt;string&gt;
 using std::string;
-#include&quot;question.h&quot;
+#include"question.h"
 namespace csce240_program5 {
 class TrueFalseQuestion : public Question {
  public:
   bool GetAnswer() { return answer_; }
   void SetAnswer(bool b) { answer_ = b; }
-  explicit TrueFalseQuestion(string q = &quot;True or False?&quot;, bool a = true)
+  explicit TrueFalseQuestion(string q = "True or False?", bool a = true)
 : Question(q), answer_(a) {}
-  void SetQuestion(string q) { Question::SetQuestion(&quot;True or False? &quot; + q); }
+  void SetQuestion(string q) { Question::SetQuestion("True or False? " + q); }
   void Print(bool b = false) override;
 
  private:
@@ -783,25 +783,25 @@ class TrueFalseQuestion : public Question {
 
 // Create an explicit constructor that allows the question and answer to be
 // initialized when an object is instantiated. The question and answer
-// parameters should have default arguments of &quot;True or False?&quot; and true,
+// parameters should have default arguments of "True or False?" and true,
 // respectively.
 
-// Redefine the SetQuestion function to add &quot;True or False? &quot; to the
-// beginning of the question. For example t.SetQuestion(&quot;Gamecocks Win.&quot;);
-// should Set the question for t to &quot;True or False? Gamecocks Win.&quot;
+// Redefine the SetQuestion function to add "True or False? " to the
+// beginning of the question. For example t.SetQuestion("Gamecocks Win.");
+// should Set the question for t to "True or False? Gamecocks Win."
 
 // Add a virtual Print function (see the Question class for the prototype)
 // This fuction should create 1 or 2 lines of output to the standard output
 // device, using cout.
-// The first line of output should be &quot;Question: &quot; followed by the value of
+// The first line of output should be "Question: " followed by the value of
 // the question data member.
-// If the Print function&#x27;s argument is true, it should output a second line
-// that is &quot;Correct Answer: &quot; followed by &quot;true&quot; or &quot;false&quot; depending on the
+// If the Print function's argument is true, it should output a second line
+// that is "Correct Answer: " followed by "true" or "false" depending on the
 // value of the private data member.
 #endif
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>truefalsequestion.cc</span><a href="coursework/csce240/assignment-5/truefalsequestion.cc" download>Download <span class="sr-only">truefalsequestion.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for truefalsequestion.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for truefalsequestion.cc"><code>// Copyright 2026 chgreen
 #include&lt;iostream&gt;
-#include&quot;truefalsequestion.h&quot;
+#include"truefalsequestion.h"
 using std::cout;
 using std::endl;
 using std::cin;
@@ -809,9 +809,9 @@ using std::cin;
 namespace csce240_program5 {
 
 void TrueFalseQuestion::Print(bool b) {
-  cout &lt;&lt; &quot;Question: &quot; &lt;&lt; GetQuestion() &lt;&lt; endl;
+  cout &lt;&lt; "Question: " &lt;&lt; GetQuestion() &lt;&lt; endl;
   if (b)
-    cout &lt;&lt; &quot;Correct Answer: &quot; &lt;&lt;(GetAnswer() ? &quot;true&quot; : &quot;false&quot;) &lt;&lt; endl;
+    cout &lt;&lt; "Correct Answer: " &lt;&lt;(GetAnswer() ? "true" : "false") &lt;&lt; endl;
 }
 }
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>shortanswerquestion.h</span><a href="coursework/csce240/assignment-5/shortanswerquestion.h" download>Download <span class="sr-only">shortanswerquestion.h</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for shortanswerquestion.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for shortanswerquestion.h"><code>// Copyright 2026 chgreen
@@ -820,14 +820,14 @@ void TrueFalseQuestion::Print(bool b) {
 #define SHORTANSWERQUESTION_H_
 #include&lt;string&gt;
 using std::string;
-#include&quot;question.h&quot;
+#include"question.h"
 
 namespace csce240_program5 {
 class ShortAnswerQuestion : public Question {
  public:
   string GetAnswer() { return answer_; }
   void SetAnswer(string s) { answer_ = s; }
-  explicit ShortAnswerQuestion(string q = &quot;?&quot;, string a = &quot;&quot;)
+  explicit ShortAnswerQuestion(string q = "?", string a = "")
 : Question(q), answer_(a) {}
   void Print(bool b = false) override;
  private:
@@ -841,19 +841,19 @@ class ShortAnswerQuestion : public Question {
 
 // Create an explicit constructor that allows the question and answer to be
 // initialized when instantiated. The question and answer parameters should
-// have default arguments of &quot;?&quot; and &quot;&quot;, respectively.
+// have default arguments of "?" and "", respectively.
 
 // Add a virtual Print function that implements the pure virtual Print
 // function from the Question class.
 // This fuction should create 1 or 2 lines of output to the standard output
 // device, using cout.
-// The first line of output should be &quot;Question: &quot; followed by the value of
+// The first line of output should be "Question: " followed by the value of
 // the question data member.
-// If the Print function&#x27;s argument is true, it should output a second line
-// that is &quot;Correct Answer: &quot; followed by the value of the correct answer
+// If the Print function's argument is true, it should output a second line
+// that is "Correct Answer: " followed by the value of the correct answer
 // private data member.
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>shortanswerquestion.cc</span><a href="coursework/csce240/assignment-5/shortanswerquestion.cc" download>Download <span class="sr-only">shortanswerquestion.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for shortanswerquestion.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for shortanswerquestion.cc"><code>// Copyright 2026 chgreen
-#include&quot;shortanswerquestion.h&quot;
+#include"shortanswerquestion.h"
 #include&lt;iostream&gt;
 using std::cout;
 using std::endl;
@@ -861,9 +861,9 @@ using std::endl;
 namespace csce240_program5 {
 
 void ShortAnswerQuestion::Print(bool b) {
-  cout &lt;&lt; &quot;Question: &quot; &lt;&lt; GetQuestion() &lt;&lt; endl;
+  cout &lt;&lt; "Question: " &lt;&lt; GetQuestion() &lt;&lt; endl;
   if (b)
-    cout &lt;&lt; &quot;Correct Answer: &quot; &lt;&lt; GetAnswer() &lt;&lt; endl;
+    cout &lt;&lt; "Correct Answer: " &lt;&lt; GetAnswer() &lt;&lt; endl;
 }
 }
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>multiplechoicequestion.h</span><a href="coursework/csce240/assignment-5/multiplechoicequestion.h" download>Download <span class="sr-only">multiplechoicequestion.h</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for multiplechoicequestion.h</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for multiplechoicequestion.h"><code>// Copyright 2026 chgreen
@@ -871,7 +871,7 @@ void ShortAnswerQuestion::Print(bool b) {
 #define MULTIPLECHOICEQUESTION_H_
 #include&lt;string&gt;
 using std::string;
-#include&quot;question.h&quot;
+#include"question.h"
 namespace csce240_program5 {
 // MultipleChoiceQuestion should be a child of the Question class
 class MultipleChoiceQuestion : public Question {
@@ -888,13 +888,13 @@ class MultipleChoiceQuestion : public Question {
 // Create an explicit constructor that allows the question, the number of
 // choices, the answer choices, and the answer correct/incorrect values to be
 // initialized when the object is instantiated. The parameters should have
-// default argments of &quot;?&quot;, 0, nullptr, and nullptr, respectively.
+// default argments of "?", 0, nullptr, and nullptr, respectively.
 // If all but the last two arguments are provided, make all of the answer
-// choices the empty string &quot;&quot;, and all of the correct/incorrect values true.
+// choices the empty string "", and all of the correct/incorrect values true.
 // If all but the last argument is provided, default all correct/incorrect
 // values to true.
 // The prototype is provided below
-  explicit MultipleChoiceQuestion(string q = &quot;?&quot;, int n = 0,
+  explicit MultipleChoiceQuestion(string q = "?", int n = 0,
                                   const string * s = nullptr,
                                   const bool * b = nullptr)
   : Question(q), num_(n), sptr_(nullptr), bptr_(nullptr) {
@@ -902,7 +902,7 @@ class MultipleChoiceQuestion : public Question {
       sptr_ = new string[num_];
       bptr_ = new bool[num_];
       for ( int i = 0; i &lt; num_; ++i ) {
-        sptr_[i] = s != nullptr ? s[i] : &quot;&quot;;
+        sptr_[i] = s != nullptr ? s[i] : "";
         bptr_[i] = b != nullptr ? b[i] : true;
       }
     }
@@ -924,12 +924,12 @@ class MultipleChoiceQuestion : public Question {
 // Add a virtual Print function to override the pure virtual Print function
 // added to the Question class
 // This fuction should send output to the standard output device, using cout.
-// The first line of output should be &quot;Question: &quot; followed by the value of
+// The first line of output should be "Question: " followed by the value of
 // the question data member.
-// The next line of output should be &quot;Answer Choices:&quot;
+// The next line of output should be "Answer Choices:"
 // The following lines should print each answer a separate line.
-// If the Print function&#x27;s argument is true, each answer choice should be
-// followed by &quot; - correct&quot; or &quot; - incorrect&quot;
+// If the Print function's argument is true, each answer choice should be
+// followed by " - correct" or " - incorrect"
  private:
   int num_;
   string * sptr_;
@@ -938,7 +938,7 @@ class MultipleChoiceQuestion : public Question {
 }  // namespace csce240_program5
 #endif
 </code></pre></details></div><div class="source-file"><div class="source-file-heading"><span>multiplechoicequestion.cc</span><a href="coursework/csce240/assignment-5/multiplechoicequestion.cc" download>Download <span class="sr-only">multiplechoicequestion.cc</span><span aria-hidden="true">↓</span></a></div><details class="source-preview"><summary>Read source <span class="sr-only">for multiplechoicequestion.cc</span><span aria-hidden="true">+</span></summary><pre tabindex="0" aria-label="Source code for multiplechoicequestion.cc"><code>// Copyright 2026 chgreen
-#include&quot;multiplechoicequestion.h&quot;
+#include"multiplechoicequestion.h"
 #include&lt;iostream&gt;
 using std::endl;
 using std::cout;
@@ -985,7 +985,7 @@ void MultipleChoiceQuestion::SetAnswerChoices
     choices = new string[num];
     yes = new bool[num];
     for ( int i = 0; i &lt; num; ++i ) {
-      choices[i] = (s != nullptr) ? s[i] : &quot;&quot;;
+      choices[i] = (s != nullptr) ? s[i] : "";
       yes[i] = (b != nullptr) ? b[i] : true;
     }
   }
@@ -997,15 +997,15 @@ void MultipleChoiceQuestion::SetAnswerChoices
 }
 
 void MultipleChoiceQuestion::Print(bool b) {
-  cout &lt;&lt; &quot;Question: &quot; &lt;&lt; GetQuestion() &lt;&lt; endl;
-  cout &lt;&lt; &quot;Answer Choices:&quot; &lt;&lt; endl;
+  cout &lt;&lt; "Question: " &lt;&lt; GetQuestion() &lt;&lt; endl;
+  cout &lt;&lt; "Answer Choices:" &lt;&lt; endl;
   for ( int i = 0; i &lt; num_; ++i ) {
     cout &lt;&lt; sptr_[i];
     if (b) {
-      cout &lt;&lt; (bptr_[i] ? &quot; - correct&quot; : &quot; - incorrect&quot;);
+      cout &lt;&lt; (bptr_[i] ? " - correct" : " - incorrect");
     }
     cout &lt;&lt; endl;
   }
 }
 }  // namespace csce240_program5
-</code></pre></details></div></div><div class="version-links"><a class="text-link" href="cpp-review.html#assignment-5">Reviewed version · cpplint verified ↗</a><span>Code shown above is the original submission.</span></div><details class="assignment-sources"><summary>Instructor tests & starter files <span class="small-label">20 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Provided files are preserved as uploaded. Starter templates are kept here separately so they do not overwrite my completed code.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/assignment-5/instructor/checkit.cc" download>checkit.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/multiplechoicequestion.cc" download>multiplechoicequestion.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-5/instructor/multiplechoicequestion.h" download>multiplechoicequestion.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctallqs.txt" download>output/correctallqs.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctmc1.txt" download>output/correctmc1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctmc2.txt" download>output/correctmc2.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctsa.txt" download>output/correctsa.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correcttf.txt" download>output/correcttf.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/question.h" download>question.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/samplequestions.txt" download>samplequestions.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/shortanswerquestion.cc" download>shortanswerquestion.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-5/instructor/shortanswerquestion.h" download>shortanswerquestion.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testallquestions.cc" download>testallquestions.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testmc1.cc" download>testmc1.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testmc2.cc" download>testmc2.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testsa.cc" download>testsa.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testtf.cc" download>testtf.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/truefalsequestion.cc" download>truefalsequestion.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-5/instructor/truefalsequestion.h" download>truefalsequestion.h ↓</a><small>instructor file</small></li></ul></details></article></div><div class="course-end"><a class="text-link" href="index.html#work">← Back to selected work</a><a class="text-link" href="#main">Back to top ↑</a></div></main><footer class="wrap site-footer"><a class="wordmark" href="index.html" aria-label="Ceily Green, home">cg<span>.</span></a><p>Ceily Green · CSCE 240</p><a href="mailto:greenhceily@gmail.com">Get in touch ↗</a></footer></body></html>
+</code></pre></details></div></div></details><div class="version-links"><a class="text-link" href="cpp-review.html#assignment-5">Reviewed code ↗</a></div><details class="assignment-sources"><summary>Instructor tests &amp; starter files <span class="small-label">20 FILES</span><span aria-hidden="true">+</span></summary><p class="assignment-description">Instructor files, including the unchanged starter templates.</p><ul class="instructor-file-list"><li><a href="coursework/csce240/assignment-5/instructor/checkit.cc" download>checkit.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/makefile" download>makefile ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/multiplechoicequestion.cc" download>multiplechoicequestion.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-5/instructor/multiplechoicequestion.h" download>multiplechoicequestion.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctallqs.txt" download>output/correctallqs.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctmc1.txt" download>output/correctmc1.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctmc2.txt" download>output/correctmc2.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correctsa.txt" download>output/correctsa.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/output/correcttf.txt" download>output/correcttf.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/question.h" download>question.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/samplequestions.txt" download>samplequestions.txt ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/shortanswerquestion.cc" download>shortanswerquestion.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-5/instructor/shortanswerquestion.h" download>shortanswerquestion.h ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testallquestions.cc" download>testallquestions.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testmc1.cc" download>testmc1.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testmc2.cc" download>testmc2.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testsa.cc" download>testsa.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/testtf.cc" download>testtf.cc ↓</a><small>instructor file</small></li><li><a href="coursework/csce240/assignment-5/instructor/truefalsequestion.cc" download>truefalsequestion.cc ↓</a><small>empty starter file</small></li><li><a href="coursework/csce240/assignment-5/instructor/truefalsequestion.h" download>truefalsequestion.h ↓</a><small>instructor file</small></li></ul></details></article></div><div class="course-end"><a class="text-link" href="index.html#work">← Back to selected work</a><a class="text-link" href="#main">Back to top ↑</a></div></main><footer class="wrap site-footer"><a class="wordmark" href="index.html" aria-label="Ceily Green, home">cg<span>.</span></a><p>Ceily Green · CSCE 240</p><a href="mailto:greenhceily@gmail.com">Get in touch ↗</a></footer></body></html>

@@ -6,9 +6,15 @@ A responsive, dependency-free portfolio for GitHub Pages, built with semantic HT
 
 Run `python -m http.server 8000` from this directory, then open http://localhost:8000. No installation or build step is needed.
 
+## Multi-number conversion demo
+
+The base-conversion lab accepts 1–8 comma-separated `value:base` pairs, such as `1011:2,77:8,-101:2`. Each entry can have a different base. The trace models the original program's repeated input loop, `choice` flag, conversion count, strict maximum comparison, first-wins tie handling, and final largest-entry summary. Invalid digits or bases stop the program without printing a maximum summary, matching the source.
+
+Run `python tests/base-conversion-native.test.py` to compare 41 example/randomized input sets against the original C++ executable. The examples cover mixed bases, all-negative values, ties, zero, invalid input, and different maximum positions. No original or reviewed C++ source is changed.
+
 ## Design
 
-The interface uses Catppuccin Mocha colors with pink and lavender accents, inspired by [Nuforms’ Catppuccin Linux desktop](https://nuforms.com/catppuccin-linux-theme/). `theme.css` is the shared final stylesheet on every page. It defines the palette, rounded desktop panels, terminal-style title bars, code colors, diagram colors, responsive adjustments, and print overrides. The design does not depend on third-party fonts, wallpapers, or remote scripts.
+The interface uses Catppuccin Mocha colors with pink and lavender accents, inspired by [Nuforms’ Catppuccin Linux desktop](https://nuforms.com/catppuccin-linux-theme/). `theme.css` is the shared final stylesheet on every page. It defines the palette, rounded desktop panels, terminal-style title bars, code colors, diagram colors, responsive adjustments, and print overrides. The design does not depend on third-party fonts, wallpapers, or remote scripts. Page copy is kept short; longer usage notes, source lists, complexity details, and verification scope are collapsed by default. Wordification links to the supplied [project demo](https://wordification.scholastechnology.com/), with the role still marked upcoming.
 
 ## Content
 

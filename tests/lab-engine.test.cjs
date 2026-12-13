@@ -7,10 +7,18 @@ const get=id=>catalog.find(d=>d.id===id),inputs=d=>Object.fromEntries(d.fields.m
 const run=(id,patch={})=>Lab.run(get(id),{...inputs(get(id)),...patch});
 const outcomes={};
 for(const d of catalog){const result=Lab.run(d,inputs(d));assert(result.frames.length>1);assert(result.frames.length<2200);for(const f of result.frames){if(f.file){const code=d.files[f.file].code.split(/\r?\n/);assert(f.line>0&&f.line<=code.length);assert(code[f.line-1].trim());}assert(Array.isArray(f.output));}outcomes[d.id]={steps:result.frames.length,result:result.result};}
-assert.equal(run('cpp-base').result,-11);
-assert.equal(run('cpp-base',{value:'0'}).result,0);
-assert.equal(run('cpp-base',{value:'123',base:'2'}).result,null);
-assert.equal(run('cpp-base',{value:'-777',base:'8'}).result,-511);
+assert.deepEqual(run('cpp-base').result,{values:[11,63,-5],count:3,largest:63,position:2,complete:true});
+assert.deepEqual(run('cpp-base',{numbers:'-101:2,-11:2,-7:8'}).result,{values:[-5,-3,-7],count:3,largest:-3,position:2,complete:true});
+assert.equal(run('cpp-base',{numbers:'1010:2,12:8'}).result.position,1);
+assert.equal(run('cpp-base',{numbers:'0:2,0:9'}).result.position,1);
+assert.equal(run('cpp-base',{numbers:'1:2,11:2,111:2'}).result.position,3);
+assert.equal(run('cpp-base',{numbers:'0:2'}).result.largest,0);
+assert.equal(run('cpp-base',{numbers:'-777:8'}).result.largest,-511);
+const invalid=run('cpp-base',{numbers:'11:2,102:2,77:8'});
+assert.equal(invalid.result.complete,false);assert.equal(invalid.result.count,1);
+assert.deepEqual(invalid.frames.at(-1).output,['3','Invalid Digit(s) in Number']);
+assert.equal(run('cpp-base',{numbers:'1:10,11:2'}).result.error,'base');
+for(const numbers of ['', '1:2,,10:2', '1011', '1:2:3', 'a:2', Array(9).fill('1:2').join(',')])assert.throws(()=>run('cpp-base',{numbers}));
 assert.deepEqual(run('cpp-prime',{number:'24'}).result,{offset:-1,prime:23});
 assert.deepEqual(run('cpp-prime',{number:'4'}).result,{offset:1,prime:5});
 assert.deepEqual(run('cpp-prime',{number:'-10'}).result,{offset:12,prime:2});
@@ -35,8 +43,8 @@ assert.deepEqual(run('java-games',{query:'zel',console:'*'}).result,['Zelda Swit
 assert.deepEqual(run('java-games',{query:'missing'}).result,[]);
 assert.deepEqual(run('java-queue',{moves:'R,D',walls:''}).result,{row:1,col:1,crashed:false});
 assert.equal(run('java-queue',{moves:'U',walls:''}).result.crashed,true);
-for(const [id,patch]of [['java-graph',{start:'99'}],['java-order',{jobs:'A:0'}],['java-triangle',{width:'1000'}],['cpp-base',{base:'10'}],['java-double',{values:'1,no'}],['java-games',{records:'malformed'}],['cpp-question',{correct:'99'}]])assert.throws(()=>run(id,patch));
+for(const [id,patch]of [['java-graph',{start:'99'}],['java-order',{jobs:'A:0'}],['java-triangle',{width:'1000'}],['java-double',{values:'1,no'}],['java-games',{records:'malformed'}],['cpp-question',{correct:'99'}]])assert.throws(()=>run(id,patch));
 let seed=42;const rand=n=>{seed=(seed*1664525+1013904223)>>>0;return seed%n;};
-for(let j=0;j<30;j++){const a=Array.from({length:1+rand(8)},()=>rand(10));const target=rand(10);assert.deepEqual(run('cpp-arrays',{values:a.join(','),target:String(target)}).result,[...a.filter(x=>x!==target),...Array(a.filter(x=>x===target).length).fill(-999)]);const n=rand(500),b=2+rand(8),text=n.toString(b);assert.equal(run('cpp-base',{value:text,base:String(b)}).result,n);}
+for(let j=0;j<30;j++){const a=Array.from({length:1+rand(8)},()=>rand(10));const target=rand(10);assert.deepEqual(run('cpp-arrays',{values:a.join(','),target:String(target)}).result,[...a.filter(x=>x!==target),...Array(a.filter(x=>x===target).length).fill(-999)]);const n=rand(500),b=2+rand(8),text=n.toString(b);const comparison=run('cpp-base',{numbers:`${text}:${b},${(n+1).toString(b)}:${b}`}).result;assert.deepEqual(comparison.values,[n,n+1]);assert.equal(comparison.largest,n+1);assert.equal(comparison.position,2);}
 
 console.log('PASS: all 16 defaults, original-source line maps, alternate inputs, graph cycles/disconnection/traversal modes, stable sorting, heap tie-breaks, list removals, input limits, 30 randomized array/base checks');
