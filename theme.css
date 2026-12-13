@@ -250,3 +250,11 @@ button.line-number:hover { background: var(--cp-surface0); }
 .sidebar-python { display: block; margin: 25px 12px 0; color: var(--cp-blue); font-size: 11px; }
 @media(max-width:1000px) { .course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.course-card[data-language=python] { grid-column: 1 / -1; } }
 @media(max-width:600px) { .course-grid { grid-template-columns: minmax(0,1fr); }.python-method { grid-template-columns: minmax(0,1fr); gap: 12px; }.calculus-example { padding: 20px; }.notebook-preview { height: 450px; }.python-code { padding: 17px; font-size: 10px; }.calculus-actions { gap: 18px; }.sidebar-python { margin: 14px 0 0; } }
+/* Keep page copy brief; extra notes stay available when opened. */
+.lab-help-details { margin: 14px 0 0; font-size: 11px; color: var(--cp-blue); }
+.lab-help-details>summary { padding-block: 7px; }
+.lab-help-details .lab-guide { padding-top: 12px; }
+.lab-guide p:empty { display: none; }
+.project-copy>.text-link { margin-top: 25px; }
+.project-copy h3 a:hover { color: var(--cp-pink); }
+.compact-quality { padding-block: 22px; }

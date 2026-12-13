@@ -67,22 +67,22 @@
     if(scroll&&f&&f.file===shownFile&&f.line){const row=lineNodes[f.line-1],area=$('code-window');if(!row)return;const r=row.getBoundingClientRect(),a=area.getBoundingClientRect();if(r.top<a.top+30||r.bottom>a.bottom-30)area.scrollTop+=r.top-a.top-area.clientHeight*.35;}}
   function explainResult(d,r) {
     switch(d.engine) {
-      case 'base': return r===null?'A digit did not belong to the chosen base, so the code stopped. Use digits smaller than the base.':`Your number is ${r} in base 10. This demo supplies one number, so the largest-value summary refers to that same input.`;
-      case 'prime': return `The closest prime is ${r.prime}. The function returned ${r.offset}: add that offset to your original number to get the prime.`;
-      case 'arrays': return `The array is now [${r.join(', ')}]. Kept values are at the front, and −999 marks the unused slots.`;
-      case 'robot': return `The robot ${r.crashed?'stopped after a crash':'finished its moves'} at row ${r.row}, column ${r.col}. Coordinates start at 0 in the top-left corner.`;
-      case 'graph': return `Visited ${r.join(' → ')}. Each point appears once in the output; points with no path from your starting point are skipped.`;
-      case 'process': return `Calls to runNextProcess returned ${r.join(' → ')}, then no process. The first item was already current before the first call because of how the original code enqueues it.`;
-      case 'order': case 'sheep': return `Finished ${r.completed.join(' → ')} in ${r.time} minutes. The first job started immediately; each later job was chosen from the waiting min-heap.`;
-      case 'double': return r.length?`The remaining list is ${r.join(' ⇄ ')}. Matching values were removed and neighboring links were reconnected.`:'The list is now empty because every value matched the one you removed.';
-      case 'shapes': return `The rectangles were printed in increasing area: ${r.join(', ')}. Equal-area rectangles compare equal and are not inserted again.`;
-      case 'fruit': return `The fruit weights were visited in this order: ${r.join(' → ')}. The traversal you chose controls the visit order; the tree itself stays the same.`;
-      case 'games': return r.length?`Found ${r.length} matching game${r.length===1?'':'s'}. Each console line gives the game name followed by its console.`:'No games matched both queries. Try * in either search field to include all values there.';
-      case 'triangle': return `The drawing contains ${r} cutout${r===1?'':'s'}. Smaller triangles stop dividing once their width is 40 pixels or less. This count is printed by the demo; the original assignment draws a window.`;
-      case 'sort': return `The strings are now ordered by how many times they contain “sort”: ${r.join(' | ')}. Tied strings keep their original order.`;
-      case 'height': return `Shortest to tallest: ${r.map(h=>`${h.value} ${h.unit}`).join(', ')}. Comparisons used feet, but the stored values kept their original units.`;
-      case 'question': return `The copy still holds ${r.copy.join(', ')}. Changing the original choices to “Changed” did not alter the copy’s separate array.`;
-      default: return 'Demo complete. The console shows the selected operation’s output.';
+      case 'base': return r.complete ? `Converted: ${r.values.join(', ')}. Largest: entry ${r.position} (${r.largest}). Ties keep the first entry.` : `Stopped at entry ${r.count+1}: ${r.error==='base'?'base must be 2–9':'a digit is outside its base'}. No largest-value summary was printed.`;
+      case 'prime': return `Closest prime: ${r.prime}. Add the returned offset (${r.offset}) to your input.`;
+      case 'arrays': return `[${r.join(', ')}]. −999 marks unused slots.`;
+      case 'robot': return `${r.crashed?'Crashed':'Finished'} at row ${r.row}, column ${r.col}. Coordinates start at 0.`;
+      case 'graph': return `Visit order: ${r.join(' → ')}.`;
+      case 'process': return `Dequeued: ${r.join(' → ')}. The first item was also the initial current process.`;
+      case 'order': case 'sheep': return `Finished: ${r.completed.join(' → ')}. Total time: ${r.time} minutes.`;
+      case 'double': return r.length?`Remaining list: ${r.join(' ⇄ ')}.`:'The list is empty.';
+      case 'shapes': return `Areas in order: ${r.join(', ')}. Equal areas are kept once.`;
+      case 'fruit': return `Weight traversal: ${r.join(' → ')}.`;
+      case 'games': return r.length?`${r.length} matching game${r.length===1?'':'s'}.`:'No matches. Try * in either query.';
+      case 'triangle': return `${r} cutouts. Recursion stops at widths of 40 pixels or less.`;
+      case 'sort': return `Sorted: ${r.join(' | ')}. Ties keep their original order.`;
+      case 'height': return `Shortest to tallest: ${r.map(h=>`${h.value} ${h.unit}`).join(', ')}.`;
+      case 'question': return `Copied choices: ${r.copy.join(', ')}. Changing the original left the copy unchanged.`;
+      default: return 'Finished.';
     }
   }
   function paint(){
@@ -91,7 +91,7 @@
     if(f.file&&shownFile!==f.file)renderSource(f.file);highlightSource();renderVisual(f.visual);
     const watch=$('variable-watch');watch.replaceChildren();const entries=Object.entries(f.vars);if(!entries.length){watch.append(el('dt','','state'),el('dd','','ready'));}else for(const [key,value]of entries){watch.append(el('dt','',key),el('dd','',typeof value==='string'?value:JSON.stringify(value)));}
     const stack=$('call-stack');stack.replaceChildren();for(const call of (f.stack.length?f.stack:['demo driver']))stack.append(el('li','',call));
-    $('result-explanation').textContent=index===frames.length-1?explainResult(demo,runResult):'Use Play or Step to follow the demo. When it finishes, a short explanation of your result appears here.';
+    $('result-explanation').textContent=index===frames.length-1?explainResult(demo,runResult):'Press Play or Step. Results appear here when finished.';
     currentOutput=f.output.join('\n');$('console-output').textContent=currentOutput||'// No output yet. Step through the program to continue.';
     $('console-output').scrollTop=$('console-output').scrollHeight;
     if(index===frames.length-1){stop('COMPLETE');}else if(timer===null)$('playback-state').textContent=index===0?'READY':'PAUSED';
@@ -106,13 +106,13 @@
   function build(){
     stop();const input=Object.fromEntries([...fieldControls].map(([key,node])=>[key,node.value]));
     try{const result=window.PortfolioLab.run(demo,input);frames=result.frames;runResult=result.result;index=0;traced=new Set(frames.filter(f=>f.file).map(f=>`${f.file}:${f.line}`));$('timeline').max=frames.length-1;shownFile=null;renderSource(frames.find(f=>f.file)?.file||Object.keys(demo.files)[0]);setInputError('');$('input-pending').hidden=true;paint();return true;}
-    catch(error){setInputError(error.message);$('playback-state').textContent='INPUT ERROR · PREVIOUS TRACE RETAINED';return false;}
+    catch(error){setInputError(error.message);$('playback-state').textContent='CHECK INPUT · PREVIOUS RUN KEPT';return false;}
   }
   function selectDemo(id,updateURL=true){
     stop();demo=catalog.find(d=>d.id===id)||catalog[0];frames=[];index=0;shownFile=null;breakpoints=new Set();traced=new Set();fieldControls.clear();updateBreakpointCount();
     $('demo-picker').value=demo.id;document.querySelectorAll('#lab-navigation a').forEach(link=>{if(link.dataset.demo===demo.id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
     document.title=`${demo.title} — Ceily Green’s Interactive Lab`;
-    $('lab-course').textContent=`${demo.course} / ${demo.engine.toUpperCase()}`;$('lab-title').textContent=demo.title;$('lab-description').textContent=window.LAB_GUIDES[demo.id].summary;$('lab-complexity').textContent=demo.complexity;$('lab-tags').replaceChildren(...demo.tags.map(tag=>el('li','',tag)));
+    $('lab-course').textContent=demo.course;$('lab-title').textContent=demo.title;$('lab-description').textContent=window.LAB_GUIDES[demo.id].summary;$('lab-complexity').textContent=demo.complexity;$('lab-tags').replaceChildren(...demo.tags.map(tag=>el('li','',tag)));
     const guide=window.LAB_GUIDES[demo.id];
     $('lab-instructions').textContent=guide.instructions;$('lab-try').textContent=guide.tryThis;$('lab-output-help').textContent=guide.output;$('lab-example').textContent=guide.example;
     const fields=$('demo-fields');fields.replaceChildren();

@@ -39,29 +39,106 @@
       if (frames.length >= 2200) throw Error('This input creates too many steps. Try fewer items.');
       frames.push(copy({ file: filename, line, vars, visual, note, output, stack }));
     }
-    step(null, '', {}, { type: 'array', values: [] }, 'Demo driver ready. Each step shows state after a selected source statement.');
+    step(null, '', {}, { type: 'array', values: [] }, 'Ready. Press Step to start.');
     return { step, frames, finish(result) { return { frames, result }; } };
   }
   function base(d, input) {
-    const t = trace(d), value = integer(input.value, -999999999, 999999999, 'Value'), radix = integer(input.base, 2, 9, 'Base');
-    let checkValue = value, decimal = 0, i = 1, negative = false;
-    const vars = () => ({ value, base: radix, checkValue, decimal, i, negative });
-    const visual = () => ({ type: 'array', values: String(Math.abs(value)).split(''), caption: 'Input digits · processed from right to left' });
-    t.step('program1.cc', 'cin >> value', vars(), visual(), 'The demo supplies one input record, with choice = n.');
-    if (checkValue < 0) { negative = true; checkValue *= -1; t.step('program1.cc', 'checkValue = checkValue * -1;', vars(), visual(), 'Work with the magnitude; restore the sign after conversion.'); }
-    while (checkValue > 0) {
-      const digit = checkValue % 10;
-      t.step('program1.cc', 'int digit =', { ...vars(), digit }, visual(), 'Extract the rightmost digit.');
-      if (digit >= radix) { t.step('program1.cc', 'cout << "Invalid Digit', { ...vars(), digit }, visual(), 'The source exits when a digit is outside the base.', 'Invalid Digit(s) in Number'); return t.finish(null); }
-      decimal += digit * i;
-      t.step('program1.cc', 'decimal = decimal +', { ...vars(), digit }, visual(), `Add ${digit} × ${i} to the accumulator.`);
-      i *= radix; t.step('program1.cc', 'i = i * base;', vars(), visual(), 'Advance the positional multiplier.');
-      checkValue = Math.trunc(checkValue / 10); t.step('program1.cc', 'checkValue = checkValue / 10;', vars(), visual(), 'Discard the digit just processed.');
+    const t = trace(d);
+    const raw = String(input.numbers || '').trim();
+    const pairs = raw.split(',').map(value => value.trim());
+    if (!raw || raw.length > 600 || pairs.length > 8 || pairs.some(p => !p)) {
+      throw Error('Enter 1–8 value:base pairs, separated by commas.');
     }
-    if (negative) { decimal *= -1; t.step('program1.cc', 'decimal = decimal * -1;', vars(), visual(), 'Restore the original sign.'); }
-    t.step('program1.cc', 'cout << decimal << endl;', vars(), visual(), 'The decimal value is written to stdout.', decimal);
-    t.step(null, '', { ...vars(), count: 1, largestNum: decimal, largestBase: 1 }, visual(), 'The demo ends after one record; the source prints its largest-value summary.', `Of the 1 values input, the 1st value entered (${decimal}) was the largest`);
-    return t.finish(decimal);
+    const records = pairs.map(pair => {
+      const fields = pair.split(':');
+      if (fields.length !== 2) throw Error('Use value:base, for example 1011:2,77:8.');
+      return {
+        value: integer(fields[0], -999999999, 999999999, 'Value'),
+        base: integer(fields[1], -100, 100, 'Base'),
+      };
+    });
+    const converted = [];
+    let count = 0, largestNum = 0, largestBase = 0;
+    let value = 0, radix = 2, choice = 'n', currentRecord = 0;
+    let checkValue = 0, decimal = 0, i = 1, negative = false;
+    const vars = () => ({ value, base: radix, choice, checkValue, decimal, i,
+      negative, count, largestNum, largestBase });
+    const visual = () => ({ type: 'rows', rows: [
+      { label: 'inputs: value (base)', values: records.map(r => `${r.value} (${r.base})`), active: [currentRecord] },
+      { label: 'digits: right to left', values: String(Math.abs(value)).split('') },
+      { label: 'converted to decimal', values: converted, active: largestBase ? [largestBase - 1] : [] },
+      { label: 'largest so far', values: largestBase ? [`#${largestBase}: ${largestNum}`] : [] },
+    ], caption: 'The first occurrence wins a tie.' });
+    const result = (complete, error) => ({ values: [...converted], count,
+      largest: largestBase ? largestNum : null,
+      position: largestBase || null, complete, ...(error ? { error } : {}) });
+    for (let record = 0; record < records.length; record++) {
+      currentRecord = record;
+      value = records[record].value;
+      radix = records[record].base;
+      choice = record < records.length - 1 ? 'y' : 'n';
+      t.step('program1.cc', 'cin >> value', vars(), visual(),
+        `Read entry ${record + 1}. choice = ${choice}.`);
+      if (radix < 2 || radix > 9) {
+        t.step('program1.cc', 'cout << "Base Not Accepted"', vars(), visual(),
+          'The base must be 2–9. The program exits here.', 'Base Not Accepted');
+        return t.finish(result(false, 'base'));
+      }
+      checkValue = value; decimal = 0; i = 1; negative = false;
+      if (checkValue < 0) {
+        negative = true; checkValue *= -1;
+        t.step('program1.cc', 'checkValue = checkValue * -1;', vars(), visual(),
+          'Convert the magnitude, then restore its sign.');
+      }
+      while (checkValue > 0) {
+        const digit = checkValue % 10;
+        t.step('program1.cc', 'int digit =', { ...vars(), digit }, visual(),
+          'Take the rightmost digit.');
+        if (digit >= radix) {
+          t.step('program1.cc', 'cout << "Invalid Digit', { ...vars(), digit },
+            visual(), 'This digit is outside the base. The program exits here.',
+            'Invalid Digit(s) in Number');
+          return t.finish(result(false, 'digit'));
+        }
+        decimal += digit * i;
+        t.step('program1.cc', 'decimal = decimal +', { ...vars(), digit }, visual(),
+          `Add ${digit} × ${i}.`);
+        i *= radix;
+        t.step('program1.cc', 'i = i * base;', vars(), visual(),
+          'Move to the next place value.');
+        checkValue = Math.trunc(checkValue / 10);
+        t.step('program1.cc', 'checkValue = checkValue / 10;', vars(), visual(),
+          'Drop the digit just processed.');
+      }
+      if (negative) {
+        decimal *= -1;
+        t.step('program1.cc', 'decimal = decimal * -1;', vars(), visual(),
+          'Restore the negative sign.');
+      }
+      converted.push(decimal);
+      t.step('program1.cc', 'cout << decimal << endl;', vars(), visual(),
+        `Entry ${record + 1} converts to ${decimal}.`, decimal);
+      count++;
+      t.step('program1.cc', 'count++;', vars(), visual(), 'Count this conversion.');
+      const replace = count === 1 || decimal > largestNum;
+      t.step('program1.cc', 'if ( count == 1 || decimal > largestNum )',
+        vars(), visual(), replace ? 'Save a new maximum.' :
+          decimal === largestNum ? 'Tie: keep the earlier entry.' : 'Keep the current maximum.');
+      if (replace) {
+        largestNum = decimal; largestBase = count;
+        t.step('program1.cc', 'largestBase = count;', vars(), visual(),
+          `Largest so far: entry ${largestBase}, value ${largestNum}.`);
+      }
+      t.step('program1.cc', "} while ( choice == 'y');", vars(), visual(),
+        choice === 'y' ? 'Continue with the next entry.' : 'No more entries.');
+    }
+    const ordinal = largestBase === 1 ? 'st' : largestBase === 2 ? 'nd' :
+      largestBase === 3 ? 'rd' : 'th';
+    const summary = `Of the ${count} values input, the ${largestBase}${ordinal} value entered (${largestNum}) was the largest`;
+    t.step('program1.cc', 'cout << "Of the "', vars(), visual(),
+      `Entry ${largestBase} has the largest decimal value.`, summary, [],
+      Math.min(largestBase - 1, 3));
+    return t.finish(result(true));
   }
   function prime(d, input) {
     const t = trace(d), number = integer(input.number, -100, 500, 'Number');

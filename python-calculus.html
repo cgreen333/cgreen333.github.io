@@ -1,13 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1e1e2e"><meta name="description" content="Ceily Green's Python calculus coursework using SymPy, NumPy, and Matplotlib. Explore substitution, partial fractions, and improper integrals with PDF notebooks and runnable companion examples."><title>Python Calculus — Ceily Green</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="coursework.css"><link rel="stylesheet" href="theme.css"></head><body><a class="skip-link" href="#main">Skip to Python coursework</a><header class="site-header"><a class="wordmark" href="index.html" aria-label="Ceily Green, home">cg<span>.</span></a><nav aria-label="Coursework navigation"><a href="index.html#work">← Portfolio</a><a href="lab.html">Code labs ↗</a></nav></header><main id="main" class="wrap coursework-page"><section class="course-intro"><p class="eyebrow">PYTHON / CALCULUS</p><h1>Calculus, in Python<span class="accent">.</span></h1><p class="course-lead">Three notebook labs using code to solve integrals, check the math, and plot the results.</p><ul class="tags"><li>SymPy</li><li>NumPy</li><li>Matplotlib</li></ul><nav class="assignment-nav" aria-label="Jump to a Python lab"><a href="#u-substitution">03 / u-Substitution</a><a href="#partial-fractions">04 / Partial fractions</a><a href="#improper-integrals">06 / Improper integrals</a></nav></section><p class="source-note">These PDF notebook exports contain course-provided explanations and completed Python cells. The runnable companion examples below recreate selected examples from the PDFs; they are not the complete original Python source. Public PDF copies omit browser-print local file paths.</p><article class="assignment python-assignment" id="u-substitution"><div class="assignment-heading"><p class="eyebrow">LAB 03 / PYTHON</p><span class="small-label">10 PAGE PDF</span></div><h2>u-Substitution</h2><p class="assignment-description">Use SymPy to change variables, update integration bounds, and check antiderivatives.</p><ul class="tags"><li>SymPy</li><li>Symbolic differentiation</li><li>Substitution</li><li>Definite &amp; indefinite integrals</li></ul><div class="calculus-example"><span class="small-label">A WORKED EXAMPLE · Lab 03, Example 2</span><p class="calculus-formula">∫ 2x / (x² + 5)⁴ dx</p><p class="calculus-result">= −1 / [3(x² + 5)³] + C</p></div><div class="python-method"><div><h3>What the code does</h3><ol><li>Choose u = x² + 5 and calculate du/dx = 2x.</li><li>Rewrite the integrand as u⁻⁴, then integrate in u.</li><li>Substitute back to x and differentiate the answer to check it.</li></ol></div><div><h3>What the output means</h3><p>A derivative-check result of 0 means the antiderivative differentiates back to the original integrand.</p><p class="command-list"><code>symbols()</code>, <code>diff()</code>, <code>solve()</code>, <code>subs()</code>, <code>simplify()</code>, <code>integrate()</code></p></div></div><div class="calculus-actions"><a class="button" href="coursework/python-calculus/lab-03.pdf">Open lab PDF <span aria-hidden="true">↗</span></a><a class="text-link" href="coursework/python-calculus/lab_03_companion.py" download>Download companion Python ↓</a></div><details class="assignment-sources"><summary>Read the companion code & output <span aria-hidden="true">+</span></summary><p class="assignment-description">Recreated, runnable example based on Lab 03, Example 2. Results below were verified with Python and SymPy.</p><div class="source-file"><div class="source-file-heading"><span>lab_03_companion.py</span><span class="small-label">COMPANION EXAMPLE</span></div><pre class="python-code" tabindex="0" aria-label="Python companion code for u-Substitution"><code>&quot;&quot;&quot;Runnable companion to Lab 03, Example 2, recreated from its PDF export.
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1e1e2e"><meta name="description" content="Ceily Green's Python calculus coursework using SymPy, NumPy, and Matplotlib. Explore substitution, partial fractions, and improper integrals with PDF notebooks and runnable companion examples."><title>Python Calculus — Ceily Green</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="coursework.css"><link rel="stylesheet" href="theme.css"></head><body><a class="skip-link" href="#main">Skip to Python coursework</a><header class="site-header"><a class="wordmark" href="index.html" aria-label="Ceily Green, home">cg<span>.</span></a><nav aria-label="Coursework navigation"><a href="index.html#work">← Portfolio</a><a href="lab.html">Code labs ↗</a></nav></header><main id="main" class="wrap coursework-page"><section class="course-intro"><p class="eyebrow">PYTHON / CALCULUS</p><h1>Python &amp; calculus</h1><p class="course-lead">Three labs using SymPy, NumPy, and Matplotlib.</p><ul class="tags"><li>SymPy</li><li>NumPy</li><li>Matplotlib</li></ul><nav class="assignment-nav" aria-label="Jump to a Python lab"><a href="#u-substitution">03 / u-Substitution</a><a href="#partial-fractions">04 / Partial fractions</a><a href="#improper-integrals">06 / Improper integrals</a></nav></section><p class="source-note">Notebook PDFs plus small recreated Python examples. The companion scripts are not the full original source.</p><article class="assignment python-assignment" id="u-substitution"><div class="assignment-heading"><p class="eyebrow">LAB 03 / PYTHON</p><span class="small-label">10 PAGE PDF</span></div><h2>u-Substitution</h2><p class="assignment-description">Substitute variables and check an antiderivative.</p><ul class="tags"><li>SymPy</li><li>Symbolic differentiation</li><li>Substitution</li><li>Definite &amp; indefinite integrals</li></ul><div class="calculus-example"><span class="small-label">A WORKED EXAMPLE · Lab 03, Example 2</span><p class="calculus-formula">∫ 2x / (x² + 5)⁴ dx</p><p class="calculus-result">= −1 / [3(x² + 5)³] + C</p></div><details class="assignment-sources"><summary>Method &amp; result<span aria-hidden="true">+</span></summary><div class="python-method"><div><h3>What the code does</h3><ol><li>Set u = x² + 5.</li><li>Integrate u⁻⁴.</li><li>Substitute back and check the derivative.</li></ol></div><div><h3>What the output means</h3><p>A check of 0 means the derivative matches the integrand.</p></div></div></details><div class="calculus-actions"><a class="button" href="coursework/python-calculus/lab-03.pdf">Open lab PDF <span aria-hidden="true">↗</span></a><a class="text-link" href="coursework/python-calculus/lab_03_companion.py" download>Download companion Python ↓</a></div><details class="assignment-sources"><summary>Read the companion code &amp; output <span aria-hidden="true">+</span></summary><p class="assignment-description">Recreated example; verified with SymPy.</p><div class="source-file"><div class="source-file-heading"><span>lab_03_companion.py</span><span class="small-label">COMPANION EXAMPLE</span></div><pre class="python-code" tabindex="0" aria-label="Python companion code for u-Substitution"><code>"""Runnable companion to Lab 03, Example 2, recreated from its PDF export.
 
-This is a small verified example, not the original notebook&#x27;s complete source.
+This is a small verified example, not the original notebook's complete source.
 Requires SymPy. Run: python lab_03_companion.py
-&quot;&quot;&quot;
+"""
 import sympy as sp
 
 
 def calculate():
-    x, u = sp.symbols(&#x27;x u&#x27;, real=True)
+    x, u = sp.symbols('x u', real=True)
     integrand = 2*x/(x**2 + 5)**4
     substitution = x**2 + 5
     du_dx = sp.diff(substitution, x)
@@ -16,54 +17,54 @@ def calculate():
     answer = in_u.subs(u, substitution)
     check = sp.simplify(sp.diff(answer, x) - integrand)
     return {
-        &#x27;du/dx&#x27;: du_dx,
-        &#x27;Integrand in u&#x27;: transformed,
-        &#x27;Antiderivative (add C)&#x27;: answer,
-        &#x27;Derivative check (0 = match)&#x27;: check,
+        'du/dx': du_dx,
+        'Integrand in u': transformed,
+        'Antiderivative (add C)': answer,
+        'Derivative check (0 = match)': check,
     }
 
 
-if __name__ == &#x27;__main__&#x27;:
+if __name__ == '__main__':
     for label, value in calculate().items():
-        print(f&#x27;{label}: {value}&#x27;)
+        print(f'{label}: {value}')
 </code></pre></div><div class="python-output"><h3>Verified output</h3><pre tabindex="0" aria-label="Companion output for u-Substitution">du/dx: 2*x
 Integrand in u: u**(-4)
 Antiderivative (add C): -1/(3*(x**2 + 5)**3)
-Derivative check (0 = match): 0</pre></div></details><details class="assignment-sources"><summary>Preview the PDF <span aria-hidden="true">+</span></summary><iframe class="notebook-preview" src="coursework/python-calculus/lab-03.pdf#view=FitH" title="PDF notebook: u-Substitution" loading="lazy"></iframe><p class="assignment-description">If the embedded preview is unavailable, use Open lab PDF above.</p></details></article><article class="assignment python-assignment" id="partial-fractions"><div class="assignment-heading"><p class="eyebrow">LAB 04 / PYTHON</p><span class="small-label">9 PAGE PDF</span></div><h2>Partial fractions</h2><p class="assignment-description">Factor rational functions, solve for coefficients, and verify the decomposition and integral with SymPy.</p><ul class="tags"><li>SymPy</li><li>Polynomial factorization</li><li>Systems of equations</li><li>Rational integration</li></ul><div class="calculus-example"><span class="small-label">A WORKED EXAMPLE · Lab 04, Example 4.1</span><p class="calculus-formula">∫ (7x + 4) / (x² − x − 6) dx</p><p class="calculus-result">= 5 ln|x − 3| + 2 ln|x + 2| + C</p></div><div class="python-method"><div><h3>What the code does</h3><ol><li>Factor the denominator into (x − 3)(x + 2).</li><li>Decompose the function into 5/(x − 3) + 2/(x + 2).</li><li>Integrate the simpler terms and check the result by differentiation.</li></ol></div><div><h3>What the output means</h3><p>The derivative check returns 0. The real antiderivative is valid on intervals that do not cross x = −2 or x = 3; SymPy’s printed expression uses log without absolute-value bars.</p><p class="command-list"><code>denom()</code>, <code>factor()</code>, <code>Eq()</code>, <code>solve()</code>, <code>apart()</code>, <code>integrate()</code></p></div></div><div class="calculus-actions"><a class="button" href="coursework/python-calculus/lab-04.pdf">Open lab PDF <span aria-hidden="true">↗</span></a><a class="text-link" href="coursework/python-calculus/lab_04_companion.py" download>Download companion Python ↓</a></div><details class="assignment-sources"><summary>Read the companion code & output <span aria-hidden="true">+</span></summary><p class="assignment-description">Recreated, runnable example based on Lab 04, Example 4.1. Results below were verified with Python and SymPy.</p><div class="source-file"><div class="source-file-heading"><span>lab_04_companion.py</span><span class="small-label">COMPANION EXAMPLE</span></div><pre class="python-code" tabindex="0" aria-label="Python companion code for Partial fractions"><code>&quot;&quot;&quot;Runnable companion to Lab 04, Example 4.1, recreated from its PDF export.
+Derivative check (0 = match): 0</pre></div></details><details class="assignment-sources"><summary>Preview the PDF <span aria-hidden="true">+</span></summary><iframe class="notebook-preview" src="coursework/python-calculus/lab-03.pdf#view=FitH" title="PDF notebook: u-Substitution" loading="lazy"></iframe></details></article><article class="assignment python-assignment" id="partial-fractions"><div class="assignment-heading"><p class="eyebrow">LAB 04 / PYTHON</p><span class="small-label">9 PAGE PDF</span></div><h2>Partial fractions</h2><p class="assignment-description">Split rational functions into simpler fractions.</p><ul class="tags"><li>SymPy</li><li>Polynomial factorization</li><li>Systems of equations</li><li>Rational integration</li></ul><div class="calculus-example"><span class="small-label">A WORKED EXAMPLE · Lab 04, Example 4.1</span><p class="calculus-formula">∫ (7x + 4) / (x² − x − 6) dx</p><p class="calculus-result">= 5 ln|x − 3| + 2 ln|x + 2| + C</p></div><details class="assignment-sources"><summary>Method &amp; result<span aria-hidden="true">+</span></summary><div class="python-method"><div><h3>What the code does</h3><ol><li>Factor (x − 3)(x + 2).</li><li>Split into 5/(x − 3) + 2/(x + 2).</li><li>Integrate and check by differentiating.</li></ol></div><div><h3>What the output means</h3><p>Check: 0. The real antiderivative applies away from x = −2 and x = 3. SymPy prints log without absolute-value bars.</p></div></div></details><div class="calculus-actions"><a class="button" href="coursework/python-calculus/lab-04.pdf">Open lab PDF <span aria-hidden="true">↗</span></a><a class="text-link" href="coursework/python-calculus/lab_04_companion.py" download>Download companion Python ↓</a></div><details class="assignment-sources"><summary>Read the companion code &amp; output <span aria-hidden="true">+</span></summary><p class="assignment-description">Recreated example; verified with SymPy.</p><div class="source-file"><div class="source-file-heading"><span>lab_04_companion.py</span><span class="small-label">COMPANION EXAMPLE</span></div><pre class="python-code" tabindex="0" aria-label="Python companion code for Partial fractions"><code>"""Runnable companion to Lab 04, Example 4.1, recreated from its PDF export.
 
-This is a small verified example, not the original notebook&#x27;s complete source.
+This is a small verified example, not the original notebook's complete source.
 Requires SymPy. Run: python lab_04_companion.py
-&quot;&quot;&quot;
+"""
 import sympy as sp
 
 
 def calculate():
-    x = sp.symbols(&#x27;x&#x27;, real=True)
+    x = sp.symbols('x', real=True)
     integrand = (7*x + 4)/(x**2 - x - 6)
     denominator = sp.factor(sp.denom(integrand))
     fractions = sp.apart(integrand, x)
     answer = sp.integrate(integrand, x)
     check = sp.simplify(sp.diff(answer, x) - integrand)
     return {
-        &#x27;Factored denominator&#x27;: denominator,
-        &#x27;Partial fractions&#x27;: fractions,
-        &#x27;Antiderivative (add C)&#x27;: answer,
-        &#x27;Derivative check (0 = match)&#x27;: check,
+        'Factored denominator': denominator,
+        'Partial fractions': fractions,
+        'Antiderivative (add C)': answer,
+        'Derivative check (0 = match)': check,
     }
 
 
-if __name__ == &#x27;__main__&#x27;:
+if __name__ == '__main__':
     for label, value in calculate().items():
-        print(f&#x27;{label}: {value}&#x27;)
+        print(f'{label}: {value}')
 </code></pre></div><div class="python-output"><h3>Verified output</h3><pre tabindex="0" aria-label="Companion output for Partial fractions">Factored denominator: (x - 3)*(x + 2)
 Partial fractions: 2/(x + 2) + 5/(x - 3)
 Antiderivative (add C): 5*log(x - 3) + 2*log(x + 2)
-Derivative check (0 = match): 0</pre></div></details><details class="assignment-sources"><summary>Preview the PDF <span aria-hidden="true">+</span></summary><iframe class="notebook-preview" src="coursework/python-calculus/lab-04.pdf#view=FitH" title="PDF notebook: Partial fractions" loading="lazy"></iframe><p class="assignment-description">If the embedded preview is unavailable, use Open lab PDF above.</p></details></article><article class="assignment python-assignment" id="improper-integrals"><div class="assignment-heading"><p class="eyebrow">LAB 06 / PYTHON</p><span class="small-label">11 PAGE PDF</span></div><h2>Improper integrals</h2><p class="assignment-description">Use limits to test convergence, then sample and plot functions with NumPy and Matplotlib.</p><ul class="tags"><li>SymPy</li><li>NumPy</li><li>Matplotlib</li><li>One-sided limits</li><li>Infinite intervals</li><li>Convergence &amp; plotting</li></ul><div class="calculus-example"><span class="small-label">A WORKED EXAMPLE · Lab 06, Example 4.2</span><p class="calculus-formula">∫₀^∞ x e⁻ˣ dx</p><p class="calculus-result">= 1</p></div><div class="python-method"><div><h3>What the code does</h3><ol><li>Replace infinity with a finite upper bound, b.</li><li>Calculate the integral from 0 to b symbolically.</li><li>Take the limit as b approaches infinity and compare with direct integration.</li></ol></div><div><h3>What the output means</h3><p>Both methods return 1, so the improper integral converges. The notebook also explores divergent cases and parameter-dependent convergence.</p><p class="command-list"><code>limit()</code>, <code>oo</code>, <code>integrate()</code>, <code>lambdify()</code>, <code>linspace()</code>, <code>plot()</code></p></div></div><figure class="calculus-plot"><img src="coursework/python-calculus/integral-preview.svg" alt="The function x exp(-x) rises from zero to a peak near x equals 1, then approaches zero. The shaded area illustrates the integral." loading="lazy" width="800" height="360"><figcaption>NumPy samples x from 0 to 10 for this Matplotlib plot. SymPy evaluates the full limit to infinity and returns 1.</figcaption></figure><div class="calculus-actions"><a class="button" href="coursework/python-calculus/lab-06.pdf">Open lab PDF <span aria-hidden="true">↗</span></a><a class="text-link" href="coursework/python-calculus/lab_06_companion.py" download>Download companion Python ↓</a></div><details class="assignment-sources"><summary>Read the companion code & output <span aria-hidden="true">+</span></summary><p class="assignment-description">Recreated, runnable example based on Lab 06, Example 4.2. Results below were verified with Python and SymPy.</p><div class="source-file"><div class="source-file-heading"><span>lab_06_companion.py</span><span class="small-label">COMPANION EXAMPLE</span></div><pre class="python-code" tabindex="0" aria-label="Python companion code for Improper integrals"><code>&quot;&quot;&quot;Companion to Lab 06, Example 4.2, recreated from its PDF export.
+Derivative check (0 = match): 0</pre></div></details><details class="assignment-sources"><summary>Preview the PDF <span aria-hidden="true">+</span></summary><iframe class="notebook-preview" src="coursework/python-calculus/lab-04.pdf#view=FitH" title="PDF notebook: Partial fractions" loading="lazy"></iframe></details></article><article class="assignment python-assignment" id="improper-integrals"><div class="assignment-heading"><p class="eyebrow">LAB 06 / PYTHON</p><span class="small-label">11 PAGE PDF</span></div><h2>Improper integrals</h2><p class="assignment-description">Check convergence with limits and plots.</p><ul class="tags"><li>SymPy</li><li>NumPy</li><li>Matplotlib</li><li>One-sided limits</li><li>Infinite intervals</li><li>Convergence &amp; plotting</li></ul><div class="calculus-example"><span class="small-label">A WORKED EXAMPLE · Lab 06, Example 4.2</span><p class="calculus-formula">∫₀^∞ x e⁻ˣ dx</p><p class="calculus-result">= 1</p></div><details class="assignment-sources"><summary>Method &amp; result<span aria-hidden="true">+</span></summary><div class="python-method"><div><h3>What the code does</h3><ol><li>Replace infinity with b.</li><li>Integrate from 0 to b.</li><li>Take the limit as b approaches infinity.</li></ol></div><div><h3>What the output means</h3><p>Both calculations return 1: the integral converges.</p></div></div></details><figure class="calculus-plot"><img src="coursework/python-calculus/integral-preview.svg" alt="The function x exp(-x) rises from zero to a peak near x equals 1, then approaches zero. The shaded area illustrates the integral." loading="lazy" width="800" height="360"><figcaption>Plot: x = 0–10. The limit to infinity gives an area of 1.</figcaption></figure><div class="calculus-actions"><a class="button" href="coursework/python-calculus/lab-06.pdf">Open lab PDF <span aria-hidden="true">↗</span></a><a class="text-link" href="coursework/python-calculus/lab_06_companion.py" download>Download companion Python ↓</a></div><details class="assignment-sources"><summary>Read the companion code &amp; output <span aria-hidden="true">+</span></summary><p class="assignment-description">Recreated example; verified with SymPy.</p><div class="source-file"><div class="source-file-heading"><span>lab_06_companion.py</span><span class="small-label">COMPANION EXAMPLE</span></div><pre class="python-code" tabindex="0" aria-label="Python companion code for Improper integrals"><code>"""Companion to Lab 06, Example 4.2, recreated from its PDF export.
 
 Requires SymPy, NumPy, and Matplotlib. This is not the original full notebook.
 Run: python lab_06_companion.py
 Optional chart: python lab_06_companion.py --plot integral-preview.svg
-&quot;&quot;&quot;
+"""
 import argparse
 import sympy as sp
 import numpy as np
@@ -71,53 +72,53 @@ import matplotlib.pyplot as plt
 
 
 def calculate():
-    x, b = sp.symbols(&#x27;x b&#x27;, real=True, positive=True)
+    x, b = sp.symbols('x b', real=True, positive=True)
     integrand = x * sp.exp(-x)
     finite = sp.integrate(integrand, (x, 0, b))
     result = sp.limit(finite, b, sp.oo)
     direct = sp.integrate(integrand, (x, 0, sp.oo))
     return {
-        &#x27;Integral from 0 to b&#x27;: finite,
-        &#x27;Limit as b approaches infinity&#x27;: result,
-        &#x27;Direct improper integral&#x27;: direct,
-        &#x27;Result check (0 = match)&#x27;: sp.simplify(result - direct),
+        'Integral from 0 to b': finite,
+        'Limit as b approaches infinity': result,
+        'Direct improper integral': direct,
+        'Result check (0 = match)': sp.simplify(result - direct),
     }
 
 
 def plot(output_path):
-    x = sp.symbols(&#x27;x&#x27;, real=True)
-    function = sp.lambdify(x, x * sp.exp(-x), &#x27;numpy&#x27;)
+    x = sp.symbols('x', real=True)
+    function = sp.lambdify(x, x * sp.exp(-x), 'numpy')
     values = np.linspace(0, 10, 600)
     with plt.rc_context({
-        &#x27;figure.facecolor&#x27;: &#x27;#1e1e2e&#x27;, &#x27;axes.facecolor&#x27;: &#x27;#1e1e2e&#x27;,
-        &#x27;axes.edgecolor&#x27;: &#x27;#585b70&#x27;, &#x27;axes.labelcolor&#x27;: &#x27;#bac2de&#x27;,
-        &#x27;text.color&#x27;: &#x27;#cdd6f4&#x27;, &#x27;xtick.color&#x27;: &#x27;#bac2de&#x27;,
-        &#x27;ytick.color&#x27;: &#x27;#bac2de&#x27;, &#x27;grid.color&#x27;: &#x27;#45475a&#x27;,
-        &#x27;font.family&#x27;: &#x27;DejaVu Sans&#x27;, &#x27;svg.fonttype&#x27;: &#x27;none&#x27;,
+        'figure.facecolor': '#1e1e2e', 'axes.facecolor': '#1e1e2e',
+        'axes.edgecolor': '#585b70', 'axes.labelcolor': '#bac2de',
+        'text.color': '#cdd6f4', 'xtick.color': '#bac2de',
+        'ytick.color': '#bac2de', 'grid.color': '#45475a',
+        'font.family': 'DejaVu Sans', 'svg.fonttype': 'none',
     }):
-        fig, ax = plt.subplots(figsize=(8, 3.6), layout=&#x27;constrained&#x27;)
-        ax.plot(values, function(values), color=&#x27;#f5c2e7&#x27;, linewidth=2.3)
-        ax.fill_between(values, function(values), color=&#x27;#cba6f7&#x27;, alpha=0.16)
-        ax.set(xlabel=&#x27;x&#x27;, ylabel=&#x27;x exp(-x)&#x27;, xlim=(0, 10), ylim=(0, 0.41))
-        ax.set_title(&#x27;A finite area over an infinite interval&#x27;, loc=&#x27;left&#x27;, pad=18)
-        ax.spines[[&#x27;top&#x27;, &#x27;right&#x27;]].set_visible(False)
+        fig, ax = plt.subplots(figsize=(8, 3.6), layout='constrained')
+        ax.plot(values, function(values), color='#f5c2e7', linewidth=2.3)
+        ax.fill_between(values, function(values), color='#cba6f7', alpha=0.16)
+        ax.set(xlabel='x', ylabel='x exp(-x)', xlim=(0, 10), ylim=(0, 0.41))
+        ax.set_title('A finite area over an infinite interval', loc='left', pad=18)
+        ax.spines[['top', 'right']].set_visible(False)
         ax.grid(alpha=0.35)
-        fig.savefig(output_path, metadata={&#x27;Creator&#x27;: &#x27;Lab 06 companion example&#x27;})
+        fig.savefig(output_path, metadata={'Creator': 'Lab 06 companion example'})
         plt.close(fig)
 
 
-if __name__ == &#x27;__main__&#x27;:
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(&#x27;--plot&#x27;, help=&#x27;Save a plot to this file instead of opening a window.&#x27;)
+    parser.add_argument('--plot', help='Save a plot to this file instead of opening a window.')
     args = parser.parse_args()
     for label, value in calculate().items():
-        print(f&#x27;{label}: {value}&#x27;)
+        print(f'{label}: {value}')
     if args.plot:
         plot(args.plot)
 </code></pre></div><div class="python-output"><h3>Verified output</h3><pre tabindex="0" aria-label="Companion output for Improper integrals">Integral from 0 to b: (-b - 1)*exp(-b) + 1
 Limit as b approaches infinity: 1
 Direct improper integral: 1
-Result check (0 = match): 0</pre></div></details><details class="assignment-sources"><summary>Preview the PDF <span aria-hidden="true">+</span></summary><iframe class="notebook-preview" src="coursework/python-calculus/lab-06.pdf#view=FitH" title="PDF notebook: Improper integrals" loading="lazy"></iframe><p class="assignment-description">If the embedded preview is unavailable, use Open lab PDF above.</p></details></article><section class="quality-panel python-run" aria-labelledby="run-title"><h2 id="run-title">Run a companion example</h2><p>Install the libraries, then run one of the downloaded scripts. The notebook PDFs remain the record of the coursework; these scripts provide small examples you can reproduce.</p><pre tabindex="0"><code>python -m pip install sympy numpy matplotlib
+Result check (0 = match): 0</pre></div></details><details class="assignment-sources"><summary>Preview the PDF <span aria-hidden="true">+</span></summary><iframe class="notebook-preview" src="coursework/python-calculus/lab-06.pdf#view=FitH" title="PDF notebook: Improper integrals" loading="lazy"></iframe></details></article><section class="quality-panel python-run" aria-labelledby="run-title"><h2 id="run-title">Run locally</h2><p>Install the libraries, then run a downloaded script.</p><pre tabindex="0"><code>python -m pip install sympy numpy matplotlib
 python lab_03_companion.py
 python lab_04_companion.py
-python lab_06_companion.py --plot integral-preview.svg</code></pre><p>In the output, <code>**</code> means a power and <code>log</code> means the natural logarithm. Add the constant C to indefinite-integral answers.</p></section></main><footer class="wrap site-footer"><a href="index.html#work">← Selected work</a><p>Ceily Green · Python coursework</p><a href="csce240.html">Explore C++ ↗</a></footer></body></html>
+python lab_06_companion.py --plot integral-preview.svg</code></pre><p>** means a power; log means ln. Add C for indefinite integrals.</p></section></main><footer class="wrap site-footer"><a href="index.html#work">← Selected work</a><p>Ceily Green · Python coursework</p><a href="csce240.html">Explore C++ ↗</a></footer></body></html>
