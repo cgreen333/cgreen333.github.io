@@ -296,3 +296,9 @@ button.line-number:hover { background: var(--cp-surface0); }
   .debug-buttons button { min-height: 44px; font-size: 12px; }
   .solution-snippet .python-code { font-size: 11px; }
 }
+
+/* Keep coursework cards and their footer controls aligned within each row. */
+.course-grid { align-items: stretch; }
+.course-card { display: flex; flex-direction: column; }
+.course-card > .tags { margin-bottom: 24px; }
+.course-card > .course-source-link { margin-top: auto; align-self: flex-start; }
