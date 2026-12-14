@@ -84,3 +84,50 @@ if (copyButton && navigator.clipboard && window.isSecureContext) {
 }
 const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
+
+
+// Match only the overviews in each grid row. Open details never enter the measurement.
+const courseGrids = [...document.querySelectorAll('.course-grid')];
+function alignCourseOverviews() {
+  for (const grid of courseGrids) {
+    const cards = [...grid.querySelectorAll('.course-card')];
+    cards.forEach(card => card.style.removeProperty('--course-overview-height'));
+    const rows = new Map();
+    for (const card of cards) {
+      if (card.hidden) continue;
+      const overview = card.querySelector('.course-card-main');
+      if (!overview) continue;
+      const top = card.offsetTop;
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push({ card, height: overview.offsetHeight });
+    }
+    for (const row of rows.values()) {
+      const height = Math.max(...row.map(item => item.height));
+      row.forEach(({ card }) => card.style.setProperty('--course-overview-height', `${height}px`));
+    }
+  }
+}
+let courseLayoutFrame;
+function scheduleCourseAlignment() {
+  cancelAnimationFrame(courseLayoutFrame);
+  courseLayoutFrame = requestAnimationFrame(alignCourseOverviews);
+}
+if (courseGrids.length) {
+  scheduleCourseAlignment();
+  document.fonts?.ready.then(scheduleCourseAlignment);
+  filters?.addEventListener('click', scheduleCourseAlignment);
+  if ('ResizeObserver' in window) {
+    const widths = new WeakMap();
+    const observer = new ResizeObserver(entries => {
+      for (const { target, contentRect } of entries) {
+        // Opening a disclosure changes height, not width. Leave its neighbors untouched.
+        if (widths.get(target) === contentRect.width) continue;
+        widths.set(target, contentRect.width);
+        scheduleCourseAlignment();
+      }
+    });
+    courseGrids.forEach(grid => observer.observe(grid));
+  } else {
+    window.addEventListener('resize', scheduleCourseAlignment);
+  }
+}

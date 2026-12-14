@@ -297,14 +297,10 @@ button.line-number:hover { background: var(--cp-surface0); }
   .solution-snippet .python-code { font-size: 11px; }
 }
 
-/* Match closed cards without letting an open disclosure stretch its neighbors. */
+/* Only the card overview participates in matching heights. Disclosures grow independently. */
 .course-grid { align-items: start; }
-.course-card { display: flex; flex-direction: column; min-height: 30rem; }
-.course-card > .tags { margin-bottom: 24px; }
-.course-card > .course-source-link { margin-top: auto; align-self: flex-start; }
-@media(max-width:1000px) {
-  .course-card[data-language=python] { min-height: 0; }
-}
-@media(max-width:600px) {
-  .course-card { min-height: 0; }
-}
+.course-card { display: block; min-height: 0; }
+.course-card-main { display: flex; flex-direction: column; min-height: var(--course-overview-height, 0px); }
+.course-card-main > p { font-size: 14px; max-width: 420px; color: var(--muted); }
+.course-card-main > .tags { margin-bottom: 24px; }
+.course-card-main > .course-source-link { margin-top: auto; align-self: flex-start; }
