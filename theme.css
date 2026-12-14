@@ -297,8 +297,14 @@ button.line-number:hover { background: var(--cp-surface0); }
   .solution-snippet .python-code { font-size: 11px; }
 }
 
-/* Keep coursework cards and their footer controls aligned within each row. */
-.course-grid { align-items: stretch; }
-.course-card { display: flex; flex-direction: column; }
+/* Match closed cards without letting an open disclosure stretch its neighbors. */
+.course-grid { align-items: start; }
+.course-card { display: flex; flex-direction: column; min-height: 30rem; }
 .course-card > .tags { margin-bottom: 24px; }
 .course-card > .course-source-link { margin-top: auto; align-self: flex-start; }
+@media(max-width:1000px) {
+  .course-card[data-language=python] { min-height: 0; }
+}
+@media(max-width:600px) {
+  .course-card { min-height: 0; }
+}
