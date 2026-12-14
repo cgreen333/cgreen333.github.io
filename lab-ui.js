@@ -8,6 +8,7 @@
   let demo, frames = [], index = 0, timer = null, shownFile = null, breakpoints = new Set(), currentOutput = '', runResult;
   let traced = new Set(), fileLines = [], lineNodes = [];
   const fieldControls = new Map();
+  const navigationItems = [], navigationGroups = [];
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (prefersReduced.matches) $('speed').value = '1200';
   const defaults = item => Object.fromEntries(item.fields.map(field=>[field.key,field.value]));
@@ -106,7 +107,7 @@
   function build(){
     stop();const input=Object.fromEntries([...fieldControls].map(([key,node])=>[key,node.value]));
     try{const result=window.PortfolioLab.run(demo,input);frames=result.frames;runResult=result.result;index=0;traced=new Set(frames.filter(f=>f.file).map(f=>`${f.file}:${f.line}`));$('timeline').max=frames.length-1;shownFile=null;renderSource(frames.find(f=>f.file)?.file||Object.keys(demo.files)[0]);setInputError('');$('input-pending').hidden=true;paint();return true;}
-    catch(error){setInputError(error.message);$('playback-state').textContent='CHECK INPUT · PREVIOUS RUN KEPT';return false;}
+    catch(error){setInputError(error.message);$('input-error').focus();$('playback-state').textContent='CHECK INPUT · PREVIOUS RUN KEPT';return false;}
   }
   function selectDemo(id,updateURL=true){
     stop();demo=catalog.find(d=>d.id===id)||catalog[0];frames=[];index=0;shownFile=null;breakpoints=new Set();traced=new Set();fieldControls.clear();updateBreakpointCount();
@@ -127,8 +128,25 @@
     $('console-status').textContent='';build();
   }
   for(const course of ['CSCE 145','CSCE 240']){const group=el('div','sidebar-group'),heading=el('h2','',`${course} / ${course==='CSCE 145'?'JAVA':'C++'}`),optgroup=el('optgroup');optgroup.label=heading.textContent;group.append(heading);
-    for(const item of catalog.filter(d=>d.course===course)){const link=el('a','',item.title);link.href=`lab.html?demo=${item.id}`;link.dataset.demo=item.id;link.addEventListener('click',event=>{if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();selectDemo(item.id);$('workbench').focus({preventScroll:true});});group.append(link);const option=el('option','',item.title);option.value=item.id;optgroup.append(option);}
-    $('lab-navigation').append(group);$('demo-picker').append(optgroup);}
+    const groupItems = [];
+    for(const item of catalog.filter(d=>d.course===course)){const link=el('a','',item.title);link.href=`lab.html?demo=${item.id}`;link.dataset.demo=item.id;link.addEventListener('click',event=>{if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();selectDemo(item.id);$('workbench').focus({preventScroll:true});});group.append(link);const option=el('option','',item.title);option.value=item.id;optgroup.append(option);const entry={item,link,option};navigationItems.push(entry);groupItems.push(entry);}
+    $('lab-navigation').append(group);$('demo-picker').append(optgroup);navigationGroups.push({group,optgroup,items:groupItems});}
+  function filterLabs(){
+    const query=$('lab-search').value.trim().toLowerCase(),course=$('course-filter').value||'all';
+    let count=0;
+    for(const {item,link,option} of navigationItems){
+      const text=[item.title,item.course,...item.tags,window.LAB_GUIDES[item.id].summary].join(' ').toLowerCase();
+      const visible=(course==='all'||course===item.course)&&text.includes(query);
+      link.hidden=!visible;option.hidden=!visible;option.disabled=!visible;if(visible)count++;
+    }
+    for(const {group,optgroup,items} of navigationGroups){group.hidden=items.every(entry=>entry.link.hidden);optgroup.hidden=group.hidden;}
+    $('lab-filter-status').textContent=count?`${count} lab${count===1?'':'s'} found`:'No labs found. Try another search or language.';
+    // Retain the active lab when filtering; mobile users can select any match.
+    $('demo-picker').value=demo?.id||catalog[0].id;
+  }
+  $('lab-search').addEventListener('input',filterLabs);
+  $('course-filter').addEventListener('change',filterLabs);
+  $('run-result').addEventListener('click',()=>{if(build()){seek(frames.length-1);$('result-explanation').focus();}});
   $('demo-picker').addEventListener('change',event=>selectDemo(event.target.value));
   $('demo-form').addEventListener('submit',event=>{event.preventDefault();build();});
   $('restore-example').addEventListener('click',()=>{const values=defaults(demo);fieldControls.forEach((node,key)=>{node.value=values[key];});build();});
@@ -140,6 +158,7 @@
   $('copy-output').addEventListener('click',async()=>{try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(currentOutput);$('console-status').textContent='Console output copied.';}catch{$('console-status').textContent='Could not copy. Select the console text to copy it manually.';}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('PAUSED');});
   window.addEventListener('popstate',()=>selectDemo(new URLSearchParams(location.search).get('demo'),false));
-  try{selectDemo(new URLSearchParams(location.search).get('demo'),false);$('lab-loading').hidden=true;$('lab-content').hidden=false;}
+  try{selectDemo(new URLSearchParams(location.search).get('demo'),false);$('lab-loading').hidden=true;$('lab-content').hidden=false;filterLabs();}
   catch(error){$('lab-loading').textContent=`Could not initialize the lab: ${error.message}`;}
 })();
+

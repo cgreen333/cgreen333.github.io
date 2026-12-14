@@ -34,3 +34,26 @@ $('field-numbers').value='invalid';$('demo-form').fire('submit');assert($('input
 $('demo-picker').value='java-games';$('demo-picker').fire('change');$('field-records').value='<img src=x>:PC';$('demo-form').fire('submit');$('finish').fire('click');assert($('console-output').textContent.includes('<img src=x>'));assert(!descendants($('structure-view')).some(n=>n.tagName==='IMG'));
 $('play').fire('click');document.hidden=true;docListeners.visibilitychange();assert.equal(timers.size,0);
 console.log('PASS: UI initializes all 16 labs; step/back/end/restart; input rebuild and errors; breakpoints; play/pause; timeline; visibility pause; untrusted text rendered without HTML execution');
+
+// Search narrows navigation without interrupting the current lab.
+$('lab-search').value='zz-no-match';$('lab-search').fire('input');
+assert($('lab-filter-status').textContent.startsWith('No labs found'));
+assert(descendants($('lab-navigation')).filter(n=>n.tagName==='A').every(n=>n.hidden));
+$('lab-search').value='';$('lab-search').fire('input');
+$('course-filter').value='CSCE 240';$('course-filter').fire('change');
+assert.equal($('lab-filter-status').textContent,'5 labs found');
+$('course-filter').value='CSCE 145';$('course-filter').fire('change');
+assert.equal($('lab-filter-status').textContent,'11 labs found');
+$('lab-search').value='graph';$('lab-search').fire('input');
+assert.equal($('lab-filter-status').textContent,'1 lab found');
+$('demo-picker').value='cpp-base';$('demo-picker').fire('change');
+$('field-numbers').value='111:2,77:8';$('field-numbers').fire('input');$('run-result').fire('click');
+assert.equal($('playback-state').textContent,'COMPLETE');
+assert($('console-output').textContent.includes('2nd value entered (63)'));
+assert.equal($('input-pending').hidden,true);
+const previousOutput=$('console-output').textContent;
+$('field-numbers').value='invalid';$('run-result').fire('click');
+assert.equal($('console-output').textContent,previousOutput);
+assert($('input-error').textContent.length>0);
+assert($('input-error').focused);
+console.log('PASS: search, language filters, empty results, run-to-result applies edited inputs, invalid inputs retain previous results');

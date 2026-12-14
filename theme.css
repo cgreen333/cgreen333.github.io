@@ -258,3 +258,41 @@ button.line-number:hover { background: var(--cp-surface0); }
 .project-copy>.text-link { margin-top: 25px; }
 .project-copy h3 a:hover { color: var(--cp-pink); }
 .compact-quality { padding-block: 22px; }
+
+
+/* Topic discovery and a guided first run for Java and C++. */
+.lab-filters { display: grid; gap: 9px; margin-bottom: 20px; }
+.lab-filters label { color: var(--cp-subtext); font-size: 12px; }
+.lab-filters input,.lab-filters select { width: 100%; min-width: 0; padding: 11px; border: 1px solid var(--cp-surface2); border-radius: 7px; background: var(--cp-base); color: var(--cp-text); font: 12px var(--sans); }
+.lab-filters input:focus-visible,.lab-filters select:focus-visible { outline: 2px solid var(--cp-mauve); outline-offset: 2px; }
+#lab-filter-status { white-space: normal; line-height: 1.6; color: var(--cp-subtext); }
+.lab-sidebar [hidden] { display: none !important; }
+.lab-start { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; padding: 0; margin: 25px 0; list-style: none; }
+.lab-start li { border-left: 2px solid var(--cp-surface2); padding-left: 13px; }
+.lab-start strong { display: block; font-size: 12px; color: var(--cp-mauve); margin-bottom: 7px; }
+.lab-start span { display: block; font-size: 12px; line-height: 1.6; color: var(--cp-subtext); }
+.input-actions { display: grid; gap: 10px; flex-shrink: 0; }
+.input-actions .button { justify-content: center; border: 0; font-size: 13px; padding: 13px 18px; }
+.prepare-button { border: 1px solid var(--cp-surface2); border-radius: 7px; background: var(--cp-mantle); color: var(--cp-text); padding: 11px 14px; font: 12px var(--sans); }
+.debug-buttons button { min-height: 40px; font-size: 12px; }
+#result-explanation:focus { outline: 2px solid var(--cp-mauve); outline-offset: 4px; }
+/* Short, visible Python examples with the calculation lines emphasized. */
+.solution-snippet { margin-block: 25px; border: 1px solid var(--cp-surface1); border-radius: 12px; overflow: hidden; }
+.snippet-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px 0; }
+.snippet-heading h3 { margin: 0; font: 13px var(--mono); color: var(--cp-mauve); }
+.solution-snippet>p { margin: 10px 20px 18px; color: var(--cp-subtext); font-size: 13px; line-height: 1.7; }
+.solution-snippet .python-code { font-size: 12px; max-height: none; padding: 18px 20px; }
+.python-code mark { display: inline-block; min-width: 100%; background: #cba6f71a; box-shadow: -3px 0 var(--cp-mauve); color: var(--cp-text); }
+.py-function { color: var(--cp-blue); }
+@media(max-width:760px) {
+  .lab-filters { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px 12px; }
+  .lab-filters label[for="lab-search"] { grid-column: 1; grid-row: 1; }
+  .lab-filters label[for="course-filter"] { grid-column: 2; grid-row: 1; }
+  #lab-search { grid-column: 1; grid-row: 2; }
+  #course-filter { grid-column: 2; grid-row: 2; }
+  #lab-filter-status { grid-column: 1 / -1; margin: 0; }
+  .lab-start { grid-template-columns: 1fr; gap: 14px; }
+  .input-actions { width: 100%; }
+  .debug-buttons button { min-height: 44px; font-size: 12px; }
+  .solution-snippet .python-code { font-size: 11px; }
+}
