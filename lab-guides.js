@@ -169,52 +169,5 @@ window.LAB_GUIDES = {
       "choices": "1–6 choices separated by |, up to 600 characters total. Indexes start at 0.",
       "correct": "Index of the correct choice: 0 is first, 1 is second, and so on."
     }
-  },
-  "cpp-anagram": {
-    "summary": "Compare letter counts, ignoring nonletters.",
-    "instructions": "Enter the arguments for IsAnagram and run the browser simulation.",
-    "output": "Inspect the returned value or modified input.",
-    "tryThis": "Try the default example or change the arguments.",
-    "example": "Run to result to inspect the output.",
-    "fields": {
-      "first": "Enter first string.",
-      "second": "Enter second string.",
-      "capital": "Enter case sensitive (true/false)."
-    }
-  },
-  "cpp-shift": {
-    "summary": "Rotate an array using safe browser indexing; the original C++ reads past the end.",
-    "instructions": "Enter the arguments for ShiftArray and run the browser simulation.",
-    "output": "Inspect the returned value or modified input.",
-    "tryThis": "Try the default example or change the arguments.",
-    "example": "Run to result to inspect the output.",
-    "fields": {
-      "values": "Enter integers, comma separated.",
-      "move": "Enter left shift (negative for right)."
-    }
-  },
-  "cpp-replace": {
-    "summary": "Replace matching characters if capacity permits.",
-    "instructions": "Enter the arguments for Replace1With2 and run the browser simulation.",
-    "output": "Inspect the returned value or modified input.",
-    "tryThis": "Try the default example or change the arguments.",
-    "example": "Run to result to inspect the output.",
-    "fields": {
-      "text": "Enter original string.",
-      "size": "Enter buffer capacity including terminator.",
-      "find": "Enter find character.",
-      "r1": "Enter first replacement.",
-      "r2": "Enter second replacement."
-    }
-  },
-  "cpp-transpose": {
-    "summary": "Transpose a 10 by 10 matrix.",
-    "instructions": "Enter the arguments for SwapRowsAndColumns and run the browser simulation.",
-    "output": "Inspect the returned value or modified input.",
-    "tryThis": "Try the default example or change the arguments.",
-    "example": "Run to result to inspect the output.",
-    "fields": {
-      "matrix": "Enter 10 rows separated by ;, columns by commas."
-    }
   }
 };
