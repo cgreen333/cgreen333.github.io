@@ -9,7 +9,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(html.indexOf('id="ascii-project"') < html.indexOf('class="coursework-heading"'));
 assert.equal((html.match(/class="course-card-main"/g) || []).length, 3);
 const nodes = {};
-for (const id of ['ascii-sample','ascii-art','ascii-status','ascii-play','ascii-show']) {
+for (const id of ['ascii-sample','ascii-art','ascii-status','ascii-play']) {
   nodes[id] = { value: 'cat', textContent: '', addEventListener(event, callback) { this[event] = callback; } };
 }
 let pending, reduced = false;
@@ -20,8 +20,8 @@ vm.runInNewContext(source, {
   clearTimeout() { pending = undefined; }
 });
 const art = nodes['ascii-art'], select = nodes['ascii-sample'];
-const replay = nodes['ascii-play'], show = nodes['ascii-show'];
-for (const sample of ['cat','rocket','mountains']) {
+const replay = nodes['ascii-play']; const show = {click(){reduced=true; select.change(); reduced=false;}};
+for (const sample of ['cat','rocket','mountains','dog','tree','boat','computer','flower','castle','car']) {
   select.value = sample; show.click();
   const expected = art.textContent.split('\n');
   assert(expected.length <= 18 && expected.every(row => row.length <= 60 && /^[ -~]*$/.test(row)));

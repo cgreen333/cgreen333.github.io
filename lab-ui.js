@@ -113,7 +113,7 @@
     stop();demo=catalog.find(d=>d.id===id)||catalog[0];frames=[];index=0;shownFile=null;breakpoints=new Set();traced=new Set();fieldControls.clear();updateBreakpointCount();
     $('demo-picker').value=demo.id;document.querySelectorAll('#lab-navigation a').forEach(link=>{if(link.dataset.demo===demo.id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
     document.title=`${demo.title} — Ceily Green’s Interactive Lab`;
-    $('lab-course').textContent=demo.course;$('lab-title').textContent=demo.title;$('lab-description').textContent=window.LAB_GUIDES[demo.id].summary;$('lab-complexity').textContent=demo.complexity;$('lab-tags').replaceChildren(...demo.tags.map(tag=>el('li','',tag)));
+    $('lab-course').textContent=demo.course==='CSCE 145'?'Java':'C++';$('lab-title').textContent=demo.title;$('lab-description').textContent=window.LAB_GUIDES[demo.id].summary;$('lab-complexity').textContent=demo.complexity;$('lab-tags').replaceChildren(...demo.tags.map(tag=>el('li','',tag)));
     const guide=window.LAB_GUIDES[demo.id];
     $('lab-instructions').textContent=guide.instructions;$('lab-try').textContent=guide.tryThis;$('lab-output-help').textContent=guide.output;$('lab-example').textContent=guide.example;
     const fields=$('demo-fields');fields.replaceChildren();
@@ -127,12 +127,12 @@
     if(updateURL){const url=new URL(location.href);url.searchParams.set('demo',demo.id);history.pushState({demo:demo.id},'',url);}
     $('console-status').textContent='';build();
   }
-  for(const course of ['CSCE 145','CSCE 240']){const group=el('div','sidebar-group'),heading=el('h2','',`${course} / ${course==='CSCE 145'?'JAVA':'C++'}`),optgroup=el('optgroup');optgroup.label=heading.textContent;group.append(heading);
+  for(const course of ['CSCE 145','CSCE 240']){const group=el('div','sidebar-group'),heading=el('h2','',`${course==='CSCE 145'?'JAVA':'C++'}`),optgroup=el('optgroup');optgroup.label=heading.textContent;group.append(heading);
     const groupItems = [];
     for(const item of catalog.filter(d=>d.course===course)){const link=el('a','',item.title);link.href=`lab.html?demo=${item.id}`;link.dataset.demo=item.id;link.addEventListener('click',event=>{if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();selectDemo(item.id);$('workbench').focus({preventScroll:true});});group.append(link);const option=el('option','',item.title);option.value=item.id;optgroup.append(option);const entry={item,link,option};navigationItems.push(entry);groupItems.push(entry);}
     $('lab-navigation').append(group);$('demo-picker').append(optgroup);navigationGroups.push({group,optgroup,items:groupItems});}
   function filterLabs(){
-    const query=$('lab-search').value.trim().toLowerCase(),course=$('course-filter').value||'all';
+    const query='',course=$('course-filter').value||'all';
     let count=0;
     for(const {item,link,option} of navigationItems){
       const text=[item.title,item.course,...item.tags,window.LAB_GUIDES[item.id].summary].join(' ').toLowerCase();
@@ -140,11 +140,10 @@
       link.hidden=!visible;option.hidden=!visible;option.disabled=!visible;if(visible)count++;
     }
     for(const {group,optgroup,items} of navigationGroups){group.hidden=items.every(entry=>entry.link.hidden);optgroup.hidden=group.hidden;}
-    $('lab-filter-status').textContent=count?`${count} lab${count===1?'':'s'} found`:'No labs found. Try another search or language.';
+    $('lab-filter-status').textContent=count?`${count} lab${count===1?'':'s'} found`:'No labs found. Try another language.';
     // Retain the active lab when filtering; mobile users can select any match.
     $('demo-picker').value=demo?.id||catalog[0].id;
   }
-  $('lab-search').addEventListener('input',filterLabs);
   $('course-filter').addEventListener('change',filterLabs);
   $('run-result').addEventListener('click',()=>{if(build()){seek(frames.length-1);$('result-explanation').focus();}});
   $('demo-picker').addEventListener('change',event=>selectDemo(event.target.value));

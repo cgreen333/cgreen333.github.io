@@ -4,6 +4,7 @@
     rocket: ["    /\\", "   /  \\", "  |    |", "  | () |", "  |    |", " /|    |\\", "/_|____|_\\", "   /\\/\\", "    \\/"],
     mountains: ["         /\\", "        /  \\      /\\", "   /\\  /    \\    /  \\", "  /  \\/      \\  /    \\", " /            \\/      \\", "/______________________\\"]
   };
+  Object.assign(samples, {"dog":[" / \\__","(    @\\___"," /         O","/   (_____/","/_____/"],"tree":["    /\\","   /  \\","  /____\\","   /  \\","  /____\\","    ||"],"boat":["    |\\","    | \\","    |__\\"," ___|____"," \\______/","~~~~~~~~~~"],"computer":[" __________","|          |","|   >_     |","|__________|","    |__|","  ________"],"flower":["  .-.-."," (  o  )","  '-'-'","    |","  \\ | /","   \\|/"],"castle":[" _   _   _","| |_| |_| |","|         |","|  [] []  |","|    _    |","|___| |___|"],"car":["    ______"," __/|_||_\\`.__","(   _    _ _\\"," `-(_)---(_)-'"]});
   const root = document.getElementById("ascii-project");
   if (!root) return;
   const select = root.querySelector("#ascii-sample");
@@ -34,7 +35,6 @@
     step();
   }
   root.querySelector("#ascii-play").addEventListener("click", play);
-  root.querySelector("#ascii-show").addEventListener("click", show);
   select.addEventListener("change", play);
   show();
 })();
