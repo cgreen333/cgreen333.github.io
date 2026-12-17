@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  try {
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = String(text); return node; };
   const svgEl = (tag, attrs = {}, text) => { const node = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value))); if(text!==undefined)node.textContent=String(text);return node; };
@@ -139,5 +140,8 @@
   window.addEventListener('popstate',()=>selectDemo(new URLSearchParams(location.search).get('demo'),false));
   try{selectDemo(new URLSearchParams(location.search).get('demo'),false);$('lab-loading').hidden=true;$('lab-content').hidden=false;}
   catch(error){$('lab-loading').textContent=`Could not initialize the lab: ${error.message}`;}
+  } catch (error) {
+    const loading = document.getElementById('lab-loading');
+    if (loading) { loading.hidden = false; loading.textContent = 'Could not initialize the lab: ' + error.message; }
+  }
 })();
-

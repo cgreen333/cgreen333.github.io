@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive Java and C++ algorithm labs by Ceily Green. Step through source statements, inspect variables, and visualize data structures.">
 <meta name="theme-color" content="#1e1e2e"><title>Interactive Code Lab — Ceily Green</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css">
-<script src="lab-data.js" defer></script><script src="lab-guides.js" defer></script><script src="lab-engine.js" defer></script><script src="lab-ui.js" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css?v=lab-back-fix-2">
+<script src="lab-data.js?v=lab-back-fix-2" defer></script><script src="lab-guides.js?v=lab-back-fix-2" defer></script><script src="lab-engine.js?v=lab-back-fix-2" defer></script><script src="lab-ui.js?v=lab-back-fix-2" defer></script>
 <link rel="stylesheet" href="theme.css">
 </head>
 <body class="lab-body">
@@ -15,7 +15,7 @@
 
 <main class="lab-main" id="workbench" tabindex="-1">
 <noscript><p class="lab-warning">JavaScript is needed for interactive execution. Browse the original <a href="csce145.html">Java source</a> or <a href="csce240.html">C++ source</a>.</p></noscript>
-<div id="lab-loading" role="status">Loading the lab…</div>
+<div id="lab-loading" role="status">Loading the lab…</div><script>window.addEventListener("error",function(event){var loading=document.getElementById("lab-loading");if(loading&&!loading.hidden){loading.textContent="The lab could not load. Refresh this page or use Back to return to coursework.";}} ,true);window.addEventListener("load",function(){var loading=document.getElementById("lab-loading");if(loading&&!loading.hidden&&loading.textContent==="Loading the lab…"){loading.textContent="The lab did not initialize. Refresh this page or use Back to return to coursework.";}});</script>
 <div id="lab-content" hidden>
 <section class="lab-intro" aria-labelledby="lab-title"><div class="lab-kicker"><p id="lab-course" class="eyebrow"></p><span class="simulation-badge"><span class="status-dot"></span>BROWSER SIMULATION</span></div><h1 id="lab-title"></h1><p id="lab-description"></p><ul class="tags" id="lab-tags" aria-label="Data structures and algorithms"></ul></section>
 <details class="lab-explainer"><summary>How this lab works <span aria-hidden="true">+</span></summary><p>Browser simulations of selected Java/C++ statements. The highlight shows the last step; green line numbers toggle breakpoints.</p><p class="complexity-line" id="lab-complexity"></p></details>
