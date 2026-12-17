@@ -8,7 +8,6 @@
   let demo, frames = [], index = 0, timer = null, shownFile = null, breakpoints = new Set(), currentOutput = '', runResult;
   let traced = new Set(), fileLines = [], lineNodes = [];
   const fieldControls = new Map();
-  const navigationItems = [], navigationGroups = [];
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (prefersReduced.matches) $('speed').value = '1200';
   const defaults = item => Object.fromEntries(item.fields.map(field=>[field.key,field.value]));
@@ -111,7 +110,7 @@
   }
   function selectDemo(id,updateURL=true){
     stop();demo=catalog.find(d=>d.id===id)||catalog[0];frames=[];index=0;shownFile=null;breakpoints=new Set();traced=new Set();fieldControls.clear();updateBreakpointCount();
-    $('demo-picker').value=demo.id;document.querySelectorAll('#lab-navigation a').forEach(link=>{if(link.dataset.demo===demo.id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+    $('lab-back').href=demo.course==='CSCE 145'?'csce145.html':'csce240.html';
     document.title=`${demo.title} — Ceily Green’s Interactive Lab`;
     $('lab-course').textContent=demo.course==='CSCE 145'?'Java':'C++';$('lab-title').textContent=demo.title;$('lab-description').textContent=window.LAB_GUIDES[demo.id].summary;$('lab-complexity').textContent=demo.complexity;$('lab-tags').replaceChildren(...demo.tags.map(tag=>el('li','',tag)));
     const guide=window.LAB_GUIDES[demo.id];
@@ -127,26 +126,7 @@
     if(updateURL){const url=new URL(location.href);url.searchParams.set('demo',demo.id);history.pushState({demo:demo.id},'',url);}
     $('console-status').textContent='';build();
   }
-  for(const course of ['CSCE 145','CSCE 240']){const group=el('div','sidebar-group'),heading=el('h2','',`${course==='CSCE 145'?'JAVA':'C++'}`),optgroup=el('optgroup');optgroup.label=heading.textContent;group.append(heading);
-    const groupItems = [];
-    for(const item of catalog.filter(d=>d.course===course)){const link=el('a','',item.title);link.href=`lab.html?demo=${item.id}`;link.dataset.demo=item.id;link.addEventListener('click',event=>{if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();selectDemo(item.id);$('workbench').focus({preventScroll:true});});group.append(link);const option=el('option','',item.title);option.value=item.id;optgroup.append(option);const entry={item,link,option};navigationItems.push(entry);groupItems.push(entry);}
-    $('lab-navigation').append(group);$('demo-picker').append(optgroup);navigationGroups.push({group,optgroup,items:groupItems});}
-  function filterLabs(){
-    const query='',course=$('course-filter').value||'all';
-    let count=0;
-    for(const {item,link,option} of navigationItems){
-      const text=[item.title,item.course,...item.tags,window.LAB_GUIDES[item.id].summary].join(' ').toLowerCase();
-      const visible=(course==='all'||course===item.course)&&text.includes(query);
-      link.hidden=!visible;option.hidden=!visible;option.disabled=!visible;if(visible)count++;
-    }
-    for(const {group,optgroup,items} of navigationGroups){group.hidden=items.every(entry=>entry.link.hidden);optgroup.hidden=group.hidden;}
-    $('lab-filter-status').textContent=count?`${count} lab${count===1?'':'s'} found`:'No labs found. Try another language.';
-    // Retain the active lab when filtering; mobile users can select any match.
-    $('demo-picker').value=demo?.id||catalog[0].id;
-  }
-  $('course-filter').addEventListener('change',filterLabs);
   $('run-result').addEventListener('click',()=>{if(build()){seek(frames.length-1);$('result-explanation').focus();}});
-  $('demo-picker').addEventListener('change',event=>selectDemo(event.target.value));
   $('demo-form').addEventListener('submit',event=>{event.preventDefault();build();});
   $('restore-example').addEventListener('click',()=>{const values=defaults(demo);fieldControls.forEach((node,key)=>{node.value=values[key];});build();});
   $('restart').addEventListener('click',()=>seek(0));$('step-back').addEventListener('click',()=>seek(index-1));$('step-next').addEventListener('click',()=>seek(index+1));$('finish').addEventListener('click',()=>seek(frames.length-1));$('play').addEventListener('click',play);
@@ -157,7 +137,7 @@
   $('copy-output').addEventListener('click',async()=>{try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(currentOutput);$('console-status').textContent='Console output copied.';}catch{$('console-status').textContent='Could not copy. Select the console text to copy it manually.';}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('PAUSED');});
   window.addEventListener('popstate',()=>selectDemo(new URLSearchParams(location.search).get('demo'),false));
-  try{selectDemo(new URLSearchParams(location.search).get('demo'),false);$('lab-loading').hidden=true;$('lab-content').hidden=false;filterLabs();}
+  try{selectDemo(new URLSearchParams(location.search).get('demo'),false);$('lab-loading').hidden=true;$('lab-content').hidden=false;}
   catch(error){$('lab-loading').textContent=`Could not initialize the lab: ${error.message}`;}
 })();
 
