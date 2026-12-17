@@ -70,6 +70,8 @@
     switch(d.engine) {
       case 'base': return r.complete ? `Converted: ${r.values.join(', ')}. Largest: entry ${r.position} (${r.largest}). Ties keep the first entry.` : `Stopped at entry ${r.count+1}: ${r.error==='base'?'base must be 2–9':'a digit is outside its base'}. No largest-value summary was printed.`;
       case 'prime': return `Closest prime: ${r.prime}. Add the returned offset (${r.offset}) to your input.`;
+      case 'anagram': return r?'The strings are anagrams.':'The strings are not anagrams.';
+      case 'shift': case 'transpose': case 'replaceChars': return JSON.stringify(r);
       case 'arrays': return `[${r.join(', ')}]. −999 marks unused slots.`;
       case 'robot': return `${r.crashed?'Crashed':'Finished'} at row ${r.row}, column ${r.col}. Coordinates start at 0.`;
       case 'graph': return `Visit order: ${r.join(' → ')}.`;
@@ -117,6 +119,8 @@
     const guide=window.LAB_GUIDES[demo.id];
     $('lab-instructions').textContent=guide.instructions;$('lab-try').textContent=guide.tryThis;$('lab-output-help').textContent=guide.output;$('lab-example').textContent=guide.example;
     const fields=$('demo-fields');fields.replaceChildren();
+    const functionLinks=$('project-functions');functionLinks.replaceChildren();
+    if(["cpp-arrays","cpp-anagram","cpp-shift","cpp-replace","cpp-transpose"].includes(demo.id)){for(const [id,name] of [["cpp-arrays","RemoveValues"],["cpp-anagram","IsAnagram"],["cpp-shift","ShiftArray"],["cpp-replace","Replace1With2"],["cpp-transpose","SwapRowsAndColumns"]]){const link=el('a','text-link',name+'()');link.href='lab.html?demo='+id;if(id===demo.id)link.setAttribute('aria-current','page');functionLinks.append(link);}}
     for(const field of demo.fields){const wrapper=el('div','demo-field'),label=el('label','',field.label);label.htmlFor=`field-${field.key}`;let node;
       if(field.key==='mode'){node=el('select');const options=demo.engine==='graph'?['BFS','DFS']:['In-order','Preorder','Postorder'];for(const option of options){const item=el('option','',option);item.value=option;node.append(item);}}
       else{node=el('input');node.type='text';node.maxLength=600;node.spellcheck=false;}

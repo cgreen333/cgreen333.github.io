@@ -316,7 +316,40 @@
       while(i<left.length||j<right.length){const fromLeft=j>=right.length||(i<left.length&&left[i].count<=right[j].count);const exhausted=fromLeft?j>=right.length:i>=left.length;merged.push(fromLeft?left[i++]:right[j++]);t.step('Sort.java',fromLeft?'s[k]=leftS[i];':'s[k]=rightS[j];',{i,j,k:merged.length-1,left:left.map(x=>x.count),right:right.map(x=>x.count)},{type:'rows',rows:[{label:'left',values:left.map(x=>x.count)},{label:'right',values:right.map(x=>x.count)},{label:'merged',values:merged.map(x=>`${x.count} · ${x.text}`)}],caption:'Stable merge: equal counts come from the left slice first'},'Copy the next smallest count and its paired string.',undefined,stack,exhausted?1:0);}stack.pop();return merged;}
     const result=mergeSort(a);result.forEach((x,i)=>t.step('Sort.java','System.out.println(lines[i]);',{i},{type:'array',values:result.map(x=>`${x.count} · ${x.text}`),active:[i],caption:'Sorted strings'},'Print the sorted strings.',x.text));return t.finish(result.map(x=>x.text));
   }
-  const engines={base,prime,arrays,height,question,robot,graph,process,order:scheduler,sheep:scheduler,double:doubleList,shapes:tree,fruit:tree,games,triangle,sort};
+  function anagram(d,input){
+    const t=trace(d),first=String(input.first),second=String(input.second),capital=String(input.capital).toLowerCase();
+    if(!['true','false'].includes(capital)||first.length+second.length>600)throw Error('Use true or false and at most 600 total characters.');
+    const letters=Array(52).fill(0),file='program3functions.cc';
+    for(const [s,delta] of [[first,1],[second,-1]])for(const c of s){
+      if(!/[A-Za-z]/.test(c))continue;
+      const index=c.toUpperCase().charCodeAt(0)-65+(capital==='true'&&/[a-z]/.test(c)?26:0);
+      letters[index]+=delta;
+      t.step(file,delta===1?'letters[index]++;':'letters[index]--;',{character:c,index,count:letters[index]},{type:'array',values:letters.slice(index>=26?26:0,index>=26?52:26)},'Update letter count.');
+    }
+    const result=letters.every(x=>x===0);
+    t.step(file,'if ( letters[i] != 0 )',{result},{type:'array',values:letters},'All counts must balance.',String(result));return t.finish(result);
+  }
+  function shift(d,input){
+    const t=trace(d),a=numbers(input.values),move=integer(input.move,-999,999,'Shift');
+    if(!a.length)throw Error('Enter at least one number.');
+    const n=((move%a.length)+a.length)%a.length;
+    for(let i=0;i<n;i++){a.push(a.shift());t.step('program3functions.cc','a[size-1] = first;',{shift:i+1},{type:'array',values:a},'Rotate left using safe browser indexing.');}
+    t.step(null,'',{}, {type:'array',values:a},'Result',JSON.stringify(a));return t.finish(a);
+  }
+  function replaceChars(d,input){
+    const t=trace(d),s=String(input.text),size=integer(input.size,1,1000,'Capacity'),f=String(input.find),r1=String(input.r1),r2=String(input.r2);
+    if([f,r1,r2].some(x=>x.length!==1)||s.length+1>size)throw Error('Use single characters and a buffer large enough for the original string.');
+    const found=[...s].filter(c=>c===f).length,ok=s.length+found+1<=size;
+    const result=ok?[...s].map(c=>c===f?r1+r2:c).join(''):s;
+    t.step('program3functions.cc','if ( length + found + 1 > size )',{found,size,result:ok},{type:'array',values:[...result]},'Check capacity before replacing.',JSON.stringify({success:ok,text:result}));return t.finish({success:ok,text:result});
+  }
+  function transpose(d,input){
+    const t=trace(d),a=String(input.matrix).split(';').map(r=>r.split(',').map(x=>integer(x,-999,999,'Matrix entry')));
+    if(a.length!==10||a.some(r=>r.length!==10))throw Error('Enter a 10 by 10 matrix.');
+    for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){[a[i][j],a[j][i]]=[a[j][i],a[i][j]];t.step('program3functions.cc','temp = a[row][column];',{row:i,column:j},{type:'array',values:a.map(r=>r.join(', '))},'Swap across the diagonal.');}
+    t.step(null,'',{}, {type:'array',values:a.map(r=>r.join(', '))},'Result',JSON.stringify(a));return t.finish(a);
+  }
+  const engines={anagram,shift,replaceChars,transpose,base,prime,arrays,height,question,robot,graph,process,order:scheduler,sheep:scheduler,double:doubleList,shapes:tree,fruit:tree,games,triangle,sort};
   function run(demo,input){const engine=engines[demo.engine];if(!engine)throw Error('This lab is unavailable.');return engine(demo,input);}
   global.PortfolioLab={run,engines:Object.keys(engines)};
   if(typeof module!=='undefined')module.exports=global.PortfolioLab;
