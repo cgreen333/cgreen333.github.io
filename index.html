@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js?v=independent-cards-3" defer></script>
 <link rel="stylesheet" href="theme.css?v=independent-cards-3">
+  <link rel="stylesheet" href="ascii-demo.css">
+  <script src="ascii-demo.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -38,6 +40,55 @@
     <article class="featured-project reveal">
       <div class="project-visual" aria-hidden="true"><span class="visual-label">LANGUAGE × TECHNOLOGY</span><div class="word-study"><span class="phoneme">w</span><span class="phoneme">or</span><span class="phoneme">d</span><span class="phoneme">s</span></div><div class="visual-rule"></div><span class="visual-index">W / 01</span></div>
       <div class="project-copy"><div class="project-meta"><span>FULL-STACK DEVELOPMENT</span><span class="badge">Upcoming</span></div><h3><a href="https://wordification.scholastechnology.com/">Wordification</a></h3><p class="project-company">ScholasTech LLC</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>SQL</li><li>JavaScript</li></ul><a class="text-link" href="https://wordification.scholastechnology.com/">Visit demo ↗</a></div>
+    </article>
+    <article id="ascii-project" aria-labelledby="ascii-title">
+      <div class="project-meta"><span>INDEPENDENT PROJECT</span><span>DEC 2026</span></div>
+      <h3 id="ascii-title">AI ASCII Art Generator</h3>
+      <p>A C# console application that generates ASCII art with Groq and animates it from the bottom up.</p>
+      <ul class="tags" aria-label="Technologies"><li>C#</li><li>.NET</li><li>Groq API</li></ul>
+      <div class="ascii-terminal">
+        <div class="ascii-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects/ascii</span></div>
+        <div class="ascii-body">
+          <p class="ascii-prompt">$ dotnet run</p>
+          <p class="ascii-note">What would you like me to draw?</p>
+          <div class="ascii-controls">
+            <select id="ascii-sample" aria-label="Predefined ASCII sample"><option value="cat">Cat</option><option value="rocket">Rocket</option><option value="mountains">Mountains</option></select>
+            <button type="button" id="ascii-play">Replay</button>
+            <button type="button" id="ascii-show">Show art</button>
+          </div>
+          <pre id="ascii-art" aria-label="ASCII art"> /\_/\
+( o.o )
+ &gt; ^ &lt;
+ /   \
+(_____)</pre>
+          <p id="ascii-status" class="ascii-note" role="status">Ready</p>
+        </div>
+      </div>
+      <p class="ascii-note">Predefined ASCII samples · No API requests</p>
+      <details><summary>View C# source snippets</summary>
+        <p class="ascii-note">Parsing the API response</p>
+        <pre><code>string? animationText = choice
+    .GetProperty("message")
+    .GetProperty("content")
+    .GetString();</code></pre>
+        <p class="ascii-note">Converting the drawing into rows</p>
+        <pre><code>string[] rows = animationText
+    .Replace("\r", "")
+    .Trim('\n')
+    .Split('\n');
+
+int width = rows.Max(row =&gt; row.Length);
+int height = rows.Length;</code></pre>
+        <p class="ascii-note">Bottom-up animation</p>
+        <pre><code>for (int row = height - 1; row &gt;= 0; row--)
+{
+    Console.SetCursorPosition(0, row);
+    Console.Write(rows[row]);
+
+    await Task.Delay(80);
+}</code></pre>
+      </details>
+      <a class="text-link" href="https://github.com/cgreen333/AI-ASCII-Art-Generator-built-with-CSharp-and-the-Groq-API">View repository ↗</a>
     </article>
     <div class="coursework-heading"><h3>Classwork</h3><div class="filters" aria-label="Filter coursework" hidden><button data-filter="all" aria-pressed="true">All work</button><button data-filter="cpp" aria-pressed="false">C++</button><button data-filter="java" aria-pressed="false">Java</button><button data-filter="python" aria-pressed="false">Python</button></div></div>
     <p id="filter-status" class="sr-only" aria-live="polite"></p>

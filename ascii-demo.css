@@ -1,0 +1,15 @@
+#ascii-project { margin: 24px 0; padding: clamp(16px, 3vw, 28px); background: var(--cp-base); border: 1px solid var(--cp-surface1); border-radius: 18px; box-shadow: var(--window-shadow); min-width: 0; }
+#ascii-project h3 { margin: 12px 0 8px; }
+#ascii-project .ascii-terminal { margin-top: 18px; background: var(--cp-crust); border: 1px solid var(--cp-surface1); border-radius: 10px; overflow: hidden; }
+#ascii-project .ascii-bar { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--cp-mantle); color: var(--cp-subtext); font: 11px var(--mono); }
+#ascii-project .ascii-body { padding: 16px; }
+#ascii-project .ascii-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#ascii-project button, #ascii-project select { font: 12px var(--mono); padding: 9px; border: 1px solid var(--cp-surface2); border-radius: 7px; background: var(--cp-surface0); color: var(--cp-text); cursor: pointer; }
+#ascii-project #ascii-play { background: var(--cp-pink); color: var(--cp-mantle); }
+#ascii-project pre { font: 12px/1.5 var(--mono); white-space: pre; overflow: auto; max-width: 100%; }
+#ascii-project #ascii-art { min-height: 190px; color: var(--cp-green); margin: 16px 0 0; }
+#ascii-project .ascii-prompt { font: 12px var(--mono); color: var(--cp-green); }
+#ascii-project .ascii-note { font: 11px var(--mono); color: var(--cp-subtext); margin: 10px 0; }
+#ascii-project details { border-top: 1px solid var(--cp-surface1); padding-top: 12px; margin: 18px 0; }
+#ascii-project summary { cursor: pointer; color: var(--cp-mauve); }
+#ascii-project details pre { padding: 12px; background: var(--cp-mantle); color: var(--cp-blue); border-radius: 8px; }
