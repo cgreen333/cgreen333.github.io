@@ -1,0 +1,4 @@
+employee_id,first_name,last_name,email,department,status
+1001,Alex,Rivera,alex@example.test,Operations,active
+1002,Morgan,Lee,morgan@example.test,Engineering,active
+1003,Jordan,Patel,jordan@example.test,Finance,active

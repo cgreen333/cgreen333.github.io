@@ -1,0 +1,6 @@
+.env
+*.db
+*.db-shm
+*.db-wal
+realm-import.json
+node_modules/
