@@ -1,0 +1,1 @@
+{"name":"accessflow","private":true,"version":"0.1.0","type":"module","engines":{"node":">=24"},"scripts":{"demo":"node demo.js","test":"node --test","cli":"node cli.js"}}
