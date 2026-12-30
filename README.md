@@ -23,7 +23,7 @@ The interface uses Catppuccin Mocha colors with pink and lavender accents, inspi
 - `coursework/csce240/`: 16 untouched student source/header files, three supplied instructor dependencies at assignment roots, 70 instructor files in separate folders, and 19 reviewed source/header variants.
 - `cpp-review.html` and `cpp-quality.json`: reviewed code, scoped quality claims, and reproducible verification results.
 - `styles.css`: responsive layouts, visual design, reduced-motion and print styles.
-- `script.js`: course filters, mobile navigation, section highlighting, scroll reveals, and copy-email interaction. Content and links remain accessible without JavaScript.
+- `script.js`: combined topic search and language filters, mobile navigation, section highlighting, scroll reveals, and copy-email interaction. Content and links remain accessible without JavaScript.
 - `resume.html`: accessible web resume including upcoming roles.
 - The existing `files/resume.pdf` is preserved in GitHub but is not linked from this redesign. The newly supplied PDF is not included in this change.
 - Existing CSCE 190 files and images remain available at their original URLs.
@@ -49,7 +49,7 @@ The Wordification role and Lima One Capital Summer 2027 internship are marked as
 
 ## Python calculus notebooks
 
-`python-calculus.html` features the three supplied PDF notebook exports: u-substitution (Lab 03), partial fractions (Lab 04), and improper integrals (Lab 06). The page documents actual libraries and methods, provides PDF links and native browser previews, and displays verified companion-code output. The homepage adds a Python filter and coursework card.
+`python-calculus.html` features the three supplied PDF notebook exports: u-substitution (Lab 03), partial fractions (Lab 04), and improper integrals (Lab 06). The page documents actual libraries and methods, provides PDF links and native browser previews, and displays verified companion-code output. The homepage includes the Python collection alongside Java and C++ in the searchable lab gallery.
 
 Public PDFs under `coursework/python-calculus/` omit browser-print footers containing local filesystem paths and clear metadata. Image-based Lab 06 is rasterized at 126 dpi and compressed for web delivery. Original uploaded PDFs remain unchanged. The public copies were visually inspected, and their page counts and hashes are recorded in `pdf-manifest.json`.
 
@@ -92,3 +92,23 @@ Additional development checks compiled all 11 Java projects in temporary directo
 ## Publishing
 
 Serve the repository root with GitHub Pages. No package manager, external font, framework, or runtime service is required.
+
+
+## Portfolio browsing
+
+The homepage leads with the independent ASCII project and marks Wordification as upcoming. The lab gallery links directly to all 16 Java/C++ simulations and the Python notebook collection. With JavaScript it initially shows six entries; language filters and topic search combine, and a clear action recovers from empty searches. Without JavaScript every entry is available. Original source collection pages and URLs remain available.
+
+Labs place output immediately after inputs. Run program applies the current input; Explore steps prepares a trace and opens the execution controls. Closing execution details pauses playback. Source downloads, breakpoints, variables, and timeline controls remain available.
+
+`portfolio.css` is the shared presentation layer loaded after the existing styles. It preserves the Catppuccin palette, reduces decorative window framing, provides responsive grids, and respects reduced-motion preferences.
+
+Focused interaction checks:
+
+```sh
+node tests/course-cards.test.cjs
+node tests/ascii-demo.test.cjs
+node tests/lab-engine.test.cjs
+node tests/lab-ui.test.cjs
+```
+
+The gallery and UI checks use DOM test doubles; they do not verify rendered layouts.

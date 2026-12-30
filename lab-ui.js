@@ -127,8 +127,9 @@
     if(updateURL){const url=new URL(location.href);url.searchParams.set('demo',demo.id);history.pushState({demo:demo.id},'',url);}
     $('console-status').textContent='';build();
   }
+  $('execution-details').addEventListener('toggle',()=>{if(!$('execution-details').open)stop('PAUSED');});
   $('run-result').addEventListener('click',()=>{if(build()){seek(frames.length-1);$('result-explanation').focus();}});
-  $('demo-form').addEventListener('submit',event=>{event.preventDefault();build();});
+  $('demo-form').addEventListener('submit',event=>{event.preventDefault();if(build())$('execution-details').open=true;});
   $('restore-example').addEventListener('click',()=>{const values=defaults(demo);fieldControls.forEach((node,key)=>{node.value=values[key];});build();});
   $('restart').addEventListener('click',()=>seek(0));$('step-back').addEventListener('click',()=>seek(index-1));$('step-next').addEventListener('click',()=>seek(index+1));$('finish').addEventListener('click',()=>seek(frames.length-1));$('play').addEventListener('click',play);
   $('timeline').addEventListener('input',event=>seek(Number(event.target.value)));
@@ -145,3 +146,4 @@
     if (loading) { loading.hidden = false; loading.textContent = 'Could not initialize the lab: ' + error.message; }
   }
 })();
+

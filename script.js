@@ -28,20 +28,6 @@ if (menuButton && navigation) {
   });
 }
 
-const filters = document.querySelector('.filters');
-const courseCards = [...document.querySelectorAll('[data-language]')];
-if (filters) {
-  filters.hidden = false;
-  filters.addEventListener('click', event => {
-    const button = event.target.closest('[data-filter]');
-    if (!button) return;
-    const selected = button.dataset.filter;
-    filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    courseCards.forEach(card => { card.hidden = selected !== 'all' && card.dataset.language !== selected; });
-    document.querySelector('#filter-status').textContent = `${courseCards.filter(card => !card.hidden).length} courses shown.`;
-  });
-}
-
 if ('IntersectionObserver' in window) {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const revealObserver = new IntersectionObserver(entries => {
@@ -86,48 +72,45 @@ const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
 
 
-// Match only the overviews in each grid row. Open details never enter the measurement.
-const courseGrids = [...document.querySelectorAll('.course-grid')];
-function alignCourseOverviews() {
-  for (const grid of courseGrids) {
-    const cards = [...grid.querySelectorAll('.course-card')];
-    cards.forEach(card => card.style.removeProperty('--course-overview-height'));
-    const rows = new Map();
-    for (const card of cards) {
-      if (card.hidden) continue;
-      const overview = card.querySelector('.course-card-main');
-      if (!overview) continue;
-      const top = card.offsetTop;
-      if (!rows.has(top)) rows.set(top, []);
-      rows.get(top).push({ card, height: overview.offsetHeight });
-    }
-    for (const row of rows.values()) {
-      const height = Math.max(...row.map(item => item.height));
-      row.forEach(({ card }) => card.style.setProperty('--course-overview-height', `${height}px`));
-    }
+// Keep discovery in one place; filters and search always work together.
+const gallery = document.querySelector('.lab-gallery');
+if (gallery) {
+  const cards = [...gallery.querySelectorAll('.demo-card')];
+  const controls = gallery.querySelector('.gallery-controls');
+  const filters = gallery.querySelector('.filters');
+  const search = gallery.querySelector('#project-search');
+  const more = gallery.querySelector('#show-more-labs');
+  const empty = gallery.querySelector('.gallery-empty');
+  const status = gallery.querySelector('#filter-status');
+  let language = 'all', expanded = false;
+  function renderGallery() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const matches = cards.filter(card => (language === 'all' || card.dataset.language === language) && card.textContent.toLocaleLowerCase().includes(query));
+    const visible = expanded || language !== 'all' || query ? matches : matches.slice(0, 6);
+    cards.forEach(card => { card.hidden = !visible.includes(card); });
+    more.hidden = matches.length <= visible.length;
+    empty.hidden = matches.length > 0;
+    status.textContent = matches.length ? 'Showing ' + visible.length + ' of ' + matches.length + ' ' + (matches.length === 1 ? 'entry' : 'entries') + '.' : '0 entries found.';
   }
-}
-let courseLayoutFrame;
-function scheduleCourseAlignment() {
-  cancelAnimationFrame(courseLayoutFrame);
-  courseLayoutFrame = requestAnimationFrame(alignCourseOverviews);
-}
-if (courseGrids.length) {
-  scheduleCourseAlignment();
-  document.fonts?.ready.then(scheduleCourseAlignment);
-  filters?.addEventListener('click', scheduleCourseAlignment);
-  if ('ResizeObserver' in window) {
-    const widths = new WeakMap();
-    const observer = new ResizeObserver(entries => {
-      for (const { target, contentRect } of entries) {
-        // Opening a disclosure changes height, not width. Leave its neighbors untouched.
-        if (widths.get(target) === contentRect.width) continue;
-        widths.set(target, contentRect.width);
-        scheduleCourseAlignment();
-      }
-    });
-    courseGrids.forEach(grid => observer.observe(grid));
-  } else {
-    window.addEventListener('resize', scheduleCourseAlignment);
-  }
+  controls.hidden = false;
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    language = button.dataset.filter;
+    filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    renderGallery();
+  });
+  search.addEventListener('input', renderGallery);
+  more.addEventListener('click', () => {
+    expanded = true;
+    const firstNew = cards.find(card => card.hidden);
+    renderGallery();
+    firstNew?.querySelector('a')?.focus({ preventScroll: true });
+  });
+  gallery.querySelector('#clear-lab-search').addEventListener('click', () => {
+    search.value = ''; language = 'all'; expanded = false;
+    filters.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === 'all')));
+    renderGallery(); search.focus();
+  });
+  renderGallery();
 }

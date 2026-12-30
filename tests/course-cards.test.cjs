@@ -5,52 +5,27 @@ const vm = require('node:vm');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-assert.equal((html.match(/class="course-card-main"/g) || []).length, 3);
-assert(html.includes('theme.css?v=independent-cards-3'));
-assert(html.includes('script.js?v=independent-cards-3'));
-function card(height, top = 0) {
-  const properties = new Map();
-  return {
-    hidden: false, offsetTop: top, naturalHeight: height, detailHeight: 0,
-    style: { removeProperty: key => properties.delete(key), setProperty: (key, value) => properties.set(key, value) },
-    querySelector(selector) {
-      assert.equal(selector, '.course-card-main');
-      return { get offsetHeight() { return Math.max(height, parseInt(properties.get('--course-overview-height')) || 0); } };
-    },
-    get offsetHeight() { return Math.max(height, parseInt(properties.get('--course-overview-height')) || 0) + this.detailHeight; },
-    get matchedHeight() { return properties.get('--course-overview-height'); }
-  };
-}
-const cards = [card(280), card(240), card(260)];
-const grid = { querySelectorAll: () => cards };
-let frame = 0, pending, observer, runs = 0;
-const context = {
-  document: { querySelectorAll: () => [grid] }, filters: null,
-  requestAnimationFrame: callback => { pending = () => { runs++; callback(); }; return ++frame; },
-  cancelAnimationFrame: () => { pending = undefined; },
-  window: { ResizeObserver: true },
-  ResizeObserver: class { constructor(callback) { observer = callback; } observe() {} }
-};
-const script = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
-vm.runInNewContext(script.slice(script.indexOf('// Match only the overviews')), context);
-pending();
-assert(cards.every(card => card.matchedHeight === '280px'));
-observer([{ target: grid, contentRect: { width: 1160 } }]); pending();
-const before = runs;
-const neighboringHeights = cards.slice(0, 2).map(card => card.offsetHeight);
-cards[2].detailHeight = 400;
-observer([{ target: grid, contentRect: { width: 1160 } }]);
-assert.equal(runs, before, 'Opening details must not schedule neighbor layout changes');
-assert.deepEqual(cards.slice(0, 2).map(card => card.offsetHeight), neighboringHeights);
-context.alignCourseOverviews();
-assert(cards.every(card => card.matchedHeight === '280px'), 'Even an explicit reflow must exclude expanded content');
-// A full-width card belongs to its own row after the responsive column change.
-cards[2].offsetTop = 500;
-observer([{ target: grid, contentRect: { width: 800 } }]); pending();
-assert.equal(cards[2].matchedHeight, '260px');
-// Filtered cards must not influence visible rows.
-cards[0].hidden = true;
-context.alignCourseOverviews();
-assert.equal(cards[1].matchedHeight, '240px');
-assert.equal(cards[0].matchedHeight, undefined);
-console.log('PASS: overview alignment excludes disclosures, expansion leaves neighbors unchanged, responsive rows and filtering recalculate independently');
+const buttons = ['all', 'java', 'cpp', 'python'].map(filter => ({ dataset: { filter }, attrs: {}, setAttribute(k,v) { this.attrs[k]=v; } }));
+function control() { return { hidden: true, value: '', listeners: {}, addEventListener(k,f) { this.listeners[k]=f; }, fire(k,event) { this.listeners[k](event); }, focus() { this.focused=true; } }; }
+const cards = [...html.matchAll(/<article class="demo-card" data-language="(.*?)">([\s\S]*?)<\/article>/g)].map(([,language,body]) => ({ dataset: { language }, textContent: body.replace(/<[^>]*>/g,''), hidden: false, link: { focus() { this.focused=true; } }, querySelector() { return this.link; } }));
+assert.equal(cards.length,17);
+const filters=control(),search=control(),more=control(),empty=control(),status=control(),clear=control(),controls=control();
+filters.querySelectorAll=()=>buttons;
+const nodes={'.gallery-controls':controls,'.filters':filters,'#project-search':search,'#show-more-labs':more,'.gallery-empty':empty,'#filter-status':status,'#clear-lab-search':clear};
+const gallery={querySelector:q=>nodes[q],querySelectorAll:()=>cards};
+const script=fs.readFileSync(path.join(root,'script.js'),'utf8');
+vm.runInNewContext(script.slice(script.indexOf('// Keep discovery')), {document:{querySelector:()=>gallery}});
+const visible=()=>cards.filter(c=>!c.hidden);
+function filter(name) { const button=buttons.find(b=>b.dataset.filter===name);filters.fire('click',{target:{closest:()=>button}}); }
+function query(value) { search.value=value; search.fire('input'); }
+assert.equal(controls.hidden,false);assert.equal(visible().length,6);assert.equal(more.hidden,false);
+more.fire('click');assert.equal(visible().length,17);assert.equal(more.hidden,true);assert(cards[6].link.focused);
+filter('java');assert.equal(visible().length,11);assert(visible().every(c=>c.dataset.language==='java'));
+query('BFS');assert.equal(visible().length,1);assert(visible()[0].textContent.includes('Graph traversal'));
+filter('cpp');assert.equal(visible().length,0);assert.equal(empty.hidden,false);assert.equal(status.textContent,'0 entries found.');
+clear.fire('click');assert.equal(visible().length,6);assert(search.focused);assert.equal(buttons[0].attrs['aria-pressed'],'true');
+query('  QUEUE  ');assert(visible().length>=2);assert(visible().every(c=>/queue/i.test(c.textContent)));
+query('');filter('python');assert.equal(visible().length,1);assert(visible()[0].textContent.includes('Calculus'));
+filter('cpp');assert.equal(visible().length,5);assert.equal(more.hidden,true);
+assert(html.includes('href="csce145.html"'));assert(html.includes('href="csce240.html"'));assert(html.includes('href="python-calculus.html"'));
+console.log('PASS: 17 gallery entries; progressive reveal and focus; combined language/search; empty state; clear/reset; collection links');

@@ -48,3 +48,17 @@ assert.equal($('console-output').textContent,previousOutput);
 assert($('input-error').textContent.length>0);
 assert($('input-error').focused);
 console.log('PASS: direct lab navigation, run-to-result applies edited inputs, invalid inputs retain previous results');
+
+
+openLab('java-graph');
+$('execution-details').open=false;
+$('demo-form').fire('submit');
+assert.equal($('execution-details').open,true);
+$('play').fire('click');
+assert.equal(timers.size,1);
+$('execution-details').open=false;
+$('execution-details').fire('toggle');
+assert.equal(timers.size,0);
+assert.equal($('playback-state').textContent,'PAUSED');
+assert(source.indexOf('class="console-panel"') < source.indexOf('class="execution-details"'));
+console.log('PASS: results precede execution details; prepare opens the trace; closing the trace pauses playback');

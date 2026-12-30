@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'ascii-demo.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(html.indexOf('id="ascii-project"') < html.indexOf('class="coursework-heading"'));
-assert.equal((html.match(/class="course-card-main"/g) || []).length, 3);
+assert.equal((html.match(/class="demo-card"/g) || []).length, 17);
 const nodes = {};
 for (const id of ['ascii-sample','ascii-art','ascii-status','ascii-play']) {
   nodes[id] = { value: 'cat', textContent: '', addEventListener(event, callback) { this[event] = callback; } };
@@ -38,3 +38,4 @@ reduced = true; replay.click(); assert.equal(pending, undefined);
 assert.equal(nodes['ascii-status'].textContent, 'Complete');
 assert(!/\b(fetch|XMLHttpRequest|WebSocket)\b/.test(source));
 console.log('PASS: samples, bottom-up frames, replay, cancellation, reduced motion, no network calls');
+
